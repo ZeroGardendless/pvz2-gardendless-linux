@@ -1,5 +1,7 @@
 """Download the same verified game resources on every release runner."""
 import os
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -18,11 +20,20 @@ with tempfile.TemporaryDirectory() as directory:
     archive = Path(directory) / 'game-resources.zip'
     if url.startswith(draft_prefix):
         tag = url.removeprefix(draft_prefix)
-        if not __import__('re').fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
+        if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
             raise ValueError('Invalid draft release tag')
         subprocess.run(['gh', 'release', 'download', tag, '--repo',
-                        os.environ['GITHUB_REPOSITORY'], '--pattern', archive.name,
+                        os.environ['GITHUB_REPOSITORY'], '--pattern', archive.name + '.part-*',
                         '--dir', directory], check=True)
+        parts = sorted(Path(directory).glob(archive.name + '.part-*'))
+        if not parts or any(part.name != f'{archive.name}.part-{index:03d}'
+                            for index, part in enumerate(parts)):
+            raise ValueError('Missing or invalid resource archive part')
+        with archive.open('wb') as output:
+            for part in parts:
+                with part.open('rb') as source:
+                    shutil.copyfileobj(source, output, length=1024**2)
+                part.unlink()
     else:
         subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
                         '--proto', '=https', '--connect-timeout', '30',
