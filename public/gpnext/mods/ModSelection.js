@@ -1,3 +1,4 @@
+import { nativeJsonPaths } from "../data/NativeJsonPaths.js";
 import { readPackArtwork } from "./PackArtwork.js";
 import { r as e } from "../GameBootstrap.js";
 import { r as t } from "./ConfigurationModSettings.js";
@@ -17,7 +18,10 @@ async function v(e2, { signal: t2 } = {}) {
   n2();
   let r2 = await new Promise((t3, n3) => e2.assetManager.loadBundle(`resources`, (e3, r3) => e3 ? n3(e3) : t3(r3)));
   n2();
-  let i2 = await Promise.all([[`plantFeatures`, `json/Features/PlantFeatures`, `PLANTS`], [`zombieFeatures`, `json/Features/ZombieFeatures`, `ZOMBIES`], [`plantProps`, `json/Objects/PlantProps`, `objects`], [`zombieProps`, `json/Objects/ZombieProps`, `objects`], [`plantTypes`, `json/Objects/PlantTypes`, `objects`], [`plantAlmanac`, `json/Objects/PlantAlmanac`, `objects`], [`musicFeatures`, `json/Features/MusicFeatures`, null], [`worldMusic`, `json/Features/WorldMusic`, null], [`eventList`, `json/Features/EventList`, null]].map(async ([t3, i3, a2]) => {
+  let i2 = await Promise.all([[`plantFeatures`, `json/Features/PlantFeatures`, `PLANTS`], [`zombieFeatures`, `json/Features/ZombieFeatures`, `ZOMBIES`], [`plantProps`, `json/Objects/PlantProps`, `objects`], [`zombieProps`, `json/Objects/ZombieProps`, `objects`], [`plantTypes`, `json/Objects/PlantTypes`, `objects`], [`plantAlmanac`, `json/Objects/PlantAlmanac`, `objects`], [`musicFeatures`, `json/Features/MusicFeatures`, null, true], [`worldMusic`, `json/Features/WorldMusic`, null, true], [`eventList`, `json/Features/EventList`, null]].filter(([, path, , optional]) => {
+    // Older builds bundle these music tables. 0.17.0 uses its own music data.
+    return !optional || nativeJsonPaths[path.split("/").at(-1)] === path;
+  }).map(async ([t3, i3, a2]) => {
     let o2 = await new Promise((t4, n3) => r2.load(i3, e2.JsonAsset, (e3, r3) => e3 ? n3(e3) : t4(r3)));
     if (n2(), !(a2 ? Array.isArray(o2?.json?.[a2]) : o2?.json && typeof o2.json == `object` && !Array.isArray(o2.json))) throw Error(`Invalid native startup data: ${i3}`);
     return [t3, o2.json];
