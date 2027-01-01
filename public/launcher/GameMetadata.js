@@ -1,2 +1,2 @@
 // Generated from bundled game version metadata.
-export const GAME_VERSION = "0.16.24";
+export const GAME_VERSION = "0.17.0";

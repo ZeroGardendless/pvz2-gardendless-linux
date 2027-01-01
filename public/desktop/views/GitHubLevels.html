@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html data-desktop-view="community">
+
+<head><script>window.githubAPI=parent.__gameGithubAPI;</script><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8" />
+    <title>Local GitHub Levels</title>
+    <script src="../../vendor/marked.min.js"></script>
+    <script src="../../vendor/purify.min.js"></script>
+    <style>
+        @font-face {
+            font-family: 'Default';
+            src: url('./fonts/Default.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: transparent;
+            font-family: 'Default', system-ui, sans-serif;
+            font-stretch: 125%;
+            font-size: 20px;
+            color: #d4d4d4;
+            display: block;
+            -webkit-app-region: no-drag;
+            font-synthesis: weight style;
+        }
+
+        #scale-wrapper {
+            width: 800px;
+            height: 600px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+        }
+
+        .panel {
+            width: 88%;
+            height: 88%;
+            background: rgba(30, 30, 30, 0.95);
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            color: #e9ff9b;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: #c62828;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            transition: background 0.2s;
+            font-family: system-ui, sans-serif;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .close-btn:hover {
+            background: #e53935;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 15px;
+            margin-bottom: 10px;
+            background: #1e1e1e;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            flex-shrink: 0;
+        }
+
+        .crumb {
+            color: #4FC3F7;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: background 0.2s;
+        }
+
+        .crumb:hover {
+            background: #333;
+            text-decoration: underline;
+        }
+
+        .crumb-sep {
+            color: #666;
+            margin: 0 4px;
+        }
+
+        .crumb.current {
+            color: #d4d4d4;
+            cursor: default;
+            font-weight: bold;
+        }
+
+        .crumb.current:hover {
+            background: transparent;
+            text-decoration: none;
+        }
+
+        .content-split {
+            flex: 1;
+            display: flex;
+            gap: 15px;
+            overflow: hidden;
+        }
+
+        #file-list {
+            flex: 1;
+            min-width: 0;
+            overflow-y: auto;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 5px;
+            background: #252526;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            color: #d4d4d4;
+            font-size: 16px;
+            word-break: break-all;
+            line-height: 1.4;
+            user-select: none;
+            border-bottom: 1px solid #2a2a2a;
+            line-height: 1.4;
+            height: 34px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* 🌟 进度条背景 */
+        .file-item::before,
+        .file-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: -1;
+            transition: width 0.3s;
+        }
+
+        .file-item::before {
+            left: 0;
+            background: rgba(76, 175, 80, 0.3);
+            /* 赞的绿色 */
+            /* 🌟 读取变量，默认 0% */
+            width: var(--like-width, 0%);
+        }
+
+        .file-item::after {
+            right: 0;
+            background: rgba(244, 67, 54, 0.3);
+            /* 踩的红色 */
+            /* 🌟 读取变量，默认 0% */
+            width: var(--dislike-width, 0%);
+        }
+
+        .file-item:hover {
+            background: #2a2a2a;
+        }
+
+        .file-item.selected {
+            background: #2a4a2a;
+            outline: 1px solid #4CAF50;
+        }
+
+        .file-item.folder {
+            color: #4FC3F7;
+            line-height: 1.4;
+            font-weight: bold;
+            height: 34px;
+        }
+
+        .file-item.focus-highlight {
+            animation: focusFlash 1.2s ease-out;
+        }
+
+        @keyframes focusFlash {
+            0% {
+                background: #4a6a2a;
+                outline: 2px solid #FFD700;
+            }
+
+            100% {
+                background: transparent;
+                outline: none;
+            }
+        }
+
+        .file-icon {
+            margin-right: 10px;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .file-name {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 13px;
+            flex-shrink: 0;
+            margin-left: 10px;
+            line-height: 1.3;
+            gap: 2px;
+        }
+
+        .status-victory {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .status-played {
+            color: #888;
+        }
+
+        .info-panel {
+            width: 280px;
+            flex-shrink: 0;
+            background: #252526;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-placeholder {
+            color: #666;
+            text-align: center;
+            margin-top: 40px;
+            font-size: 15px;
+        }
+
+        .info-title {
+            color: #4CAF50;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            word-break: break-all;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+
+        .info-row {
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #d4d4d4;
+            line-height: 1.5;
+            word-break: break-all;
+        }
+
+        .info-label {
+            color: #888;
+            margin-right: 6px;
+        }
+
+        .info-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 15px 15px 0 15px;
+            box-sizing: border-box;
+        }
+
+        .info-footer {
+            flex-shrink: 0;
+            padding: 10px 15px 15px 15px;
+            box-sizing: border-box;
+            background: #252526;
+            border-top: 1px solid #333;
+        }
+
+        .info-desc {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .info-error {
+            color: #f48771;
+            font-size: 15px;
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(to bottom, #6bd654, #379e25);
+            color: #fff;
+            font-size: 25px;
+            font-weight: bold;
+            font-family: "Default";
+            cursor: pointer;
+            text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.4);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 3px 0 #1a4210;
+            transition: transform 0.1s, box-shadow 0.1s;
+            flex-shrink: 0;
+        }
+
+        .play-btn:active {
+            transform: translateY(3px);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 0 0 #1a4210;
+        }
+
+        .play-action-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            width: 40px;
+            margin-left: 5px;
+            flex-shrink: 0;
+        }
+
+        .mini-btn {
+            background: #333;
+            border: 1px solid #555;
+            border-radius: 4px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 2px 0;
+            text-align: center;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .mini-btn:hover {
+            background: #444;
+        }
+
+        .mini-btn.active-like {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+
+        .mini-btn.active-dislike {
+            background: #c62828;
+            color: white;
+            border-color: #c62828;
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #4a4a4a #1e1e1e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+            border-left: 1px solid #2a2a2a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #3a3a3a;
+            border-radius: 5px;
+            border: 2px solid #1e1e1e;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #555555;
+        }
+
+        ::-webkit-scrollbar-button {
+            display: none;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: #1e1e1e;
+        }
+
+        .local-level-btn {
+            background: transparent;
+            border: none;
+            height: 32px;
+            padding: 0 12px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            color: #4FC3F7;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .local-level-btn:hover {
+            background: #333;
+        }
+
+        .local-level-btn:active {
+            transform: scale(0.95);
+        }
+
+        .repo-btn {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            margin-right: 10px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .repo-btn img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.2s ease;
+            object-fit: contain;
+        }
+
+        .repo-btn .icon-default {
+            opacity: 1;
+        }
+
+        .repo-btn .icon-hover {
+            opacity: 0;
+        }
+
+        .repo-btn:hover .icon-default {
+            opacity: 0;
+        }
+
+        .repo-btn:hover .icon-hover {
+            opacity: 1;
+        }
+
+        .repo-btn:active {
+            transform: scale(0.95);
+        }
+
+        .md-content {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #ccc;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .md-content h1,
+        .md-content h2,
+        .md-content h3,
+        .md-content h4 {
+            color: #e9ff9b;
+            margin: 12px 0 6px;
+            line-height: 1.3;
+        }
+
+        .md-content h1 {
+            font-size: 20px;
+        }
+
+        .md-content h2 {
+            font-size: 17px;
+        }
+
+        .md-content h3 {
+            font-size: 15px;
+        }
+
+        .md-content h4 {
+            font-size: 14px;
+        }
+
+        .md-content p {
+            margin: 6px 0;
+        }
+
+        .md-content strong,
+        .md-content b {
+            font-weight: 700;
+            font-synthesis: weight;
+            text-shadow: 0.3px 0 0 currentColor, -0.3px 0 0 currentColor;
+        }
+
+        .md-content ul,
+        .md-content ol {
+            margin: 6px 0;
+            padding-left: 22px;
+        }
+
+        .md-content li {
+            margin: 2px 0;
+        }
+
+        .md-content code {
+            font-family: 'Consolas', Courier, monospace;
+            background: #1e1e1e;
+            color: #ce9178;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        .md-content pre {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 10px;
+            overflow-x: auto;
+        }
+
+        .md-content pre code {
+            background: transparent;
+            padding: 0;
+            color: #d4d4d4;
+        }
+
+        .md-content blockquote {
+            border-left: 3px solid #4CAF50;
+            margin: 8px 0;
+            padding: 2px 10px;
+            color: #999;
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .md-content a {
+            color: #4FC3F7;
+        }
+
+        .md-content img {
+            max-width: 100%;
+            border-radius: 4px;
+        }
+
+        .md-content hr {
+            border: none;
+            border-top: 1px solid #333;
+            margin: 12px 0;
+        }
+
+        .md-content table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .md-content th,
+        .md-content td {
+            border: 1px solid #333;
+            padding: 4px 8px;
+            text-align: left;
+        }
+
+        .md-content th {
+            background: #2a2a2a;
+        }
+    </style>
+<link rel="stylesheet" href="../Menus.css"></head>
+
+<body>
+    <div id="scale-wrapper">
+        <div class="panel">
+            <div class="header">
+                <h1 id="title-el">Local GitHub Levels</h1>
+                <div style="display: flex; align-items: center;">
+                    <button class="local-level-btn" id="local-level-btn" title="Play local level">📂</button>
+                    <button class="repo-btn" id="repo-btn" title="GitHub Repo">
+                        <img class="icon-default" src="./icons/github-default.png" alt="repo">
+                        <img class="icon-hover" src="./icons/github-hover.png" alt="repo">
+                    </button>
+                    <button class="close-btn" onclick="window.githubAPI.closeWindow()">✕</button>
+                </div>
+            </div>
+            <div id="status" style="color: #FF9800; font-size: 14px; margin-bottom: 8px; flex-shrink: 0;"></div>
+
+            <div id="breadcrumb" class="breadcrumb"></div>
+
+            <div class="content-split">
+                <div id="file-list"></div>
+                <div id="info-panel" class="info-panel">
+                    <div class="info-placeholder" id="placeholder-el">👈 点击左侧关卡查看详细信息</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= 多语言配置 =================
+        const LANG = new URLSearchParams(location.search).get('lang') || 'en';
+
+        const I18N = {
+            en: {
+                title: 'GitHub Levels',
+                root: '🏠 Root',
+                placeholder: '👈 Click a level on the left to view details',
+                author: 'Author:',
+                lastPlayed: 'Last Played:',
+                lastVictory: 'Last Victory:',
+                path: 'Path:',
+                playBtn: '▶ Play Level',
+                loading: 'Loading...',
+                neverPlayed: 'Never played',
+                notBeaten: 'Not beaten',
+                emptyFolder: 'This folder is empty',
+                scanFailed: 'Scan failed: ',
+                readFailed: 'Read failed: ',
+                exception: 'Exception: ',
+                played: ' ',
+                beaten: ' ',
+                fetching: 'Fetching from GitHub:',
+                ready: 'Ready',
+                waiting: 'Waiting...',
+                back: '⬅ Back',
+                localLevel: 'Play Custom Level',
+            },
+            zh: {
+                title: 'GitHub 关卡',
+                root: '🏠 根目录',
+                placeholder: '👈 点击左侧关卡查看详细信息',
+                author: '作者:',
+                lastPlayed: '上次游玩:',
+                lastVictory: '上次通关:',
+                path: '路径:',
+                playBtn: '▶ 开始游玩',
+                loading: '正在加载...',
+                neverPlayed: '从未游玩',
+                notBeaten: '尚未通关',
+                emptyFolder: '此文件夹为空',
+                scanFailed: '扫描失败: ',
+                readFailed: '读取失败: ',
+                exception: '异常: ',
+                played: ' ',
+                beaten: ' ',
+                fetching: '正在从 GitHub 获取关卡：',
+                ready: '已就绪',
+                waiting: '等待获取...',
+                back: '⬅ 返回上级',
+                localLevel: '游玩自制关卡',
+            }
+        };
+
+        const t = (key) => (I18N[LANG] || I18N.en)[key] || key;
+
+        // ================= 缩放逻辑 =================
+        // Layout uses CSS at native resolution; no bitmap scaling on resize.
+
+
+        // ================= 基础工具 =================
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        }
+
+        // ================= 状态与数据 =================
+        let playerRecords = {};
+        let allFiles = [];
+        let currentPath = [];
+        let levelNameCache = {};
+        let lastSelectedPath = null;
+        let pendingFocusFolder = null; // 返回上级时希望滚动定位到的文件夹名
+
+        const fileListEl = document.getElementById('file-list');
+        const breadcrumbEl = document.getElementById('breadcrumb');
+        const infoPanel = document.getElementById('info-panel');
+
+        let saveTimeout = null;
+        function saveUiState() {
+            if (saveTimeout) clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                window.githubAPI.saveUiState({
+                    currentPath: currentPath,
+                    scrollTop: fileListEl.scrollTop,
+                    lastSelectedPath: lastSelectedPath
+                });
+            }, 200);
+        }
+        let isFetching = false;
+        let fetchTimer = null;
+
+        function updateFetchStatus(state) {
+            const statusEl = document.getElementById('status');
+            if (!state) return;
+
+            isFetching = !!state.isFetching;
+
+            if (state.isFetching) {
+                const prog = state.progress || { done: 0, total: 0, current: '' };
+                statusEl.textContent = `${t('fetching')} (${prog.done}/${prog.total}) ${prog.current || ''}`;
+                statusEl.style.color = '#FF9800';
+            } else if (state.alreadyDone) {
+                statusEl.textContent = t('ready');
+                statusEl.style.color = '#4CAF50';
+                if (fetchTimer) { clearInterval(fetchTimer); fetchTimer = null; }
+            } else {
+                statusEl.textContent = t('waiting');
+                statusEl.style.color = '#888';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (!window.githubAPI) return;
+            const localLevelBtn = document.getElementById('local-level-btn');
+            if (localLevelBtn) {
+                localLevelBtn.textContent = `📂 ${t('localLevel')}`;
+                localLevelBtn.title = t('localLevel');
+                localLevelBtn.onclick = async () => {
+                    window.githubAPI.playAudio('UI_Button_LawnViewer_Release');
+                    const result = await window.githubAPI.pickLocalLevel(LANG);
+                    if (!result || !result.ok) {
+                        if (result && result.error) {
+                            console.warn('[local-level] 读取失败:', result.error);
+                        }
+                        return;
+                    }
+                    await window.githubAPI.playLevelContent(result.content);
+                    window.githubAPI.closeWindow();
+                };
+            }
+            document.body.addEventListener('mousedown', (e) => {
+                if (window.githubAPI && window.githubAPI.focusWindow) {
+                    window.githubAPI.focusWindow();
+                }
+            }, true);
+            document.getElementById('title-el').textContent = t('title');
+            document.title = t('title');
+            document.getElementById('placeholder-el').textContent = t('placeholder');
+
+            const repoBtn = document.getElementById('repo-btn');
+            if (repoBtn) {
+                repoBtn.onclick = () => {
+                    const repoUrl = 'https://github.com/NanGarden31415926/PvZ2-Gardendless-GitHubLevels.git';
+                    if (window.githubAPI && window.githubAPI.openExternal) {
+                        window.githubAPI.openExternal(repoUrl);
+                    }
+                };
+            }
+
+            try {
+                const records = await window.githubAPI.getPlayerRecords();
+                if (records && Object.keys(records).length > 0) {
+                    playerRecords = records;
+                    if (allFiles.length > 0) renderFileList();
+                }
+            } catch (e) { }
+
+            try {
+                const uiState = await window.githubAPI.getUiState() || {};
+                if (uiState.currentPath && Array.isArray(uiState.currentPath)) {
+                    currentPath = uiState.currentPath;
+                }
+                if (uiState.lastSelectedPath) {
+                    lastSelectedPath = uiState.lastSelectedPath;
+                }
+                window.__initialScrollTop = uiState.scrollTop || 0;
+            } catch (e) { }
+
+            await loadAllFiles();
+
+            try {
+                const state = await window.githubAPI.getFetchState();
+                updateFetchStatus(state);
+
+                if (state.isFetching) {
+                    if (fetchTimer) clearInterval(fetchTimer);
+                    fetchTimer = setInterval(async () => {
+                        await loadAllFiles();
+                        const s = await window.githubAPI.getFetchState();
+                        if (!s.isFetching) {
+                            clearInterval(fetchTimer);
+                            fetchTimer = null;
+                        }
+                    }, 5000);
+                } else if (state.changedPaths && state.changedPaths.length > 0) {
+                    window.githubAPI.notifyChangedPaths(state.changedPaths);
+                }
+            } catch (e) { }
+
+            window.githubAPI.onFetchState((state) => {
+                updateFetchStatus(state);
+
+                if (state.isFetching) {
+                    if (!fetchTimer) {
+                        fetchTimer = setInterval(async () => {
+                            await loadAllFiles();
+                            const s = await window.githubAPI.getFetchState();
+                            if (!s.isFetching) {
+                                clearInterval(fetchTimer);
+                                fetchTimer = null;
+                            }
+                        }, 5000);
+                    }
+                } else {
+                    if (fetchTimer) { clearInterval(fetchTimer); fetchTimer = null; }
+                    loadAllFiles();
+                    if (state.changedPaths && state.changedPaths.length > 0) {
+                        window.githubAPI.notifyChangedPaths(state.changedPaths);
+                    }
+                }
+            });
+
+            window.githubAPI.onPlayerRecords((records) => {
+                playerRecords = records || {};
+                if (allFiles.length > 0) renderFileList();
+            });
+        });
+
+        async function loadAllFiles() {
+            try {
+                allFiles = await window.githubAPI.getLocalLevels();
+                renderFileList();
+            } catch (e) {
+                fileListEl.innerHTML = `<div class="info-error">${t('scanFailed')}${e.message}</div>`;
+            }
+        }
+
+        async function getLevelDisplayName(filePath) {
+            if (levelNameCache[filePath]) return levelNameCache[filePath];
+            try {
+                const res = await window.githubAPI.getLevelInfo(filePath, LANG);
+                if (res && res.ok && res.info.name) {
+                    levelNameCache[filePath] = res.info.name;
+                    return res.info.name;
+                }
+            } catch (e) { }
+            return filePath.split('/').pop();
+        }
+
+        // ================= 返回上一级 =================
+        function goUpOneLevel() {
+            if (currentPath.length === 0) return;
+            const exitedFolder = currentPath[currentPath.length - 1];
+            currentPath = currentPath.slice(0, -1);
+            // 标记：渲染后应定位到刚刚退出的这个文件夹
+            pendingFocusFolder = exitedFolder;
+            renderFileList();
+            saveUiState();
+        }
+
+        // ================= 渲染面包屑 =================
+        function renderBreadcrumb() {
+            breadcrumbEl.innerHTML = '';
+
+            const rootCrumb = document.createElement('span');
+            rootCrumb.className = 'crumb' + (currentPath.length === 0 ? ' current' : '');
+            rootCrumb.textContent = t('root');
+            rootCrumb.onclick = () => {
+                if (currentPath.length === 0) return;
+                // 从当前路径退回根目录，定位到退出时的那一层文件夹
+                const exitedFolder = currentPath[0];
+                currentPath = [];
+                pendingFocusFolder = exitedFolder;
+                renderFileList();
+                saveUiState();
+            };
+            breadcrumbEl.appendChild(rootCrumb);
+
+            currentPath.forEach((dir, index) => {
+                const sep = document.createElement('span');
+                sep.className = 'crumb-sep';
+                sep.textContent = '›';
+                breadcrumbEl.appendChild(sep);
+
+                const crumb = document.createElement('span');
+                const isCurrent = index === currentPath.length - 1;
+                crumb.className = 'crumb' + (isCurrent ? ' current' : '');
+                crumb.textContent = dir;
+
+                if (!isCurrent) {
+                    crumb.onclick = () => {
+                        const exitedFolder = currentPath[index + 1];
+                        currentPath = currentPath.slice(0, index + 1);
+                        pendingFocusFolder = exitedFolder;
+                        renderFileList();
+                        saveUiState();
+                    };
+                }
+                breadcrumbEl.appendChild(crumb);
+            });
+
+            // 如果当前不在根目录，提供一个"返回上级"按钮
+            if (currentPath.length > 0) {
+                const backBtn = document.createElement('span');
+                backBtn.className = 'crumb';
+                backBtn.textContent = t('back');
+                backBtn.style.marginLeft = 'auto';
+                backBtn.onclick = goUpOneLevel;
+                breadcrumbEl.appendChild(backBtn);
+            }
+        }
+
+        // ================= 选中文件 =================
+        let detailRender = 0;
+        async function selectFile(file, div) {
+            const generation = ++detailRender;
+
+            document.querySelectorAll('.file-item').forEach(el => el.classList.remove('selected'));
+            div.classList.add('selected');
+            lastSelectedPath = file.path;
+            saveUiState();
+
+            infoPanel.innerHTML = `<div class="info-placeholder">${t('loading')}</div>`;
+
+            try {
+                const res = await window.githubAPI.getLevelInfo(file.path, LANG, true);
+                if (generation !== detailRender) return;
+                if (!res || !res.ok) {
+                    infoPanel.innerHTML = `<div class="info-error">${t('readFailed')}${res?.error || '未知错误'}</div>`;
+                    return;
+                }
+
+                const info = res.info;
+                const record = playerRecords[file.path] || {};
+                const currentComment = record.comment || 0; // 获取当前赞踩状态
+
+                const lastPlayedStr = record.last_played_time
+                    ? new Date(record.last_played_time).toLocaleString()
+                    : t('neverPlayed');
+                const lastVictoryStr = record.last_victory_time
+                    ? new Date(record.last_victory_time).toLocaleString()
+                    : t('notBeaten');
+
+
+                let mdHtml = '';
+                if (info.markdown && info.markdown.trim()) {
+                    const rawHtml = marked.parse(info.markdown, { breaks: true, gfm: true });
+                    mdHtml = `<div class="md-content">${DOMPurify.sanitize(rawHtml)}</div>`;
+                } else if (info.description) {
+                    mdHtml = `<div class="info-desc">${escapeHtml(info.description)}</div>`;
+                }
+
+
+                infoPanel.innerHTML = `
+                    <div class="info-scroll">
+                        <div class="info-title">${escapeHtml(info.name)}</div>
+                        <div class="info-row"><span class="info-label">${t('author')}</span>${escapeHtml(info.writtenBy)}</div>
+
+                        <div class="info-row" style="color: #d4d4d4;">
+                            <span class="info-label">${t('lastPlayed')}</span>${escapeHtml(lastPlayedStr)}
+                        </div>
+                        <div class="info-row" style="color: #4CAF50; font-weight: bold;">
+                            <span class="info-label" style="color: #888; font-weight: normal;">${t('lastVictory')}</span>${escapeHtml(lastVictoryStr)}
+                        </div>
+
+                        <div class="info-row"><span class="info-label">${t('path')}</span><br><span style="color:#888;font-size:13px;word-break:break-all;">${escapeHtml(info.path)}</span></div>
+                        ${mdHtml}
+                    </div>
+                    <div class="info-footer">
+                        <div style="display: flex; gap: 10px; align-items: stretch;">
+                            <button class="play-btn" id="play-btn" style="flex: 1;">${t('playBtn')}</button>
+                            <div class="play-action-group">
+                                <button class="mini-btn ${currentComment === 1 ? 'active-like' : ''}" id="btn-like" title="Like">☺️</button>
+                                <button class="mini-btn ${currentComment === -1 ? 'active-dislike' : ''}" id="btn-dislike" title="Dislike">😵‍💫</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const playButton = document.getElementById('play-btn');
+                playButton.onclick = async () => {
+                    if (playButton.disabled) return;
+                    playButton.disabled = true;
+                    try { await window.githubAPI.playLevel(file.path); window.githubAPI.closeWindow(); }
+                    catch(error) { infoPanel.textContent = error.message; }
+                    finally { playButton.disabled = false; }
+                };
+
+                // 🌟 绑定赞踩按钮事件
+                const btnLike = document.getElementById('btn-like');
+                const btnDislike = document.getElementById('btn-dislike');
+
+                btnLike.onclick = async (e) => {
+                    e.stopPropagation();
+                    const res = await window.githubAPI.setComment(file.path, 1);
+                    if (res?.ok) {
+                        if (!playerRecords[file.path]) playerRecords[file.path] = {};
+                        playerRecords[file.path].comment = res.comments[file.path]?.comment || 0;
+                        btnLike.classList.toggle('active-like', playerRecords[file.path].comment === 1);
+                        btnDislike.classList.remove('active-dislike');
+                        renderFileList();
+                    }
+                };
+
+                btnDislike.onclick = async (e) => {
+                    e.stopPropagation();
+                    const res = await window.githubAPI.setComment(file.path, -1);
+                    if (res?.ok) {
+                        if (!playerRecords[file.path]) playerRecords[file.path] = {};
+                        playerRecords[file.path].comment = res.comments[file.path]?.comment || 0;
+                        btnDislike.classList.toggle('active-dislike', playerRecords[file.path].comment === -1);
+                        btnLike.classList.remove('active-like');
+                        renderFileList();
+                    }
+                };
+                window.githubAPI.playAudio('UI_Button_Click_Release');
+
+            } catch (e) {
+                if (generation !== detailRender) return;
+                infoPanel.textContent = t('exception') + e.message;
+            }
+        }
+
+        // ================= 渲染文件列表 =================
+        let listRender = 0;
+        async function renderFileList() {
+            const generation = ++listRender;
+            detailRender++;
+            window.githubAPI.playAudio('UI_Button_Click_Release');
+            renderBreadcrumb();
+            fileListEl.innerHTML = '';
+
+            const prefix = currentPath.length > 0 ? currentPath.join('/') + '/' : '';
+            const folders = new Set();
+            const files = [];
+
+            allFiles.forEach(f => {
+                if (!f.path.startsWith(prefix)) return;
+                const rest = f.path.substring(prefix.length);
+                const parts = rest.split('/');
+
+                if (parts.length === 1) {
+                    files.push(f);
+                } else {
+                    folders.add(parts[0]);
+                }
+            });
+
+            // 渲染文件夹
+            let focusTargetDiv = null;
+
+            Array.from(folders).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).forEach(folderName => {
+                const div = document.createElement('div');
+                div.className = 'file-item folder';
+
+                const folderPrefix = prefix + folderName + '/';
+                let beatenCount = 0;
+                let playedCount = 0;
+                let totalCount = 0;
+                let likeCount = 0;
+                let dislikeCount = 0;
+
+                allFiles.forEach(f => {
+                    if (f.path.startsWith(folderPrefix)) {
+                        totalCount++;
+                        const record = playerRecords[f.path];
+                        if (record) {
+                            if (record.last_victory_time) beatenCount++;
+                            if (record.last_played_time) playedCount++;
+                            if (record.comment === 1) likeCount++;
+                            if (record.comment === -1) dislikeCount++;
+                        }
+                    }
+                });
+
+                // 计算赞和踩的比例（分母为子文件总数）
+                const likePct = totalCount > 0 ? (likeCount / totalCount) * 100 : 0;
+                const dislikePct = totalCount > 0 ? (dislikeCount / totalCount) * 100 : 0;
+
+                const statHtml = `<span class="folder-stats" style="font-size: 13px; color: #888; margin-left: auto; font-weight: normal;"><span style="color: #4CAF50; font-weight: bold;">${beatenCount}</span> / ${playedCount} / ${totalCount}</span>`;
+
+                div.innerHTML = `<span class="file-icon">📁</span><span class="file-name">${escapeHtml(folderName)}</span>${statHtml}`;
+
+                // 🌟 为文件夹设置赞踩比例的内联样式
+                div.style.setProperty('--like-width', `${likePct}%`);
+                div.style.setProperty('--dislike-width', `${dislikePct}%`);
+
+                div.onclick = () => {
+                    currentPath.push(folderName);
+                    lastSelectedPath = null;
+                    pendingFocusFolder = null;
+                    renderFileList();
+                    saveUiState();
+                };
+
+                // 如果刚从该文件夹退出，记录它用于滚动定位
+                if (pendingFocusFolder && folderName === pendingFocusFolder) {
+                    focusTargetDiv = div;
+                }
+
+                fileListEl.appendChild(div);
+            });
+
+            // ===== 文件：先解析显示名，再按关卡名排序 =====
+            const fileEntries = await Promise.all(files.map(async (file) => {
+                const displayName = await getLevelDisplayName(file.path);
+                return { file, displayName };
+            }));
+
+            if (generation !== listRender) return;
+            fileEntries.sort((a, b) =>
+                a.file.name.localeCompare(b.file.name, undefined, { numeric: true })
+            );
+
+            let autoSelectDiv = null;
+            let autoSelectFile = null;
+
+            fileEntries.forEach(({ file, displayName }) => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+
+                // 🌟 单文件根据 comment 显示整条颜色
+                const comment = playerRecords[file.path]?.comment || 0;
+                if (comment === 1) {
+                    div.classList.add('has-like');
+                    div.style.setProperty('--like-width', '100%');
+                    div.style.setProperty('--dislike-width', '0%');
+                } else if (comment === -1) {
+                    div.classList.add('has-dislike');
+                    div.style.setProperty('--like-width', '0%');
+                    div.style.setProperty('--dislike-width', '100%');
+                } else {
+                    div.style.setProperty('--like-width', '0%');
+                    div.style.setProperty('--dislike-width', '0%');
+                }
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'file-name';
+                nameSpan.textContent = displayName;
+                div.innerHTML = `<span class="file-icon">📄</span>`;
+                div.appendChild(nameSpan);
+                div.title = file.path;
+
+                const record = playerRecords[file.path] || {};
+                let statusParts = [];
+
+                if (record.last_played_time) {
+                    const pDate = new Date(record.last_played_time).toLocaleDateString();
+                    statusParts.push(`<div class="status-played">${t('played')} ${pDate}</div>`);
+                }
+
+                if (record.last_victory_time) {
+                    const vDate = new Date(record.last_victory_time).toLocaleDateString();
+                    statusParts.push(`<div class="status-victory">${t('beaten')} ${vDate}</div>`);
+                }
+
+                if (statusParts.length > 0) {
+                    const statusWrapper = document.createElement('div');
+                    statusWrapper.className = 'file-status';
+                    statusWrapper.innerHTML = statusParts.join('');
+                    div.appendChild(statusWrapper);
+                }
+
+                div.onclick = () => selectFile(file, div);
+
+                if (lastSelectedPath === file.path) {
+                    autoSelectDiv = div;
+                    autoSelectFile = file;
+                }
+
+                fileListEl.appendChild(div);
+            });
+
+            if (folders.size === 0 && files.length === 0) {
+                fileListEl.innerHTML = `<div class="info-placeholder">${t('emptyFolder')}</div>`;
+            }
+
+            // 恢复滚动位置 & 监听滚动
+            if (!window.__scrollBound) {
+                window.__scrollBound = true;
+                fileListEl.addEventListener('scroll', saveUiState);
+            }
+
+            if (window.__initialScrollTop !== undefined) {
+                setTimeout(() => {
+                    fileListEl.scrollTop = window.__initialScrollTop;
+                    window.__initialScrollTop = undefined;
+                }, 10);
+            }
+
+            // ===== 处理返回上级时的滚动定位 =====
+            if (focusTargetDiv) {
+                setTimeout(() => {
+                    focusTargetDiv.scrollIntoView({ block: 'center', behavior: 'auto' });
+                    focusTargetDiv.classList.add('focus-highlight');
+                    setTimeout(() => focusTargetDiv.classList.remove('focus-highlight'), 1200);
+                    pendingFocusFolder = null;
+                }, 20);
+            } else if (pendingFocusFolder) {
+                // 找不到目标（可能文件夹已不存在），清空标记
+                pendingFocusFolder = null;
+            }
+
+            // 上次选中文件的自动选中
+            if (autoSelectDiv && autoSelectFile) {
+                setTimeout(() => {
+                    selectFile(autoSelectFile, autoSelectDiv);
+                }, 20);
+            }
+
+            if (isFetching && !fetchTimer) {
+                fetchTimer = setInterval(async () => {
+                    const state = await window.githubAPI.getFetchState();
+                    if (!state.isFetching) {
+                        clearInterval(fetchTimer);
+                        fetchTimer = null;
+                    }
+                    await loadAllFiles();
+                }, 2500);
+            }
+        }
+    </script>
+</body>
+
+</html>

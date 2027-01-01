@@ -345,7 +345,7 @@ fn snapshot(app: &tauri::AppHandle) -> Result<LauncherState, String> {
     let library = store.library.lock().map_err(|e| e.to_string())?.clone();
     let mut games = vec![GameEntry {
         id: "builtin".into(),
-        name: "PvZ2 Gardendless".into(),
+        name: app.config().product_name.clone().unwrap_or_else(|| "PvZ2 Gardendless".into()),
         version: format!("{} · launcher edition", bundled_game_version()),
         path: std::env::current_exe()
             .map_err(|e| e.to_string())?

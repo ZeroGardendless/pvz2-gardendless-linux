@@ -15,7 +15,7 @@ static void resource(WebKitURISchemeRequest *request, gpointer unused) {
  if(!g_file_get_contents(file,&contents,&size,&error)){
   webkit_uri_scheme_request_finish_error(request,error);g_clear_error(&error);
  }else{
-  const char *mime=g_str_has_suffix(path,".js")?"text/javascript":g_str_has_suffix(path,".mp3")?"audio/mpeg":"text/html";
+  const char *mime=g_str_has_suffix(path,".js")?"text/javascript":g_str_has_suffix(path,".mp3")?"audio/mpeg":g_str_has_suffix(path,".css")?"text/css":g_str_has_suffix(path,".woff2")?"font/woff2":g_str_has_suffix(path,".ttf")?"font/ttf":g_str_has_suffix(path,".png")?"image/png":g_str_has_suffix(path,".svg")?"image/svg+xml":"text/html";
   GInputStream *stream=g_memory_input_stream_new_from_data(contents,size,g_free);
   webkit_uri_scheme_request_finish(request,stream,size,mime);g_object_unref(stream);
  }
@@ -38,7 +38,7 @@ static void changed(GObject *object,GParamSpec *spec,gpointer data){
 }
 static gboolean expire(gpointer data){g_printerr("Audio test timed out\n");gtk_main_quit();return G_SOURCE_REMOVE;}
 int main(int argc,char**argv){
- gtk_init(&argc,&argv);root=g_get_current_dir();
+ g_setenv("GDK_BACKEND","x11",TRUE);gtk_init(&argc,&argv);root=g_get_current_dir();
  WebKitWebContext *context=webkit_web_context_new_ephemeral();
  webkit_web_context_register_uri_scheme(context,"tauri",resource,NULL,NULL);
  WebKitSecurityManager *security=webkit_web_context_get_security_manager(context);
@@ -46,7 +46,7 @@ int main(int argc,char**argv){
  webkit_security_manager_register_uri_scheme_as_cors_enabled(security,"tauri");
  GtkWidget *view=webkit_web_view_new_with_context(context);
  g_object_set(webkit_web_view_get_settings(WEBKIT_WEB_VIEW(view)),"enable-write-console-messages-to-stdout",TRUE,"media-playback-requires-user-gesture",FALSE,NULL);
- GtkWidget *window=gtk_window_new(GTK_WINDOW_TOPLEVEL);gtk_container_add(GTK_CONTAINER(window),view);
+ GtkWidget *window=gtk_window_new(GTK_WINDOW_TOPLEVEL);gtk_window_set_default_size(GTK_WINDOW(window),1024,768);gtk_container_add(GTK_CONTAINER(window),view);
  g_signal_connect(view,"notify::title",G_CALLBACK(changed),NULL);gtk_widget_show_all(window);
  char *uri=g_strdup_printf("tauri://localhost/__checks/%s",argc>1?argv[1]:"AudioSmoke.html");
  webkit_web_view_load_uri(WEBKIT_WEB_VIEW(view),uri);g_free(uri);

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI polish regression</title>
+<script type="module">
+import {n as createOverlay} from '/gpnext/ui/Overlay.js';
+import {createPreferencesTab} from '/gpnext/ui/tabs/Preferences.js';
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+try {
+ const overlay=createOverlay();
+ overlay.registerTab({id:'settings',labelKey:'tab.settings',...createPreferencesTab()});
+ overlay.switchTab('settings'); overlay.show();
+ await new Promise(resolve=>setTimeout(resolve,300));
+ const root=document.querySelector('#gp-overlay');
+ const section=root.querySelector('.gp-section'),body=section.querySelector('.gp-section-body');section.classList.add('gp-collapsed');if(getComputedStyle(body).display!=='none')throw Error('Collapsed section remains visible');section.classList.remove('gp-collapsed');
+ const untranslated=[...root.querySelectorAll('strong,small,label,button')].map(node=>node.textContent.trim()).filter(text=>/^(settings|preferences|common|tab)\.[\w.]+$/.test(text));
+ if(untranslated.length)throw Error('Missing labels: '+untranslated.join(', '));
+ const tab=root.querySelector('.gp-tab'), icon=tab.querySelector('svg');
+ if(!['flex','inline-flex'].includes(getComputedStyle(tab).display)||icon.getBoundingClientRect().width>24)throw Error('Tab icon wraps or has incorrect size');
+ const resize=root.querySelector('[role=separator]');
+ resize.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}));await frame();
+ if(Math.abs(root.getBoundingClientRect().width-320)>1)throw Error('Minimum panel size not applied');
+ resize.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await frame();
+ if(Math.abs(root.getBoundingClientRect().width-340)>1)throw Error('Keyboard resize not applied');
+ resize.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));await frame();
+ if(root.getBoundingClientRect().width>innerWidth+1)throw Error('Panel overflows viewport');
+ document.documentElement.dataset.gpTheme='light';await frame();
+ const color=getComputedStyle(root.querySelector('.gp-tab')).color;
+ if(color==='rgb(239, 246, 255)')throw Error('Light theme kept dark-theme foreground');
+ document.title='RESULT: PASS translated preferences, inline icons, accessible bounded resizing and light-theme colors';
+}catch(error){document.title='RESULT: FAIL '+error.message+' '+error.stack;}
+</script>

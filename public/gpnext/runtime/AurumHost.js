@@ -29,7 +29,11 @@ function createAurumHost() {
       return startupStatus;
     },
     setStartupOptions(value = {}) {
-      startupOptions = Object.freeze({ fastSplash: value.fastSplash !== false, startupPrefetch: value.startupPrefetch === true, prefetchConcurrency: Math.max(1, Math.min(4, Math.round(Number(value.prefetchConcurrency) || 2))) });
+      startupOptions = Object.freeze({
+        fastSplash: value.fastSplash !== false,
+        startupPrefetch: value.startupPrefetch === true,
+        prefetchConcurrency: Math.max(1, Math.min(4, Math.round(Number(value.prefetchConcurrency) || 2)))
+      });
     },
     reportStartup(value) {
       startupStatus = Object.freeze({ ...value });

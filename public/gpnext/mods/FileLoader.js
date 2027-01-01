@@ -851,7 +851,7 @@ async function E(e2) {
   return c(C(e2), { baseDir: g });
 }
 async function D(e2) {
-  return (await o(C(e2), { baseDir: g })).filter((e3) => !y(e3.name));
+  return (await o(C(e2), { baseDir: g })).filter((e3) => !e3.name.startsWith(".") && !y(e3.name));
 }
 async function O(e2, t2) {
   return a(C(e2), t2, { baseDir: g });
@@ -1107,10 +1107,10 @@ async function Z(e2, t2, n2, r2 = null) {
 function Q() {
   z++, I.clear(), L.clear(), R.clear(), S.debug(`ZIP content cache cleared`);
 }
-function ve(e2, t2) {
+function ve(e2) {
   return new Promise((n2) => {
     let r2 = new Image();
-    r2.onload = () => n2(r2.width <= t2 && r2.height <= t2), r2.onerror = () => n2(false), r2.src = e2;
+    r2.onload = () => n2(r2.width > 0 && r2.height > 0), r2.onerror = () => n2(false), r2.src = e2;
   });
 }
 async function ye(e2 = [], t2 = [], n2 = null) {
@@ -1134,7 +1134,7 @@ async function ye(e2 = [], t2 = [], n2 = null) {
         S.error(`Pack ${e3.name} pack.json parse error: ${t3}`);
       }
       else S.error(`Pack ${e3.name} is missing pack.json`);
-      s3 ||= await Z(null, e3.name.replace(/\.zip$/i, ``), i4, n2), l2 && (s3.uuid || S.warn(`ZIP pack '${e3.name}' has no uuid in pack.json \u2014 order persistence disabled for this pack`), s3.name === e3.name.replace(/\.zip$/i, ``) && S.warn(`ZIP pack '${e3.name}' has no custom name in pack.json`)), a2.push((n2?.remember || fe)({ dir: i4, meta: s3, preflightErrors: s3.validationErrors, enabled: !s3.uuid || !t2.includes(s3.uuid) }, c3, e3.name.replace(/\.zip$/i, ``), r2));
+      s3 ||= await Z(null, e3.name.replace(/\.zip$/i, ``), i4, n2), l2 && !n2 && !s3.uuid && S.warn(`ZIP pack '${e3.name}' has no uuid in pack.json \u2014 legacy order persistence disabled`), a2.push((n2?.remember || fe)({ dir: i4, meta: s3, preflightErrors: s3.validationErrors, enabled: !s3.uuid || !t2.includes(s3.uuid) }, c3, e3.name.replace(/\.zip$/i, ``), r2));
       continue;
     }
     let i3 = `${_.PACKS_ROOT}\\${e3.name}`, o2 = null, s2 = false, c2 = null;
@@ -1145,12 +1145,12 @@ async function ye(e2 = [], t2 = [], n2 = null) {
     } catch (t3) {
       S.error(`Pack '${e3.name}' pack.json parse error: ${t3}`);
     }
-    o2 ||= await Z(null, e3.name, i3, n2), s2 && (o2.uuid || S.warn(`Pack '${e3.name}' has no uuid in pack.json \u2014 order persistence disabled for this pack`), o2.name === e3.name && S.warn(`Pack '${e3.name}' has no custom name in pack.json`));
+    o2 ||= await Z(null, e3.name, i3, n2), s2 && !n2 && !o2.uuid && S.warn(`Pack '${e3.name}' has no uuid in pack.json \u2014 legacy order persistence disabled`);
     for (let e4 of [`png`, `ico`]) {
       let t3 = `${i3}\\thumbnail.${e4}`;
       try {
         let n3 = await T(t3), r3 = `data:${e4 === `ico` ? `image/x-icon` : `image/${e4}`};base64,${M(n3)}`;
-        await ve(r3, 128) ? o2.thumbnailUrl = r3 : S.warn(`Thumbnail ${t3} ignored: dimensions exceed 128x128.`);
+        await ve(r3) ? o2.thumbnailUrl = r3 : S.warn(`Thumbnail ${t3} ignored: image could not be decoded.`);
         break;
       } catch {
       }

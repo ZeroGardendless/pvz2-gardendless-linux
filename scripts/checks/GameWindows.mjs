@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readMusicPackFiles} from '../../public/gpnext/platform/GameFiles.js';
-import {prepareMusicPack,validateMusicManifest} from '../../public/game-music-packs.js';
-import {gameFetch} from '../../public/game-http.js';
+import {prepareMusicPack,validateMusicManifest} from '../../public/desktop/MusicPacks.js';
+import {gameFetch} from '../../public/desktop/Http.js';
 const manifest={id:'fixture.music',audio:{first:'audio/clip.mp3',second:'audio/clip.mp3'}};
 let reads=0;
 const fs={stat:async path=>({size:path.endsWith('pack.json')?100:3}),readTextFile:async()=>JSON.stringify(manifest),readFile:async path=>{assert.equal(path,'/chosen/audio/clip.mp3');reads++;return new Uint8Array([1,2,3]);}};
@@ -16,3 +16,14 @@ try{
  assert.deepEqual(await(await gameFetch('https://pvzge.com/jsons/gameinfo.json',100)).json(),{works:true});
 }finally{if(previous===undefined)delete globalThis.window;else globalThis.window=previous;}
 console.log('Game windows: declared-file imports, deduplication, limits, byte preservation and native binary response decoding passed.');
+
+const {validateLevelText}=await import('../../public/gpnext/platform/GameFiles.js');
+for(const key of ['objects','LevelData']){
+ const result=JSON.parse(validateLevelText(JSON.stringify({[key]:[{objclass:'LevelDefinition',objdata:{}}]})));
+ assert.equal(result.LevelData[0].objclass,'LevelDefinition');
+}
+assert.throws(()=>validateLevelText('{bad'),/JSON|property|position/i);
+assert.throws(()=>validateLevelText('{"objects":[]}'),/non-empty/);
+assert.throws(()=>validateLevelText('x'.repeat(10_000_001)),/10 MB/);
+assert.equal(JSON.parse(validateLevelText('\uFEFF{"LevelData":[{}]}')).LevelData.length,1);
+console.log('PASS: local JSON selection normalizes both native wrappers, handles BOM, malformed files and size bounds.');

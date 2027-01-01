@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>com.zero.gardendless</id>
-  <name>PvZ2 Gardendless</name>
+  <name>PvZ2 Gardendless Community Edition</name>
   <summary>Play Gardendless and manage game profiles</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary</project_license>

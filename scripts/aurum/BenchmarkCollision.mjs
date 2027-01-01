@@ -9,10 +9,10 @@ let module;for(const node of source.statements){const call=node.expression;if(ts
 assert.ok(module);let factory,line;
 function visit(node){
  if(ts.isCallExpression(node)&&node.arguments[0]&&ts.isStringLiteral(node.arguments[0])&&node.arguments[0].text==='Rectangle')factory=node.arguments[1].getText(source);
- if(ts.isFunctionDeclaration(node)&&node.name?.text==='D')line=node.getText(source);
+ if(ts.isFunctionDeclaration(node)&&node.name?.text==='A')line=node.getText(source);
  ts.forEachChild(node,visit);
 }visit(module);assert.ok(factory&&line);
-const Rectangle=vm.runInNewContext(line+'\n('+factory+')',{h:class Vec2{constructor(x,y){this.x=x;this.y=y;}},u:{HALF_PI:Math.PI/2},Math,NaN});
+const Rectangle=vm.runInNewContext(line+'\n('+factory+')',{a:class Vec2{constructor(x,y){this.x=x;this.y=y;}},l:{toRadian:x=>x*Math.PI/180},p:Math.PI/2,i:(Type,prototype,statics)=>{for(const [target,props]of [[Type.prototype,prototype],[Type,statics]])for(const prop of props||[])Object.defineProperty(target,prop.key,{configurable:true,...prop});return Type;},Math,NaN});
 globalThis.window={};globalThis.localStorage={getItem:()=>null,setItem(){}};
 const {createJsModLoader}=await import('../../public/gpnext/mods/JsModLoader.js');
 const {aurumHost}=await import('../../public/gpnext/runtime/AurumHost.js');

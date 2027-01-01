@@ -234,6 +234,8 @@ function H(e2) {
   return o2.map(([, e3], t3) => [l2 ? s2[t3].slice(c2.length + 1) : s2[t3], e3]);
 }
 var U = new TextEncoder(), W = new TextDecoder(`utf-8`, { fatal: true }), G = (e2) => B(e2, { label: `snapshot path` }), K = (e2, t2) => e2.length === t2.length && e2.every((e3, n2) => e3 === t2[n2]);
+const verifiedSnapshots = new WeakSet();
+function isVerifiedSnapshot(value) {return verifiedSnapshots.has(value);}
 async function q(e2) {
   let t2 = /* @__PURE__ */ new Map();
   for (let [n3, r3] of e2) {
@@ -255,7 +257,7 @@ async function q(e2) {
     s2.setUint32(c2, r3.length), c2 += 4, s2.setBigUint64(c2, BigInt(a3.length)), c2 += 8, o2.set(r3, c2), c2 += r3.length, o2.set(a3, c2), c2 += a3.length;
   }
   let l2 = new Uint8Array(await globalThis.crypto.subtle.digest(`SHA-256`, o2)), u2 = Array.from(l2, (e3) => e3.toString(16).padStart(2, `0`)).join(``);
-  return Object.freeze({ digest: u2, listPaths: () => [...n2], readBytes(e3) {
+  const snapshot = Object.freeze({ digest: u2, listPaths: () => [...n2], readBytes(e3) {
     return t2.get(G(e3))?.slice() ?? null;
   }, readText(e3) {
     let n3 = t2.get(G(e3));
@@ -266,6 +268,8 @@ async function q(e2) {
       throw Object.assign(Error(`Package file is not valid UTF-8: ${e3}`), { code: `FILES_INVALID_UTF8` });
     }
   } });
+  verifiedSnapshots.add(snapshot);
+  return snapshot;
 }
 async function J(t2) {
   if (typeof Worker != `function` || t2.byteLength < 512 * 1024) return q(H(t2));
@@ -324,6 +328,7 @@ async function Z(e2, t2) {
   return J(i2);
 }
 export {
+  isVerifiedSnapshot,
   B as a,
   z as i,
   q as n,

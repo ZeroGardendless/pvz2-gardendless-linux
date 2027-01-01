@@ -4,7 +4,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const target = path.join(root, 'src-tauri/target/flatpak');
+const target = process.env.GARDENDLESS_FLATPAK_TARGET ? path.resolve(process.env.GARDENDLESS_FLATPAK_TARGET) : path.join(root, 'src-tauri/target/flatpak');
 const source = path.join(target, 'source');
 const app = path.join(target, 'app');
 const repo = path.join(target, 'repo');
@@ -32,10 +32,7 @@ try {
       await run('flatpak', ['info', reference], {stdio: 'ignore'});
     }
   }
-  await run('node', ['scripts/launcher/ReleaseNotes.mjs']);
-  await run('node', ['scripts/launcher/AssetRevision.mjs']);
-  await run('node', ['scripts/launcher/RenderCatalog.mjs']);
-  await run('node', ['scripts/aurum/Bundle.mjs']);
+  await run('node', ['scripts/native/PrepareHost.mjs']);
   await run('npm', ['run', 'check']);
   await mkdir(target, {recursive: true});
   // Preserve verified vendored crates and their mtimes across frontend builds.
@@ -94,8 +91,10 @@ try {
     await run('flatpak', ['build-finish', `--command=${manifest.command}`, ...manifest['finish-args'], app]);
     await run('flatpak', ['build-export', '--arch=x86_64', repo, app, 'test']);
     const artifact = path.join(target, 'gardendless-linux-x64.flatpak');
-    await run('flatpak', ['build-bundle', '--arch=x86_64', '--runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo', repo, artifact, manifest['app-id'], 'test']);
-    console.log(`\nFlatpak: ${artifact}`);
+    if (!process.argv.includes('--no-bundle')) await run('flatpak', ['build-bundle', '--arch=x86_64', '--runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo', repo, artifact, manifest['app-id'], 'test']);
+    // Keep the current export and one parent, rather than every local asset revision.
+    await run('flatpak', ['build-update-repo', '--prune', '--prune-depth=1', repo]);
+    console.log(process.argv.includes('--no-bundle') ? `\nFlatpak repository: ${repo} (portable bundle skipped)` : `\nFlatpak: ${artifact}`);
   } else {
     console.log(`\nPrepared offline Flatpak sources: ${target}`);
   }

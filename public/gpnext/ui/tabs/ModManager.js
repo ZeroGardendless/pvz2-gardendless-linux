@@ -1,3 +1,4 @@
+import { matchesModFilter } from '../ModFilter.js';
 import { createModCardLoader } from "../ModCard.js";
 import { l as packSection } from "../Components.js";
 import { isJsModdingRuntimeEnabled } from "../../core/SettingsStore.js";
@@ -88,6 +89,7 @@ function _({ prepare: e2, storage: n2, hasUnsavedChanges: i2, restart: o2 = () =
 }
 function v(e2, i2 = null, o2 = null, s2 = null) {
   const loadCard = createModCardLoader((id) => e2.describe(id));
+  let modQuery = "", modFilter = "all", reordering = false;
   let c2, l2, u2, d2 = false, f2 = false, p2 = null, m2 = null, h2 = null, g2 = false, _2 = null, v2 = null, y2 = null, b = null, x = 0, S = null, C = (e3) => JSON.stringify(e3.map(({ id: e4, enabled: t2 }) => ({ id: e4, enabled: t2 }))), w = () => l2 && C(l2) !== C(u2.desired.mods), T = () => {
     u2 = e2.getState(), l2 = structuredClone(u2.desired.mods), m2 = null;
   }, E = (e3) => {
@@ -311,12 +313,65 @@ function v(e2, i2 = null, o2 = null, s2 = null) {
       let n2 = document.createElement(`div`);
       n2.className = `gp-mod-notice`, n2.append(E(t(`requirements.jsSuspended`))), e2.openRequirementSettings && n2.append(r(t(`requirements.open.experimental`), () => e2.openRequirementSettings(`experimental`), { small: true })), c2.append(n2);
     }
-    const packGroups = /* @__PURE__ */ new Map();
-    for (const enabled of [true, false]) if (l2.some((pack) => Boolean(pack.enabled || pack.suspendedByJsModding) === enabled)) {
-      const section = packSection(t(enabled ? "patcher.packs" : "patcher.disabledPacks"), []);
-      c2.append(section);
-      packGroups.set(enabled, section._body);
+    const toolbar = document.createElement('div');
+    toolbar.className = 'gp-mod-filter-bar';
+    const search = document.createElement('input');
+    search.type = 'search'; search.className = 'gp-input';
+    search.placeholder = t('selection.search'); search.setAttribute('aria-label', t('selection.search'));
+    search.value = modQuery; search.disabled = reordering;
+    const filter = document.createElement('select'); filter.className = 'gp-select';
+    filter.setAttribute('aria-label', t('selection.filter'));
+    for (const key of ['all','enabled','disabled','pending']) {
+      const option = document.createElement('option'); option.value = key;
+      option.textContent = t('selection.filter.' + key); option.selected = key === modFilter;
+      filter.append(option);
     }
+    filter.disabled = reordering;
+    const count = document.createElement('span'); count.className = 'gp-text-muted'; count.setAttribute('role','status');
+    const reorder = r(t(reordering ? 'selection.finishOrder' : 'selection.reorder'), () => {
+      reordering = !reordering;
+      if (reordering) {modQuery = ''; modFilter = 'all';}
+      F();
+    });
+    reorder.disabled = s3 || l2.length < 2; reorder.setAttribute('aria-pressed', String(reordering));
+    const copyList = r(t('selection.copyList'), async () => {
+      try {
+        const lines = l2.map((pack, index) => `${index + 1}. [${pack.enabled ? 'x' : ' '}] ${pack.fallbackName || pack.id} ${pack.version || ''} (${pack.id})`);
+        await navigator.clipboard.writeText(lines.join('\n'));
+        o(t('common.success'), 'success');
+      } catch { o(t('settings.modSettingsClipboard'), 'error'); }
+    });
+    const reload = e2.refresh && r(t('selection.reloadPacks'), async () => {
+      if (s3 || w()) return;
+      f2 = true; m2 = null; F();
+      try {
+        await e2.refresh({force:true});
+        const warnings = e2.refresh.getWarnings?.() || [];
+        T();
+        if (warnings.length) m2 = Error(warnings.join('\n'));
+        else o(t('selection.diskRefreshed'), 'success');
+      } catch (error) {m2 = error;}
+      finally {f2 = false; F();}
+    });
+    if (reload) {reload.disabled = s3 || w(); toolbar.append(reload);}
+    toolbar.append(search, filter, reorder, copyList, count); c2.append(toolbar);
+    const packGroups = new Map(), rows = [];
+    for (const enabled of (reordering ? [true] : [true, false])) {
+      if (!reordering && !l2.some(pack => Boolean(pack.enabled || pack.suspendedByJsModding) === enabled)) continue;
+      const section = packSection(t(reordering ? 'selection.filter.all' : enabled ? 'patcher.packs' : 'patcher.disabledPacks'), []);
+      c2.append(section); packGroups.set(enabled, section._body);
+    }
+    const applyFilter = () => {
+      let visible = 0;
+      for (const {row, pack} of rows) {
+        row.hidden = !matchesModFilter(pack, y3.active.configuration.mods.find(active => active.id === pack.id), modQuery, modFilter);
+        if (!row.hidden) visible++;
+      }
+      for (const body of packGroups.values()) body.parentElement.hidden = ![...body.children].some(row => !row.hidden);
+      count.textContent = t('selection.showing', visible, l2.length);
+    };
+    search.addEventListener('input', () => {modQuery = search.value; applyFilter();});
+    filter.addEventListener('change', () => {modFilter = filter.value; applyFilter();});
     if (!l2.length) c2.appendChild(E(t(`selection.empty`)));
     l2.forEach((i3, o4) => {
       let u3 = document.createElement(`div`);
@@ -336,20 +391,20 @@ function v(e2, i2 = null, o2 = null, s2 = null) {
         }
         t2.loading = false, b === t2 && F();
       });
-      h3.classList.add(`gp-mod-name`), h3.disabled = s3, h3.dataset.modFocus = i3.id + `:details`;
+      h3.textContent = p3, h3.classList.add(`gp-mod-name`), h3.disabled = s3, h3.dataset.modFocus = i3.id + `:details`;
       let g3 = document.createElement(`div`);
       if (g3.className = `gp-mod-info gp-pack-info`, g3.append(h3), i3.suspendedByJsModding) {
         let e3 = document.createElement(`span`);
         e3.className = `gp-mod-status`, e3.textContent = t(`requirements.paused`), g3.append(e3);
       }
-      const toggle = r(t(i3.enabled ? "patcher.disablePack" : "patcher.enablePack"), () => {
-        i3.enabled = !i3.enabled;
-        m2 = null;
-        F();
-      }, { small: true, variant: i3.enabled ? "danger" : "success" });
+      const selection = document.createElement('label'); selection.className = 'gp-mod-enable-choice';
+      const toggle = document.createElement('input'); toggle.type = 'checkbox'; toggle.className = 'gp-checkbox';
+      toggle.checked = i3.enabled === true;
+      toggle.setAttribute('aria-label', t('selection.enableNamed', p3));
+      toggle.addEventListener('change', () => {i3.enabled = toggle.checked; m2 = null; F();});
       toggle.disabled = s3 || i3.suspendedByJsModding === true;
-      toggle.dataset.modFocus = i3.id + `:toggle`;
-      d3.append(toggle);
+      toggle.dataset.modFocus = i3.id + ':toggle';
+      selection.append(toggle, document.createTextNode(t('selection.enabled'))); d3.append(selection);
       u3.append(artwork, g3);
       loadCard(i3, artwork, g3);
       let _3 = (e3, a2, c3) => {
@@ -361,12 +416,16 @@ function v(e2, i2 = null, o2 = null, s2 = null) {
       };
       const controls = a(_3(-1, `m6 14 6-6 6 6`, `selection.up`), _3(1, `m6 10 6 6 6-6`, `selection.down`));
       controls.classList.add("gp-pack-ctrl");
-      controls.append(d3);
+      controls.hidden = !reordering;
+      d3.className = "gp-pack-ctrl";
+      u3.append(d3);
       u3.append(controls);
-      packGroups.get(Boolean(i3.enabled || i3.suspendedByJsModding)).append(u3);
+      packGroups.get(reordering || Boolean(i3.enabled || i3.suspendedByJsModding)).append(u3);
+      rows.push({row: u3, pack: i3});
     });
+    applyFilter();
     {
-      let n2 = r(t(d2 ? `patcher.saveAndReloading` : `patcher.saveAndReload`), async () => {
+      let n2 = r(t(d2 ? `application.checking` : `application.apply`), async () => {
         if (!d2) {
           d2 = true, m2 = null, F();
           try {

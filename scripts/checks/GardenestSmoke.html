@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gardenest visual fixture</title>
+<link rel="stylesheet" href="/launcher/fonts/GoogleSansFlex.css"><link rel="stylesheet" href="/launcher/Themes.css"><link rel="stylesheet" href="/launcher/Styles.css">
+<main><h1>Gardenest</h1><p>Discover creations for the selected profile.</p><div id="browser"></div></main>
+<script type="module">
+import {catalog,gardenestMarkup} from '/launcher/Gardenest.js';
+const projects=[{title:'Luxis Asset Modding',ownerName:'ArtOfLuxis',summary:'Modify game assets and add new ones.',metadata:{containsScripts:true,packUuid:'luxisassetmodding'},latestDownloadableVersion:{id:'fixture',version:'0.3.4'},stats:{downloadCount:1421}},{title:'A community datapack with a longer name',ownerName:'Community creator',summary:'A description that wraps across multiple lines while keeping the actions aligned and readable.',metadata:{packUuid:'example'},latestDownloadableVersion:{id:'other',version:'1.0.0'}}];
+catalog.result={projects,totalPages:3};document.querySelector('#browser').innerHTML=gardenestMarkup();
+</script>

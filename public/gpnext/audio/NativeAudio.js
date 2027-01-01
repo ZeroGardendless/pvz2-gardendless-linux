@@ -96,7 +96,7 @@ class NativeAudioEngine extends AudioEngine {
   async load(rawUrl) {
     const url = new URL(rawUrl, this.host.location.href);
     const path = decodeURIComponent(url.pathname).replace(/^\//, "");
-    if (url.origin === new URL(this.host.location.href).origin && path.startsWith("assets/") && /\.(?:m4a|mp3)$/i.test(path)) {
+    if (url.origin === new URL(this.host.location.href).origin && (path.startsWith("assets/") || path.startsWith("audio/")) && /\.(?:m4a|mp3)$/i.test(path)) {
       try {
         if (!this.metadata.has(path)) {
           const task = (this.metadataQueue ||= new WorkQueue(4)).run(() => this.invoke("native_audio_metadata", { path })).catch((error) => {

@@ -174,7 +174,14 @@ function b(e2, { prepare: n2, installStore: r2, canEdit: a2 = () => true, getEdi
     let l3 = false;
     return Object.freeze({ name: o2.fallbackName || t2, async commit() {
       if (i2(), l3) throw Error(`Uninstall already committed`);
-      return await n2(c2), i2(), l3 = true, e2.saveDesired(c2, r3.desired.revision);
+      await n2(c2); i2();
+      const restore = await r2.retire?.(o2.contentDigest);
+      try {
+        const result = await e2.saveDesired(c2, r3.desired.revision);
+        l3 = true; return result;
+      } catch (error) {
+        await restore?.(); throw error;
+      }
     } });
   }, async describe(n3) {
     let a3 = e2.getState(), l3 = x(), u3 = l3.desired.mods.find((e3) => e3.id === n3);

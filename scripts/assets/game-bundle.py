@@ -5,7 +5,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 import zipfile
 
-ROOTS = {'application.js', 'index.js', 'style.css', 'src', 'assets', 'cocos-js'}
+ROOTS = {'engine', 'src', 'assets', 'cocos-js', 'audio', 'app-info.json', 'docs'}
 
 def allowed(name):
     path = PurePosixPath(name)

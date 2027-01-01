@@ -137,16 +137,18 @@ export function installControls(root = document, {menuClass = '', buttonClass = 
     window.addEventListener('resize', schedulePosition);
     // Ripples and dropdown options never change the underlying form controls.
     // Coalesce actual form changes, without rescanning the page for every animation node.
-    const decoration = node => node.nodeType === 1 && node.matches('.press-ripple, .select-menu, .select-option, .select-control');
+    const affectsSelect = node => node.nodeType === 1 &&
+        (node.matches('select, option, optgroup') || node.querySelector('select'));
     const observer = new MutationObserver(records => {
         const changed = records.some(record => record.type === 'attributes'
-            ? record.target.matches('select')
-            : [...record.addedNodes, ...record.removedNodes].some(node => !decoration(node)));
+            ? record.target.matches('select, option, optgroup')
+            : (record.target.parentElement?.closest('select') || record.target.closest?.('select')) ||
+                [...record.addedNodes, ...record.removedNodes].some(affectsSelect));
         // MutationObserver already batches changes. Enhance here, before the
         // renderer's queued focus restoration looks for the replacement button.
         if (changed) sync();
     });
-    observer.observe(root.body || root, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+    observer.observe(root.body || root, { childList: true, subtree: true, attributes: true, characterData: true, attributeFilter: ['disabled', 'selected', 'label', 'hidden', 'aria-label'] });
     sync();
     return {close};
 }

@@ -413,7 +413,8 @@ fn list_profile(root: &Path) -> Result<Vec<Package>, String> {
                 if digest.len() != 64 || !digest.bytes().all(|b| b.is_ascii_hexdigit()) {
                     return Err("Invalid installed package digest".into());
                 }
-                let mut package = inspect(&base.join("installed").join(digest))?;
+                let data_root = base.parent().ok_or("Missing profile root")?;
+                let mut package = inspect(&crate::gpnext::package_directory(data_root, digest)?)?;
                 package.file_name = entry["id"].as_str().unwrap_or(&package.uuid).to_owned();
                 package.managed = true;
                 package.enabled = entry["enabled"] == true;

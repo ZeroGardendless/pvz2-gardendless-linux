@@ -2,11 +2,11 @@
 
 ## 游戏信息
 
-- 由 <span class="author">@南Garden</span>（来自 Bilibili 和 Youtube）。
-- 动画由 <span class="author">@南Garden</span>、<span class="author">@索菲sophine</span>、<span class="author">@莱池_余垛</span> 制作。
-- 贴图来自原版（由 <span class="author">@萌新迎风听雨</span> 的 Pop Studio 解包），以及由 <span class="author">@南Garden</span>、<span class="author">@AIM752</span>、<span class="author">@索菲sophine</span>、<span class="author">@莱池_余垛</span>、<span class="author">@沉默Ace_</span>（来自 Bilibili）和 <span class="author">@卡爾小枇杷</span>（来自 Bilibili，Youtube 账号为 <span class="author">@loquatceres16</span>）制作。
+- 由 <a class="link" href="https://space.bilibili.com/355909245" target="_blank"><span class="author">@南Garden</span></a>（来自 Bilibili 和 Youtube）。
+- 动画由 <a class="link" href="https://space.bilibili.com/355909245" target="_blank"><span class="author">@南Garden</span></a>、<a class="link" href="https://space.bilibili.com/280569433" target="_blank"><span class="author">@索菲sophine</span></a>、<a class="link" href="https://space.bilibili.com/296537573" target="_blank"><span class="author">@莱池_余垛</span></a> 制作。
+- 贴图来自原版（由 <a class="link" href="https://space.bilibili.com/411256864" target="_blank"><span class="author">@萌新迎风听雨</span></a> 的 Pop Studio 解包），以及由 <a class="link" href="https://space.bilibili.com/355909245" target="_blank"><span class="author">@南Garden</span></a>、<a class="link" href="https://space.bilibili.com/1210923344" target="_blank"><span class="author">@AIM752</span></a>、<a class="link" href="https://space.bilibili.com/280569433" target="_blank"><span class="author">@索菲sophine</span></a>、<a class="link" href="https://space.bilibili.com/296537573" target="_blank"><span class="author">@莱池_余垛</span></a>、<a class="link" href="https://space.bilibili.com/3546686152509612" target="_blank"><span class="author">@沉默Ace_</span></a>（来自 Bilibili）和 <a class="link" href="https://space.bilibili.com/51234566" target="_blank"><span class="author">@卡爾小枇杷</span></a>（来自 Bilibili，Youtube 账号为 <a class="link" href="https://www.youtube.com/@loquatceres16" target="_blank"><span class="author">@loquatceres16</span></a>）制作。
 - 音乐来自原版，以及由 <span class="author">@刘振宇Hubery</span> （来自 Bilibili）。
-- 关卡由 <span class="author">@莱池_余垛</span>、<span class="author">@星痕_Hoshiato</span>、<span class="author">@P-Smithvanizi</span>、<span class="author">@一只衫竹</span>、<span class="author">@砹化钫_FrAt</span>、<span class="author">@丽丽喵~</span>、<span class="author">@Penelo-P-E</span>、<span class="author">@QingHuan_清欢</span>、<span class="author">@猹派CharaPad</span> 制作。
+- 关卡由 <a class="link" href="https://space.bilibili.com/296537573" target="_blank"><span class="author">@莱池_余垛</span></a>、<a class="link" href="https://space.bilibili.com/216725433" target="_blank"><span class="author">@星痕_Hoshiato</span></a>、<a class="link" href="https://space.bilibili.com/565690942" target="_blank"><span class="author">@P-Smithvanizi</span></a>、<a class="link" href="https://space.bilibili.com/492673340" target="_blank"><span class="author">@一只衫竹</span></a>、<a class="link" href="https://space.bilibili.com/1894847813" target="_blank"><span class="author">@砹化钫_FrAt</span></a>、<span class="author">@丽丽喵~</span>、<a class="link" href="https://space.bilibili.com/3706947375204952" target="_blank"><span class="author">@Penelo-P-E</span></a>、<a class="link" href="https://space.bilibili.com/1042542186" target="_blank"><span class="author">@QingHuan_清欢</span></a>、<a class="link" href="https://space.bilibili.com/1473508143" target="_blank"><span class="author">@猹派CharaPad</span></a>、<a class="link" href="https://space.bilibili.com/1322709281" target="_blank"><span class="author">@蔓逐I蝶舞</span></a> 制作。
 - 官方网站（<a class="link" href="https://pvzge.com" target="_blank">pvzge.com</a>），由 <span class="author">@绫墨依言</span> 制作。
 - 本同人游戏仅为<span class="warning">预发布版本</span>！希望大家能找出游戏中的 BUG！
 - 按 <kbd>F4</kbd> / <kbd>F11</kbd> 进入全屏。
@@ -96,4 +96,4 @@ GitHub关卡窗口中由“沙盒”关卡。对于沙盒模式各个按钮的�
 
 ---
 
-<span class="muted">由 <span class="author">@索菲sophine</span> 总结</span>
+<span class="muted">由 <a class="link" href="https://space.bilibili.com/280569433" target="_blank"><span class="author">@索菲sophine</span></a> 总结</span>

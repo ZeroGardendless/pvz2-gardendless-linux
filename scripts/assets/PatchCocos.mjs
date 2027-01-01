@@ -15,7 +15,10 @@ export async function applyCocosPatches() {
     if (!source.includes(marker)) throw new Error(`Cocos compatibility changed: missing ${marker}`);
   }
   const manifest = JSON.parse(await readFile(new URL('../../public/audio/manifest.json', import.meta.url), 'utf8'));
-  if (!Object.keys(manifest).length || Object.values(manifest).some(path => typeof path !== 'string' || path.split('/').includes('..'))) throw new Error('Invalid named audio manifest');
+  if (!Object.keys(manifest).length || Object.values(manifest).some(entry => {
+    const paths = Array.isArray(entry) ? entry : [entry];
+    return !paths.length || paths.some(path => typeof path !== 'string' || !path || path.startsWith('/') || path.split('/').includes('..'));
+  })) throw new Error('Invalid named audio manifest');
   console.log('Validated Cocos runtime hooks and named audio manifest; upstream bundles remain unchanged.');
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await applyCocosPatches();

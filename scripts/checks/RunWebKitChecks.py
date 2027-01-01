@@ -10,7 +10,7 @@ import threading
 from urllib.parse import urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parents[2]
-CHECKS = ['UiStabilitySmoke', 'GameWindowsSmoke', 'OverlaySmoke', 'CullingSmoke']
+CHECKS = ['UiStabilitySmoke', 'GameWindowsSmoke', 'OverlaySmoke', 'ControlGeometrySmoke', 'CullingSmoke', 'UiMechanicsSmoke', 'EditorEntrySmoke', 'PolishSmoke']
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -39,7 +39,7 @@ class Handler(SimpleHTTPRequestHandler):
                 '<script type="module" src="launcher/RenderExport.js">',
                 '<script>window.__GD_RENDER_LIBRARY__=true;</script><script type="module" src="/__culling.js">').encode()
         else:
-            content = (ROOT / 'scripts/checks' / (name + '.html')).read_bytes()
+            content = (ROOT / 'scripts/checks' / (name + '.html')).read_text().replace('tauri://localhost/', '/').encode()
         self.send_content(content, 'text/html')
 
     def do_POST(self):

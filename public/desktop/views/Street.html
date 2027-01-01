@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head><script>window.streetBoardAPI=parent.__gardendlessPanels[new URLSearchParams(location.search).get("id")];</script>
+    <meta charset="UTF-8">
+    <title>Street Board</title>
+    <style>
+        @font-face {
+            font-family: 'Default';
+            src: url('./fonts/Default.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Default', system-ui, 'Segoe UI', sans-serif;
+            font-stretch: 125%;
+            color: #d4d4d4;
+        }
+
+        :root {
+            /* 由主进程通过 street-board:state 写入，窗口尺寸变了会同步更新 */
+            --tab-h: 48px;
+            --tab-font: 17px;
+        }
+
+        /* ===== 折叠后露出的横条 ===== */
+        /* 外层只负责铺满窗口；真正的条幅固定 320x48，整体等比缩放 */
+        #tab {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.12s linear;
+        }
+
+        #tab-inner {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 12px;
+            border-radius: 12px;
+            background: rgba(17, 8, 26, 0.84);
+            border: 2px solid rgba(161, 110, 255, 0.5);
+            color: #ffd479;
+            font-size: var(--tab-font, 17px);
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: background 0.12s linear;
+        }
+
+        #tab:hover #tab-inner {
+            background: rgba(33, 16, 48, 0.92);
+        }
+
+        #tab-hint {
+            font-size: 0.82em;
+            opacity: 0.8;
+            color: #ffc4e6;
+        }
+
+        /* 展开后横条变成面板的标题栏（高度由主进程给，紧贴面板） */
+        #tab {
+            height: 100%;
+        }
+
+        body.expanded #tab {
+            height: var(--tab-h);
+        }
+
+        body.expanded #tab-inner {
+            border-radius: 12px 12px 0 0;
+            border-bottom-color: rgba(161, 110, 255, 0.2);
+        }
+
+        body.expanded #tab-hint {
+            transform: rotate(180deg);
+        }
+
+        /* ===== 展开后的面板 ===== */
+        /* 直接从条幅底部开始，中间不留空隙 */
+        #panel {
+            position: absolute;
+            left: 0;
+            top: var(--tab-h);
+            width: 100%;
+            height: calc(100% - var(--tab-h));
+            display: none;
+            opacity: 0;
+            transition: opacity 0.12s linear;
+        }
+
+        body.expanded #panel {
+            display: block;
+        }
+
+        #scale-wrapper {
+            width: 320px;
+            height: 340px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: 0 0;
+        }
+
+        #board {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 8px 10px 6px;
+            border-radius: 0 0 12px 12px;
+            background: rgba(17, 8, 26, 0.84);
+            border: 2px solid rgba(161, 110, 255, 0.5);
+            border-top: none;
+            color: #ffc4e6;
+            font-size: 16px;
+            line-height: 1.3;
+        }
+
+        #title {
+            flex: none;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            color: #ffd479;
+            margin-bottom: 2px;
+        }
+
+        #reset {
+            flex: none;
+            text-align: center;
+            font-size: 13px;
+            opacity: 0.72;
+            margin-bottom: 6px;
+        }
+
+        #list {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 3px 2px;
+            border-radius: 6px;
+        }
+
+        .row.me {
+            background: rgba(143, 227, 136, 0.12);
+        }
+
+        .rank {
+            flex: none;
+            width: 24px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.85;
+        }
+
+        .rank.top1 {
+            color: #ffd700;
+        }
+
+        .rank.top2 {
+            color: #c8c8c8;
+        }
+
+        .rank.top3 {
+            color: #cd7f32;
+        }
+
+        .rank.top1,
+        .rank.top2,
+        .rank.top3 {
+            font-weight: bold;
+            opacity: 1;
+        }
+
+        .avatar {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: rgba(255, 206, 110, 0.15);
+            border: 1px solid rgba(255, 206, 110, 0.35);
+        }
+
+        .name {
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .row.me .name {
+            color: #8fe388;
+            font-weight: bold;
+        }
+
+        .rating {
+            flex: none;
+            opacity: 0.85;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #footer {
+            flex: none;
+            margin-top: 4px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 206, 110, 0.25);
+            display: none;
+        }
+
+        #footer.show {
+            display: block;
+        }
+
+        #footer-label {
+            font-size: 13px;
+            opacity: 0.65;
+            padding: 0 2px 3px;
+        }
+
+        #hint {
+            flex: none;
+            padding: 6px;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        #retry-wrap {
+            text-align: center;
+        }
+
+        #retry {
+            margin-top: 8px;
+            padding: 4px 12px;
+            border: 1px solid rgba(255, 206, 110, 0.5);
+            border-radius: 8px;
+            background: rgba(255, 206, 110, 0.12);
+            color: #ffe9c4;
+            font-family: inherit;
+            font-stretch: inherit;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #retry:hover {
+            background: rgba(255, 206, 110, 0.22);
+        }
+
+        #list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #list::-webkit-scrollbar-thumb {
+            background: rgba(255, 206, 110, 0.35);
+            border-radius: 3px;
+        }
+    </style>
+<link rel="stylesheet" href="../Menus.css"><link rel="stylesheet" href="../Menus.css"></head>
+
+<body class="collapsed">
+    <div id="tab">
+        <div id="tab-inner">
+            <span id="tab-text">街区排行榜</span>
+            <span id="tab-hint">▾</span>
+        </div>
+    </div>
+
+    <div id="panel">
+        <div id="scale-wrapper">
+            <div id="board">
+                <div id="title">街区排行榜</div>
+                <div id="reset"></div>
+                <div id="list"></div>
+                <div id="footer">
+                    <div id="footer-label"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const LANG = params.get('lang') === 'zh' ? 'zh' : 'en';
+
+        const TEXT = {
+            zh: {
+                title: '街区排行榜',
+                collapsed: '街区排行榜 · {0} 位居民',
+                reset: '街区重排 · 还剩 {0}',
+                soon: '街区即将重排',
+                dayHour: '{0} 天 {1} 小时',
+                hourMin: '{0} 小时 {1} 分',
+                minute: '{0} 分钟',
+                empty: '这条街还没有居民',
+                failed: '加载失败',
+                loading: '加载中…',
+                retry: '重试',
+                myRank: '我的排名',
+                notRanked: '未上榜',
+                street: '第 {0} 街区 · {1} 位居民',
+            },
+            en: {
+                title: 'Street Board',
+                collapsed: 'Street Board · {0} residents',
+                reset: 'Streets shuffle in {0}',
+                soon: 'Streets shuffle soon',
+                dayHour: '{0}d {1}h',
+                hourMin: '{0}h {1}m',
+                minute: '{0}m',
+                empty: 'No residents in this street',
+                failed: 'Failed to load',
+                loading: 'Loading…',
+                retry: 'Retry',
+                myRank: 'MY RANK',
+                notRanked: 'Not ranked',
+                street: 'Street {0} · {1} residents',
+            },
+        }[LANG];
+
+        const $tab = document.getElementById('tab');
+        const $tabText = document.getElementById('tab-text');
+        const $panel = document.getElementById('panel');
+        const $wrap = document.getElementById('scale-wrapper');
+        const $title = document.getElementById('title');
+        const $reset = document.getElementById('reset');
+        const $list = document.getElementById('list');
+        const $footer = document.getElementById('footer');
+        const $footerLabel = document.getElementById('footer-label');
+
+        const API = window.streetBoardAPI || null;
+
+        const BASE_WIDTH = 320;
+        const BASE_HEIGHT = 340;
+
+        // 最后一次渲染的数据，用来更新横条上的文字
+        let lastData = null;
+
+        function adjustScale() {
+            const w = $panel.clientWidth || window.innerWidth;
+            const h = $panel.clientHeight || window.innerHeight;
+            const scale = Math.min(w / BASE_WIDTH, h / BASE_HEIGHT);
+            const offsetX = (w - BASE_WIDTH * scale) / 2;
+            // 顶部对齐：内容和条幅紧贴，避免居中留出空档
+            const offsetY = 0;
+            $wrap.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+        }
+
+        // 窗口尺寸变化：
+        // 折叠时整个窗口就是条幅，高度直接可用；展开时等主进程推新的 tabHeight
+        window.addEventListener('resize', () => {
+            if (document.body.classList.contains('expanded')) {
+                adjustScale();
+                adjustTabScale();
+            } else {
+                setExpanded(false, window.innerHeight);
+            }
+        });
+
+        function fmt(key, ...args) {
+            let s = TEXT[key] || '';
+            args.forEach((v, i) => { s = s.split(`{${i}}`).join(String(v)); });
+            return s;
+        }
+
+        // ===== 折叠 / 展开 =====
+
+        /** 条幅铺满整个条幅区域，只把字号按 320x48 设计稿等比缩放（留 0.3 倍保证可读） */
+        function adjustTabScale() {
+            const areaH = document.body.classList.contains('expanded')
+                ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tab-h')) || 48
+                : window.innerHeight;
+
+            const scale = Math.min(window.innerWidth / 320, areaH / 48);
+            document.documentElement.style.setProperty('--tab-font', `${17 * Math.max(0.3, scale)}px`);
+        }
+
+        function setExpanded(expanded, tabHeight) {
+            const h = Number(tabHeight) > 0 ? Number(tabHeight) : 48;
+
+            document.documentElement.style.setProperty('--tab-h', `${h}px`);
+
+            document.body.classList.toggle('expanded', !!expanded);
+            document.body.classList.toggle('collapsed', !expanded);
+
+            updateTabText();
+            adjustTabScale();
+            adjustScale();
+        }
+
+        /** 主进程推来的状态：{ expanded, tabHeight }（兼容旧的布尔值） */
+        function applyState(state) {
+            if (state && typeof state === 'object') {
+                setExpanded(!!state.expanded, state.tabHeight);
+            } else {
+                // 旧版只发布尔值：条幅高度用设计值，别拿窗口高度（会把面板压成 0）
+                setExpanded(!!state, 48);
+            }
+        }
+
+        function updateTabText() {
+            const street = lastData && lastData.street;
+            if (!street || street.size === undefined || street.no === undefined) {
+                $tabText.textContent = TEXT.title;
+                return;
+            }
+
+            // 「居民」= 这条街的总人数（含自己）
+            const residents = Math.max(0, Number(street.size || 0));
+            $tabText.textContent = document.body.classList.contains('expanded')
+                ? TEXT.title
+                : fmt('collapsed', residents);
+        }
+
+        $tab.addEventListener('click', () => {
+            // 展开时再点一下横幅 = 收起
+            if (document.body.classList.contains('expanded')) {
+                API && API.collapse && API.collapse();
+                return;
+            }
+            API && API.expand && API.expand();
+        });
+
+        // 鼠标离开窗口 → 收起。
+        // 不用时间保护（会漏掉“刚展开就移走”的情况），改成判断指针是否真的在窗口外：
+        // 窗口 resize 时 Chromium 补发的 mouseleave 坐标仍在窗口内，会被忽略。
+        function collapseIfExpanded(e) {
+            if (!document.body.classList.contains('expanded')) return;
+
+            const outside = !e
+                || e.clientX <= 0
+                || e.clientY <= 0
+                || e.clientX >= window.innerWidth
+                || e.clientY >= window.innerHeight;
+
+            if (!outside) return;
+
+            API && API.collapse && API.collapse();
+        }
+
+        document.documentElement.addEventListener('mouseleave', collapseIfExpanded);
+
+        // 有些情况下（窗口 resize、子元素切换）只会触发 mouseout，这里补一条：
+        // relatedTarget 为空代表指针离开了窗口
+        document.addEventListener('mouseout', (e) => {
+            if (!e.relatedTarget && !e.toElement) collapseIfExpanded(e);
+        });
+
+        // 再兜一层：窗口是透明的，指针可能still在窗口里但已经离开横幅/面板的可视区域。
+        // 连续 250ms 不在两者矩形内就收起。
+        let outsideTimer = null;
+
+        document.addEventListener('mousemove', (e) => {
+            if (!document.body.classList.contains('expanded')) return;
+
+            const x = e.clientX;
+            const y = e.clientY;
+            const inside = (el) => {
+                const r = el.getBoundingClientRect();
+                return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+            };
+
+            if (inside($tab) || inside($panel)) {
+                if (outsideTimer !== null) {
+                    clearTimeout(outsideTimer);
+                    outsideTimer = null;
+                }
+                return;
+            }
+
+            if (outsideTimer === null) {
+                outsideTimer = setTimeout(() => {
+                    outsideTimer = null;
+                    collapseIfExpanded();
+                }, 250);
+            }
+        });
+
+        // ===== 重排倒计时（全部在 Electron 里算）=====
+        let nextUpdateAt = 0;
+        let resetTimer = null;
+
+        function resetText() {
+            const left = Number(nextUpdateAt) - Date.now();
+            if (!Number.isFinite(left) || left <= 60 * 1000) return TEXT.soon;
+
+            const totalMin = Math.floor(left / 60000);
+            const days = Math.floor(totalMin / 1440);
+            const hours = Math.floor((totalMin % 1440) / 60);
+            const mins = totalMin % 60;
+
+            if (days > 0) return fmt('dayHour', days, hours);
+            if (hours > 0) return fmt('hourMin', hours, mins);
+            return fmt('minute', mins);
+        }
+
+        function refreshReset() {
+            if (!nextUpdateAt) {
+                $reset.textContent = '';
+                return;
+            }
+            $reset.textContent = fmt('reset', resetText());
+        }
+
+        function startResetTimer(value) {
+            nextUpdateAt = Number(value) || 0;
+            if (resetTimer !== null) clearInterval(resetTimer);
+            refreshReset();
+            resetTimer = setInterval(refreshReset, 1000);
+        }
+
+        function clear(el) {
+            while (el.firstChild) el.removeChild(el.firstChild);
+        }
+
+        function rowElement(row) {
+            const item = document.createElement('div');
+            item.className = 'row' + (row.is_me ? ' me' : '');
+
+            const rankNo = Number(row.rank_no) || 0;
+            const rank = document.createElement('span');
+            rank.className = 'rank' + (rankNo === 1 ? ' top1' : rankNo === 2 ? ' top2' : rankNo === 3 ? ' top3' : '');
+            rank.textContent = String(rankNo);
+
+            let avatar;
+            if (row.avatar_url) {
+                avatar = document.createElement('img');
+                avatar.className = 'avatar';
+                avatar.src = row.avatar_url;
+                avatar.draggable = false;
+                avatar.alt = '';
+            } else {
+                avatar = document.createElement('div');
+                avatar.className = 'avatar';
+            }
+
+            const name = document.createElement('span');
+            name.className = 'name';
+            name.textContent = row.display_name || '';
+
+            const rating = document.createElement('span');
+            rating.className = 'rating';
+            rating.textContent = String(row.rating ?? '');
+
+            item.append(rank, avatar, name, rating);
+            return item;
+        }
+
+        function showHint(text, withRetry) {
+            clear($list);
+            const hint = document.createElement('div');
+            hint.id = 'hint';
+            hint.textContent = text;
+            $list.appendChild(hint);
+
+            if (withRetry) {
+                const wrap = document.createElement('div');
+                wrap.id = 'retry-wrap';
+                const btn = document.createElement('button');
+                btn.id = 'retry';
+                btn.textContent = TEXT.retry;
+                btn.onclick = load;
+                wrap.appendChild(btn);
+                $list.appendChild(wrap);
+            }
+        }
+
+        function render(data) {
+            data = data || {};
+            lastData = data;
+
+            const street = data.street || {};
+            const list = data.list || [];
+
+            updateTabText();
+
+            $title.textContent = (street.no === undefined || street.no === null)
+                ? TEXT.title
+                : fmt('street', street.no, Math.max(0, Number(street.size || 0)));
+
+            if (street.next_update_at) {
+                startResetTimer(street.next_update_at);
+            } else {
+                nextUpdateAt = 0;
+                $reset.textContent = '';
+            }
+
+            if (!list.length) {
+                showHint(TEXT.empty, false);
+                $footer.classList.remove('show');
+                return;
+            }
+
+            clear($list);
+            for (const row of list) $list.appendChild(rowElement(row));
+
+            const meRow = $list.querySelector('.row.me');
+            if (meRow) meRow.scrollIntoView({ block: 'center' });
+
+            const me = data.me;
+            if (me) {
+                $footerLabel.textContent = TEXT.myRank;
+                while ($footer.lastChild && $footer.lastChild !== $footerLabel) {
+                    $footer.removeChild($footer.lastChild);
+                }
+                $footer.appendChild(rowElement({
+                    rank_no: me.rank,
+                    display_name: me.display_name,
+                    avatar_url: me.avatar_url,
+                    rating: me.rating,
+                    is_me: true,
+                }));
+                $footer.classList.add('show');
+            } else {
+                $footerLabel.textContent = TEXT.myRank;
+                while ($footer.lastChild && $footer.lastChild !== $footerLabel) {
+                    $footer.removeChild($footer.lastChild);
+                }
+                const note = document.createElement('div');
+                note.style.cssText = 'color:#888;font-size:13px;padding:2px 0;';
+                note.textContent = TEXT.notRanked;
+                $footer.appendChild(note);
+                $footer.classList.add('show');
+            }
+        }
+
+        async function load() {
+            showHint(TEXT.loading, false);
+
+            if (!API) {
+                showHint(TEXT.failed, true);
+                return;
+            }
+
+            let r;
+            try {
+                r = await API.getData();
+            } catch {
+                r = null;
+            }
+
+            if (!r || !r.ok) {
+                showHint((r && r.error) || TEXT.failed, true);
+                $footer.classList.remove('show');
+                return;
+            }
+
+            render(r.data || {});
+        }
+
+        // 初始：折叠状态（高度先用窗口自身高度，主进程随后会推精确值过来）
+        setExpanded(false, window.innerHeight);
+        load();
+
+        if (API && API.onData) {
+            API.onData((payload) => {
+                if (!payload || !payload.ok) return;
+                render(payload.data || {});
+            });
+        }
+
+        if (API && API.onState) {
+            API.onState((state) => applyState(state));
+        }
+
+        // 整体透明度：游戏黑幕越不透明，排行榜越透明
+        let gotOpacity = false;
+        if (API && API.onOpacity) {
+            API.onOpacity((value) => {
+                gotOpacity = true;
+                const v = Math.max(0, Math.min(1, Number(value)));
+                $tab.style.opacity = String(v);
+                $panel.style.opacity = String(v);
+            });
+        }
+
+        // 兜底：1.5 秒还没收到透明度（游戏侧没发），直接显示，避免整块看不见
+        setTimeout(() => {
+            if (gotOpacity) return;
+            $tab.style.opacity = '1';
+            $panel.style.opacity = '1';
+        }, 1500);
+    </script>
+</body>
+
+</html>

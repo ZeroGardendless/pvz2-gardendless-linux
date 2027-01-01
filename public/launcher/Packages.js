@@ -1,5 +1,5 @@
 import {escapeHtml as esc} from './Store.js';
-import {icon} from './Icons.js';
+import {icon} from '../ui/Icons.js';
 export function packageArt(pack) {
     return `<span class="package-art">${pack.icon?.startsWith('data:image/') ? `<img src="${esc(pack.icon)}" alt="" loading="lazy" decoding="async">` : icon('puzzle')}</span>`;
 }

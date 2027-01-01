@@ -43,7 +43,12 @@ function renderAudioTuning(section) {
   }
   select.value = current;
   select.addEventListener("change", () => writeAudioProfile(select.value));
-  label.append(copy, select);
+  if(globalThis.window?.__gdAudio?.backend==='native-pulse'){
+    description.textContent='Native PulseAudio/PipeWire output. Overlapping effects share one output stream.';
+    const test=document.createElement('button');test.type='button';test.className='gp-btn';test.textContent='Test sound';
+    test.onclick=()=>{const audio=window.audioEngine;const name=audio?.listClips().find(name=>name.startsWith('UI_Button'));if(name)audio.play(name,1,.65);else description.textContent='No named audio clips are loaded. Check the game session log.';};
+    label.append(copy,test);
+  }else label.append(copy, select);
   section.append(label);
 }
 export {

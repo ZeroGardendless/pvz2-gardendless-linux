@@ -366,7 +366,7 @@ pub async fn native_audio_metadata(
 ) -> Result<AudioMetadata, String> {
     require_game(&window)?;
     tauri::async_runtime::spawn_blocking(move || {
-        if !path.starts_with("assets/")
+        if !(path.starts_with("assets/") || path.starts_with("audio/"))
             || !(path.ends_with(".m4a") || path.ends_with(".mp3"))
             || path.split('/').any(|part| part == "..")
         {

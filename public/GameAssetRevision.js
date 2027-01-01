@@ -1,2 +1,2 @@
 // Generated from the exact bundled game asset bytes.
-export const GAME_ASSET_REVISION="27998e0b466634286d75ba8543f458612cfce857bc0f761748f2f680a96c9ab0";
+export const GAME_ASSET_REVISION="6065811dc4a445de7b744c02b3958b3b0b2790804c6ebfd317d19c1ff13f64d9";

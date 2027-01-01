@@ -16,7 +16,7 @@ for (const file of await readdir('public/launcher'))
 const html = await readFile('public/index.html', 'utf8');
 assert.ok(html.includes('src="/gpnext/Bootstrap.js"'));
 const bootstrap = await readFile('public/gpnext/Bootstrap.js', 'utf8');
-assert.ok(bootstrap.indexOf('await initializeLauncherContext()') < bootstrap.search(/await import\(["']\.\/GameBootstrap\.js["']\)/));
+assert.ok(bootstrap.indexOf('await initializeLauncherContext()') < bootstrap.indexOf('await import("./GameBootstrap.js")'));
 console.log('Passed: launcher modules, HTML escaping, profile preferences, revision identity and boot ordering.');
 // Profile preferences must apply once, then respect changes made in GPNext.
 function storage() { const values = new Map(); return { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) }; }

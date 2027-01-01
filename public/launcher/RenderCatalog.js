@@ -134,7 +134,7 @@ export const RENDER_ENTRIES=[
     "name": "Fire Peashooter",
     "prefab": "plants/FirePeashooterPLANT",
     "armors": [],
-    "costumes": 1
+    "costumes": 2
   },
   {
     "kind": "plants",
@@ -1566,7 +1566,7 @@ export const RENDER_ENTRIES=[
     "name": "Shadow Peashooter",
     "prefab": "plants/ShadowPeashooterPLANT",
     "armors": [],
-    "costumes": 1
+    "costumes": 2
   },
   {
     "kind": "plants",
@@ -1686,7 +1686,7 @@ export const RENDER_ENTRIES=[
     "name": "Sling Pea",
     "prefab": "plants/SlingPeaPLANT",
     "armors": [],
-    "costumes": 1
+    "costumes": 2
   },
   {
     "kind": "plants",
@@ -1879,6 +1879,62 @@ export const RENDER_ENTRIES=[
     "prefab": "plants/BuduhBoomPLANT",
     "armors": [],
     "costumes": 0
+  },
+  {
+    "kind": "plants",
+    "codename": "headbutter",
+    "name": "Headbutter Lettuce",
+    "prefab": "plants/HeadbutterLettucePLANT",
+    "armors": [],
+    "costumes": 2
+  },
+  {
+    "kind": "plants",
+    "codename": "lightningreedbaby",
+    "name": "Zaptail",
+    "prefab": "plants/LightningReedBabyPLANT",
+    "armors": [],
+    "costumes": 3
+  },
+  {
+    "kind": "plants",
+    "codename": "brainflower",
+    "name": "Brain Sunflower",
+    "prefab": "plants/BrainflowerPLANT",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "plants",
+    "codename": "twinbrainflower",
+    "name": "Brain Twin Sunflower",
+    "prefab": "plants/BrainflowerTwinPLANT",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "plants",
+    "codename": "brainbean",
+    "name": "Brain Bean",
+    "prefab": "plants/BrainBeanPLANT",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "plants",
+    "codename": "primalbrainflower",
+    "name": "Brain Primal Sunflower",
+    "prefab": "plants/PrimalBrainflowerPLANT",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "plants",
+    "codename": "magicshroom",
+    "name": "Magi-shroom",
+    "prefab": "plants/MagicShroomPLANT",
+    "armors": [],
+    "costumes": 1
   },
   {
     "kind": "zombies",
@@ -5693,19 +5749,37 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "LostCityNightLAWN",
-    "name": "LostCityNightLAWN",
-    "prefab": "lawns/LostCityNightLAWN",
+    "codename": "PeaGooFoodPRJ",
+    "name": "PeaGooFoodPRJ",
+    "prefab": "projectiles/PeaGooFoodPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardHeroesLAWN",
+    "name": "FrontyardHeroesLAWN",
+    "prefab": "lawns/FrontyardHeroesLAWN",
     "category": "lawns",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "PeaGooFoodPRJ",
-    "name": "PeaGooFoodPRJ",
-    "prefab": "projectiles/PeaGooFoodPRJ",
-    "category": "projectiles",
+    "codename": "SkyWORLDMAP",
+    "name": "SkyWORLDMAP",
+    "prefab": "worldmaps/SkyWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LostCityNightLAWN",
+    "name": "LostCityNightLAWN",
+    "prefab": "lawns/LostCityNightLAWN",
+    "category": "lawns",
     "armors": [],
     "costumes": 0
   },
@@ -5765,19 +5839,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "FrontyardHeroesLAWN",
-    "name": "FrontyardHeroesLAWN",
-    "prefab": "lawns/FrontyardHeroesLAWN",
-    "category": "lawns",
+    "codename": "LavaGuavaTILELIQUID",
+    "name": "LavaGuavaTILELIQUID",
+    "prefab": "tileliquids/LavaGuavaTILELIQUID",
+    "category": "tileliquids",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "LavaGuavaTILELIQUID",
-    "name": "LavaGuavaTILELIQUID",
-    "prefab": "tileliquids/LavaGuavaTILELIQUID",
-    "category": "tileliquids",
+    "codename": "Shootingstar2PRJ",
+    "name": "Shootingstar2PRJ",
+    "prefab": "projectiles/Shootingstar2PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -5828,15 +5902,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "Shootingstar2PRJ",
-    "name": "Shootingstar2PRJ",
-    "prefab": "projectiles/Shootingstar2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "BambooBusketDIS",
     "name": "BambooBusketDIS",
     "prefab": "plants/BambooBusketDIS",
@@ -5850,6 +5915,15 @@ export const RENDER_ENTRIES=[
     "name": "BowlingBulbDIS",
     "prefab": "plants/BowlingBulbDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PvPLAWN",
+    "name": "PvPLAWN",
+    "prefab": "lawns/PvPLAWN",
+    "category": "lawns",
     "armors": [],
     "costumes": 0
   },
@@ -5873,15 +5947,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SpringBeanDIS",
-    "name": "SpringBeanDIS",
-    "prefab": "plants/SpringBeanDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "DarkZombossMissilePRJ",
     "name": "DarkZombossMissilePRJ",
     "prefab": "projectiles/DarkZombossMissilePRJ",
@@ -5891,10 +5956,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SkyWORLDMAP",
-    "name": "SkyWORLDMAP",
-    "prefab": "worldmaps/SkyWORLDMAP",
-    "category": "worldmaps",
+    "codename": "SpringBeanDIS",
+    "name": "SpringBeanDIS",
+    "prefab": "plants/SpringBeanDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -5909,19 +5974,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "Butter1PRJ",
-    "name": "Butter1PRJ",
-    "prefab": "projectiles/Butter1PRJ",
-    "category": "projectiles",
+    "codename": "HotPotatoDIS",
+    "name": "HotPotatoDIS",
+    "prefab": "plants/HotPotatoDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "HotPotatoDIS",
-    "name": "HotPotatoDIS",
-    "prefab": "plants/HotPotatoDIS",
-    "category": "plant-parts",
+    "codename": "Butter1PRJ",
+    "name": "Butter1PRJ",
+    "prefab": "projectiles/Butter1PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -5981,19 +6046,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "ShineVineDIS",
-    "name": "ShineVineDIS",
-    "prefab": "plants/ShineVineDIS",
-    "category": "plant-parts",
+    "codename": "PeaFireBluePRJ",
+    "name": "PeaFireBluePRJ",
+    "prefab": "projectiles/PeaFireBluePRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "PeaFireBluePRJ",
-    "name": "PeaFireBluePRJ",
-    "prefab": "projectiles/PeaFireBluePRJ",
-    "category": "projectiles",
+    "codename": "ShineVineDIS",
+    "name": "ShineVineDIS",
+    "prefab": "plants/ShineVineDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -6080,1050 +6145,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "DarkMatterDragonfruitDIS",
-    "name": "DarkMatterDragonfruitDIS",
-    "prefab": "plants/DarkMatterDragonfruitDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Dandelion2PRJ",
-    "name": "Dandelion2PRJ",
-    "prefab": "projectiles/Dandelion2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LostcityBucketARMOR",
-    "name": "LostcityBucketARMOR",
-    "prefab": "armors/LostcityBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "KongfuZombossBladeBoomerangPRJ",
-    "name": "KongfuZombossBladeBoomerangPRJ",
-    "prefab": "projectiles/KongfuZombossBladeBoomerangPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DinoHelmetARMOR",
-    "name": "DinoHelmetARMOR",
-    "prefab": "armors/DinoHelmetARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PuffSpore2PRJ",
-    "name": "PuffSpore2PRJ",
-    "prefab": "projectiles/PuffSpore2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FutureLAWN",
-    "name": "FutureLAWN",
-    "prefab": "lawns/FutureLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IceageMowerPRJ",
-    "name": "IceageMowerPRJ",
-    "prefab": "projectiles/IceageMowerPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ElectricPeaMintPRJ",
-    "name": "ElectricPeaMintPRJ",
-    "prefab": "projectiles/ElectricPeaMintPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "TutorialLAWN",
-    "name": "TutorialLAWN",
-    "prefab": "lawns/TutorialLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PotatoMineDIS",
-    "name": "PotatoMineDIS",
-    "prefab": "plants/PotatoMineDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EgyptLAWN",
-    "name": "EgyptLAWN",
-    "prefab": "lawns/EgyptLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "NightShadeStartMegaPRJ",
-    "name": "NightShadeStartMegaPRJ",
-    "prefab": "projectiles/NightShadeStartMegaPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "WinterMelonDIS",
-    "name": "WinterMelonDIS",
-    "prefab": "plants/WinterMelonDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FoodFightBucketARMOR",
-    "name": "FoodFightBucketARMOR",
-    "prefab": "armors/FoodFightBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SurfboardTOMB",
-    "name": "SurfboardTOMB",
-    "prefab": "tombstones/SurfboardTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GoldLeafDIS",
-    "name": "GoldLeafDIS",
-    "prefab": "plants/GoldLeafDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PinkStar2PRJ",
-    "name": "PinkStar2PRJ",
-    "prefab": "projectiles/PinkStar2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EightiesLAWN",
-    "name": "EightiesLAWN",
-    "prefab": "lawns/EightiesLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ElectricPeaMGPUGPRJ",
-    "name": "ElectricPeaMGPUGPRJ",
-    "prefab": "projectiles/ElectricPeaMGPUGPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardSummerNightLAWN",
-    "name": "FrontyardSummerNightLAWN",
-    "prefab": "lawns/FrontyardSummerNightLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MagGrass0PRJ",
-    "name": "MagGrass0PRJ",
-    "prefab": "projectiles/MagGrass0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FumeShroomDIS",
-    "name": "FumeShroomDIS",
-    "prefab": "plants/FumeShroomDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DandelionFoodPRJ",
-    "name": "DandelionFoodPRJ",
-    "prefab": "projectiles/DandelionFoodPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MelonPultDIS",
-    "name": "MelonPultDIS",
-    "prefab": "plants/MelonPultDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "KernelPultDIS",
-    "name": "KernelPultDIS",
-    "prefab": "plants/KernelPultDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "KongfuLAWN",
-    "name": "KongfuLAWN",
-    "prefab": "lawns/KongfuLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GumnutDIS",
-    "name": "GumnutDIS",
-    "prefab": "plants/GumnutDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AquaVineDIS",
-    "name": "AquaVineDIS",
-    "prefab": "plants/AquaVineDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "HeavenlyPeachDIS",
-    "name": "HeavenlyPeachDIS",
-    "prefab": "plants/HeavenlyPeachDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PirateBricksARMOR",
-    "name": "PirateBricksARMOR",
-    "prefab": "armors/PirateBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IntensiveCarrotDIS",
-    "name": "IntensiveCarrotDIS",
-    "prefab": "plants/IntensiveCarrotDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSling2FireBluePRJ",
-    "name": "PeaSling2FireBluePRJ",
-    "prefab": "projectiles/PeaSling2FireBluePRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SeashooterMGPDIS",
-    "name": "SeashooterMGPDIS",
-    "prefab": "plants/SeashooterMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ParsnipBigPRJ",
-    "name": "ParsnipBigPRJ",
-    "prefab": "projectiles/ParsnipBigPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LNYConeARMOR",
-    "name": "LNYConeARMOR",
-    "prefab": "armors/LNYConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSky1PRJ",
-    "name": "PeaSky1PRJ",
-    "prefab": "projectiles/PeaSky1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IceblockZombieTOMB",
-    "name": "IceblockZombieTOMB",
-    "prefab": "tombstones/IceblockZombieTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSky2FireYellowPRJ",
-    "name": "PeaSky2FireYellowPRJ",
-    "prefab": "projectiles/PeaSky2FireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PowerBetaTILE",
-    "name": "PowerBetaTILE",
-    "prefab": "tiles/PowerBetaTILE",
-    "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LoquatDIS",
-    "name": "LoquatDIS",
-    "prefab": "plants/LoquatDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IceageLAWN",
-    "name": "IceageLAWN",
-    "prefab": "lawns/IceageLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MoonflowerDIS",
-    "name": "MoonflowerDIS",
-    "prefab": "plants/MoonflowerDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSky0PRJ",
-    "name": "PeaSky0PRJ",
-    "prefab": "projectiles/PeaSky0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AKEEDIS",
-    "name": "AKEEDIS",
-    "prefab": "plants/AKEEDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Cabbage1PRJ",
-    "name": "Cabbage1PRJ",
-    "prefab": "projectiles/Cabbage1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SnapPeaDIS",
-    "name": "SnapPeaDIS",
-    "prefab": "plants/SnapPeaDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Cantaloupe2PRJ",
-    "name": "Cantaloupe2PRJ",
-    "prefab": "projectiles/Cantaloupe2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Pea0PRJ",
-    "name": "Pea0PRJ",
-    "prefab": "projectiles/Pea0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DarkMatterShadowPRJ",
-    "name": "DarkMatterShadowPRJ",
-    "prefab": "projectiles/DarkMatterShadowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaGoo2PRJ",
-    "name": "PeaGoo2PRJ",
-    "prefab": "projectiles/PeaGoo2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DarkWORLDMAP",
-    "name": "DarkWORLDMAP",
-    "prefab": "worldmaps/DarkWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaFireYellowPRJ",
-    "name": "PeaFireYellowPRJ",
-    "prefab": "projectiles/PeaFireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Rotobaga1PRJ",
-    "name": "Rotobaga1PRJ",
-    "prefab": "projectiles/Rotobaga1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Pea2PRJ",
-    "name": "Pea2PRJ",
-    "prefab": "projectiles/Pea2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardFarmLAWN",
-    "name": "FrontyardFarmLAWN",
-    "prefab": "lawns/FrontyardFarmLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "KongfuConeARMOR",
-    "name": "KongfuConeARMOR",
-    "prefab": "armors/KongfuConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Spore2PRJ",
-    "name": "Spore2PRJ",
-    "prefab": "projectiles/Spore2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Apple0PRJ",
-    "name": "Apple0PRJ",
-    "prefab": "projectiles/Apple0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Thistle0PRJ",
-    "name": "Thistle0PRJ",
-    "prefab": "projectiles/Thistle0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FutureTOMB",
-    "name": "FutureTOMB",
-    "prefab": "tombstones/FutureTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ModernMowerPRJ",
-    "name": "ModernMowerPRJ",
-    "prefab": "projectiles/ModernMowerPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GuacodileDIS",
-    "name": "GuacodileDIS",
-    "prefab": "plants/GuacodileDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PowerSnowPRJ",
-    "name": "PowerSnowPRJ",
-    "prefab": "projectiles/PowerSnowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AquaVine1PRJ",
-    "name": "AquaVine1PRJ",
-    "prefab": "projectiles/AquaVine1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ChillyPepperDIS",
-    "name": "ChillyPepperDIS",
-    "prefab": "plants/ChillyPepperDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BamboozleDIS",
-    "name": "BamboozleDIS",
-    "prefab": "plants/BamboozleDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ShadowPeashooterDIS",
-    "name": "ShadowPeashooterDIS",
-    "prefab": "plants/ShadowPeashooterDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ZoybeanBucketARMOR",
-    "name": "ZoybeanBucketARMOR",
-    "prefab": "armors/ZoybeanBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PinkStarFruitDIS",
-    "name": "PinkStarFruitDIS",
-    "prefab": "plants/PinkStarFruitDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BowlingExplodeONutPRJ",
-    "name": "BowlingExplodeONutPRJ",
-    "prefab": "projectiles/BowlingExplodeONutPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ShallowPuddleTILE",
-    "name": "ShallowPuddleTILE",
-    "prefab": "tiles/ShallowPuddleTILE",
-    "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SnowPeaMGPDIS",
-    "name": "SnowPeaMGPDIS",
-    "prefab": "plants/SnowPeaMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ElectricPeaPRJ",
-    "name": "ElectricPeaPRJ",
-    "prefab": "projectiles/ElectricPeaPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LotorpedoPFTPDPRJ",
-    "name": "LotorpedoPFTPDPRJ",
-    "prefab": "projectiles/LotorpedoPFTPDPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSnow2PRJ",
-    "name": "PeaSnow2PRJ",
-    "prefab": "projectiles/PeaSnow2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ButtercupDIS",
-    "name": "ButtercupDIS",
-    "prefab": "plants/ButtercupDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AppleMortarDIS",
-    "name": "AppleMortarDIS",
-    "prefab": "plants/AppleMortarDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DuskFoodPRJ",
-    "name": "DuskFoodPRJ",
-    "prefab": "projectiles/DuskFoodPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardXmasNightLAWN",
-    "name": "FrontyardXmasNightLAWN",
-    "prefab": "lawns/FrontyardXmasNightLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicDinoWORLDMAP",
-    "name": "EpicDinoWORLDMAP",
-    "prefab": "worldmaps/epic/EpicDinoWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "NoctarineDIS",
-    "name": "NoctarineDIS",
-    "prefab": "plants/NoctarineDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CartTILE",
-    "name": "CartTILE",
-    "prefab": "tiles/CartTILE",
-    "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BeachWORLDMAP",
-    "name": "BeachWORLDMAP",
-    "prefab": "worldmaps/BeachWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DinoMowerPRJ",
-    "name": "DinoMowerPRJ",
-    "prefab": "projectiles/DinoMowerPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CowboyBucketARMOR",
-    "name": "CowboyBucketARMOR",
-    "prefab": "armors/CowboyBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSling1FireYellowPRJ",
-    "name": "PeaSling1FireYellowPRJ",
-    "prefab": "projectiles/PeaSling1FireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaPodMGPDIS",
-    "name": "PeaPodMGPDIS",
-    "prefab": "plants/PeaPodMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CeleryStalkerDIS",
-    "name": "CeleryStalkerDIS",
-    "prefab": "plants/CeleryStalkerDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Pea2FireYellowPRJ",
-    "name": "Pea2FireYellowPRJ",
-    "prefab": "projectiles/Pea2FireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BeachBricksARMOR",
-    "name": "BeachBricksARMOR",
-    "prefab": "armors/BeachBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SkyBattlePlaneBulletPRJ",
-    "name": "SkyBattlePlaneBulletPRJ",
-    "prefab": "projectiles/SkyBattlePlaneBulletPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BasicBucketARMOR",
-    "name": "BasicBucketARMOR",
-    "prefab": "armors/BasicBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PerfumeShroomDIS",
-    "name": "PerfumeShroomDIS",
-    "prefab": "plants/PerfumeShroomDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GooTILELIQUID",
-    "name": "GooTILELIQUID",
-    "prefab": "tileliquids/GooTILELIQUID",
-    "category": "tileliquids",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaShadowPF2PRJ",
-    "name": "PeaShadowPF2PRJ",
-    "prefab": "projectiles/PeaShadowPF2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BlastBerry2PRJ",
-    "name": "BlastBerry2PRJ",
-    "prefab": "projectiles/BlastBerry2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EgyptBricksARMOR",
-    "name": "EgyptBricksARMOR",
-    "prefab": "armors/EgyptBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Pea1PRJ",
-    "name": "Pea1PRJ",
-    "prefab": "projectiles/Pea1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DinoZombossMissilePRJ",
-    "name": "DinoZombossMissilePRJ",
-    "prefab": "projectiles/DinoZombossMissilePRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSling1PRJ",
-    "name": "PeaSling1PRJ",
-    "prefab": "projectiles/PeaSling1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GooPeashooterDIS",
-    "name": "GooPeashooterDIS",
-    "prefab": "plants/GooPeashooterDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CantaloupePultDIS",
-    "name": "CantaloupePultDIS",
-    "prefab": "plants/CantaloupePultDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ImitaterDIS",
-    "name": "ImitaterDIS",
-    "prefab": "plants/ImitaterDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IceageUltLAWN",
-    "name": "IceageUltLAWN",
-    "prefab": "lawns/IceageUltLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaMegaFireYellowPRJ",
-    "name": "PeaMegaFireYellowPRJ",
-    "prefab": "projectiles/PeaMegaFireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MariGoldRedDIS",
-    "name": "MariGoldRedDIS",
-    "prefab": "plants/MariGoldRedDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "StarFruitDIS",
-    "name": "StarFruitDIS",
-    "prefab": "plants/StarFruitDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DarkMatterPRJ",
-    "name": "DarkMatterPRJ",
-    "prefab": "projectiles/DarkMatterPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BulbkekengiDIS",
-    "name": "BulbkekengiDIS",
-    "prefab": "plants/BulbkekengiDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BonkChoyDIS",
-    "name": "BonkChoyDIS",
-    "prefab": "plants/BonkChoyDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MelonMegaPRJ",
-    "name": "MelonMegaPRJ",
-    "prefab": "projectiles/MelonMegaPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "HolidayConeARMOR",
-    "name": "HolidayConeARMOR",
-    "prefab": "armors/HolidayConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LostcityTOMB",
-    "name": "LostcityTOMB",
-    "prefab": "tombstones/LostcityTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicPirateWORLDMAP",
-    "name": "EpicPirateWORLDMAP",
-    "prefab": "worldmaps/epic/EpicPirateWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "RedStinger1PRJ",
-    "name": "RedStinger1PRJ",
-    "prefab": "projectiles/RedStinger1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "PeaSky1FireBluePRJ",
     "name": "PeaSky1FireBluePRJ",
     "prefab": "projectiles/PeaSky1FireBluePRJ",
@@ -7142,10 +6163,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SunflowerTwinDIS",
-    "name": "SunflowerTwinDIS",
-    "prefab": "plants/SunflowerTwinDIS",
-    "category": "plant-parts",
+    "codename": "FutureLAWN",
+    "name": "FutureLAWN",
+    "prefab": "lawns/FutureLAWN",
+    "category": "lawns",
     "armors": [],
     "costumes": 0
   },
@@ -7241,6 +6262,1131 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "DarkMatterDragonfruitDIS",
+    "name": "DarkMatterDragonfruitDIS",
+    "prefab": "plants/DarkMatterDragonfruitDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Dandelion2PRJ",
+    "name": "Dandelion2PRJ",
+    "prefab": "projectiles/Dandelion2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LostcityBucketARMOR",
+    "name": "LostcityBucketARMOR",
+    "prefab": "armors/LostcityBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "KongfuZombossBladeBoomerangPRJ",
+    "name": "KongfuZombossBladeBoomerangPRJ",
+    "prefab": "projectiles/KongfuZombossBladeBoomerangPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DinoHelmetARMOR",
+    "name": "DinoHelmetARMOR",
+    "prefab": "armors/DinoHelmetARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PuffSpore2PRJ",
+    "name": "PuffSpore2PRJ",
+    "prefab": "projectiles/PuffSpore2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IceageMowerPRJ",
+    "name": "IceageMowerPRJ",
+    "prefab": "projectiles/IceageMowerPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ElectricPeaMintPRJ",
+    "name": "ElectricPeaMintPRJ",
+    "prefab": "projectiles/ElectricPeaMintPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SunflowerTwinDIS",
+    "name": "SunflowerTwinDIS",
+    "prefab": "plants/SunflowerTwinDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TutorialLAWN",
+    "name": "TutorialLAWN",
+    "prefab": "lawns/TutorialLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PotatoMineDIS",
+    "name": "PotatoMineDIS",
+    "prefab": "plants/PotatoMineDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EgyptLAWN",
+    "name": "EgyptLAWN",
+    "prefab": "lawns/EgyptLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "NightShadeStartMegaPRJ",
+    "name": "NightShadeStartMegaPRJ",
+    "prefab": "projectiles/NightShadeStartMegaPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "WinterMelonDIS",
+    "name": "WinterMelonDIS",
+    "prefab": "plants/WinterMelonDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FoodFightBucketARMOR",
+    "name": "FoodFightBucketARMOR",
+    "prefab": "armors/FoodFightBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SurfboardTOMB",
+    "name": "SurfboardTOMB",
+    "prefab": "tombstones/SurfboardTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GoldLeafDIS",
+    "name": "GoldLeafDIS",
+    "prefab": "plants/GoldLeafDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ElectricPeaMGPUGPRJ",
+    "name": "ElectricPeaMGPUGPRJ",
+    "prefab": "projectiles/ElectricPeaMGPUGPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FumeShroomDIS",
+    "name": "FumeShroomDIS",
+    "prefab": "plants/FumeShroomDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardSummerNightLAWN",
+    "name": "FrontyardSummerNightLAWN",
+    "prefab": "lawns/FrontyardSummerNightLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MagGrass0PRJ",
+    "name": "MagGrass0PRJ",
+    "prefab": "projectiles/MagGrass0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PinkStar2PRJ",
+    "name": "PinkStar2PRJ",
+    "prefab": "projectiles/PinkStar2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EightiesLAWN",
+    "name": "EightiesLAWN",
+    "prefab": "lawns/EightiesLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "KongfuLAWN",
+    "name": "KongfuLAWN",
+    "prefab": "lawns/KongfuLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GumnutDIS",
+    "name": "GumnutDIS",
+    "prefab": "plants/GumnutDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AquaVineDIS",
+    "name": "AquaVineDIS",
+    "prefab": "plants/AquaVineDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FootBallPRJ",
+    "name": "FootBallPRJ",
+    "prefab": "projectiles/FootBallPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PirateBricksARMOR",
+    "name": "PirateBricksARMOR",
+    "prefab": "armors/PirateBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IntensiveCarrotDIS",
+    "name": "IntensiveCarrotDIS",
+    "prefab": "plants/IntensiveCarrotDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSling2FireBluePRJ",
+    "name": "PeaSling2FireBluePRJ",
+    "prefab": "projectiles/PeaSling2FireBluePRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DandelionFoodPRJ",
+    "name": "DandelionFoodPRJ",
+    "prefab": "projectiles/DandelionFoodPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MelonPultDIS",
+    "name": "MelonPultDIS",
+    "prefab": "plants/MelonPultDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "KernelPultDIS",
+    "name": "KernelPultDIS",
+    "prefab": "plants/KernelPultDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "HeavenlyPeachDIS",
+    "name": "HeavenlyPeachDIS",
+    "prefab": "plants/HeavenlyPeachDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ParsnipBigPRJ",
+    "name": "ParsnipBigPRJ",
+    "prefab": "projectiles/ParsnipBigPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LNYConeARMOR",
+    "name": "LNYConeARMOR",
+    "prefab": "armors/LNYConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PowerSnowPRJ",
+    "name": "PowerSnowPRJ",
+    "prefab": "projectiles/PowerSnowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AquaVine1PRJ",
+    "name": "AquaVine1PRJ",
+    "prefab": "projectiles/AquaVine1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MoonflowerDIS",
+    "name": "MoonflowerDIS",
+    "prefab": "plants/MoonflowerDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LoquatDIS",
+    "name": "LoquatDIS",
+    "prefab": "plants/LoquatDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IceageLAWN",
+    "name": "IceageLAWN",
+    "prefab": "lawns/IceageLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SeashooterMGPDIS",
+    "name": "SeashooterMGPDIS",
+    "prefab": "plants/SeashooterMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PoolM2LAWN",
+    "name": "PoolM2LAWN",
+    "prefab": "lawns/PoolM2LAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IceblockZombieTOMB",
+    "name": "IceblockZombieTOMB",
+    "prefab": "tombstones/IceblockZombieTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PowerBetaTILE",
+    "name": "PowerBetaTILE",
+    "prefab": "tiles/PowerBetaTILE",
+    "category": "tiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TutorialZombieVASE",
+    "name": "TutorialZombieVASE",
+    "prefab": "vases/TutorialZombieVASE",
+    "category": "vases",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SkyshooterMGPDIS",
+    "name": "SkyshooterMGPDIS",
+    "prefab": "plants/SkyshooterMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardFallsLAWN",
+    "name": "FrontyardFallsLAWN",
+    "prefab": "lawns/FrontyardFallsLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GarlicDIS",
+    "name": "GarlicDIS",
+    "prefab": "plants/GarlicDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSky1PRJ",
+    "name": "PeaSky1PRJ",
+    "prefab": "projectiles/PeaSky1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSky2FireYellowPRJ",
+    "name": "PeaSky2FireYellowPRJ",
+    "prefab": "projectiles/PeaSky2FireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GuacodileDIS",
+    "name": "GuacodileDIS",
+    "prefab": "plants/GuacodileDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ChillyPepperDIS",
+    "name": "ChillyPepperDIS",
+    "prefab": "plants/ChillyPepperDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AKEEDIS",
+    "name": "AKEEDIS",
+    "prefab": "plants/AKEEDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Cabbage1PRJ",
+    "name": "Cabbage1PRJ",
+    "prefab": "projectiles/Cabbage1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SnapPeaDIS",
+    "name": "SnapPeaDIS",
+    "prefab": "plants/SnapPeaDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Cantaloupe2PRJ",
+    "name": "Cantaloupe2PRJ",
+    "prefab": "projectiles/Cantaloupe2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSky0PRJ",
+    "name": "PeaSky0PRJ",
+    "prefab": "projectiles/PeaSky0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DarkMatterShadowPRJ",
+    "name": "DarkMatterShadowPRJ",
+    "prefab": "projectiles/DarkMatterShadowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaGoo2PRJ",
+    "name": "PeaGoo2PRJ",
+    "prefab": "projectiles/PeaGoo2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Pea0PRJ",
+    "name": "Pea0PRJ",
+    "prefab": "projectiles/Pea0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DarkWORLDMAP",
+    "name": "DarkWORLDMAP",
+    "prefab": "worldmaps/DarkWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PvPPoolLAWN",
+    "name": "PvPPoolLAWN",
+    "prefab": "lawns/PvPPoolLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaFireYellowPRJ",
+    "name": "PeaFireYellowPRJ",
+    "prefab": "projectiles/PeaFireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Rotobaga1PRJ",
+    "name": "Rotobaga1PRJ",
+    "prefab": "projectiles/Rotobaga1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Pea2PRJ",
+    "name": "Pea2PRJ",
+    "prefab": "projectiles/Pea2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardFarmLAWN",
+    "name": "FrontyardFarmLAWN",
+    "prefab": "lawns/FrontyardFarmLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "KongfuConeARMOR",
+    "name": "KongfuConeARMOR",
+    "prefab": "armors/KongfuConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSnow2PRJ",
+    "name": "PeaSnow2PRJ",
+    "prefab": "projectiles/PeaSnow2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BamboozleDIS",
+    "name": "BamboozleDIS",
+    "prefab": "plants/BamboozleDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ShadowPeashooterDIS",
+    "name": "ShadowPeashooterDIS",
+    "prefab": "plants/ShadowPeashooterDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PinkStarFruitDIS",
+    "name": "PinkStarFruitDIS",
+    "prefab": "plants/PinkStarFruitDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ZoybeanBucketARMOR",
+    "name": "ZoybeanBucketARMOR",
+    "prefab": "armors/ZoybeanBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Spore2PRJ",
+    "name": "Spore2PRJ",
+    "prefab": "projectiles/Spore2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Apple0PRJ",
+    "name": "Apple0PRJ",
+    "prefab": "projectiles/Apple0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Thistle0PRJ",
+    "name": "Thistle0PRJ",
+    "prefab": "projectiles/Thistle0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FutureTOMB",
+    "name": "FutureTOMB",
+    "prefab": "tombstones/FutureTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ModernMowerPRJ",
+    "name": "ModernMowerPRJ",
+    "prefab": "projectiles/ModernMowerPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SnowPeaMGPDIS",
+    "name": "SnowPeaMGPDIS",
+    "prefab": "plants/SnowPeaMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ElectricPeaPRJ",
+    "name": "ElectricPeaPRJ",
+    "prefab": "projectiles/ElectricPeaPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ShallowPuddleTILE",
+    "name": "ShallowPuddleTILE",
+    "prefab": "tiles/ShallowPuddleTILE",
+    "category": "tiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LotorpedoPFTPDPRJ",
+    "name": "LotorpedoPFTPDPRJ",
+    "prefab": "projectiles/LotorpedoPFTPDPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BowlingExplodeONutPRJ",
+    "name": "BowlingExplodeONutPRJ",
+    "prefab": "projectiles/BowlingExplodeONutPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ButtercupDIS",
+    "name": "ButtercupDIS",
+    "prefab": "plants/ButtercupDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AppleMortarDIS",
+    "name": "AppleMortarDIS",
+    "prefab": "plants/AppleMortarDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DuskFoodPRJ",
+    "name": "DuskFoodPRJ",
+    "prefab": "projectiles/DuskFoodPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardXmasNightLAWN",
+    "name": "FrontyardXmasNightLAWN",
+    "prefab": "lawns/FrontyardXmasNightLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicDinoWORLDMAP",
+    "name": "EpicDinoWORLDMAP",
+    "prefab": "worldmaps/epic/EpicDinoWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CartTILE",
+    "name": "CartTILE",
+    "prefab": "tiles/CartTILE",
+    "category": "tiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BeachWORLDMAP",
+    "name": "BeachWORLDMAP",
+    "prefab": "worldmaps/BeachWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DinoMowerPRJ",
+    "name": "DinoMowerPRJ",
+    "prefab": "projectiles/DinoMowerPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CowboyBucketARMOR",
+    "name": "CowboyBucketARMOR",
+    "prefab": "armors/CowboyBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "NoctarineDIS",
+    "name": "NoctarineDIS",
+    "prefab": "plants/NoctarineDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSling1FireYellowPRJ",
+    "name": "PeaSling1FireYellowPRJ",
+    "prefab": "projectiles/PeaSling1FireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Pea2FireYellowPRJ",
+    "name": "Pea2FireYellowPRJ",
+    "prefab": "projectiles/Pea2FireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CeleryStalkerDIS",
+    "name": "CeleryStalkerDIS",
+    "prefab": "plants/CeleryStalkerDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SkyBattlePlaneBulletPRJ",
+    "name": "SkyBattlePlaneBulletPRJ",
+    "prefab": "projectiles/SkyBattlePlaneBulletPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaPodMGPDIS",
+    "name": "PeaPodMGPDIS",
+    "prefab": "plants/PeaPodMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BeachBricksARMOR",
+    "name": "BeachBricksARMOR",
+    "prefab": "armors/BeachBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BlastBerry2PRJ",
+    "name": "BlastBerry2PRJ",
+    "prefab": "projectiles/BlastBerry2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PerfumeShroomDIS",
+    "name": "PerfumeShroomDIS",
+    "prefab": "plants/PerfumeShroomDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BasicBucketARMOR",
+    "name": "BasicBucketARMOR",
+    "prefab": "armors/BasicBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GooTILELIQUID",
+    "name": "GooTILELIQUID",
+    "prefab": "tileliquids/GooTILELIQUID",
+    "category": "tileliquids",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaShadowPF2PRJ",
+    "name": "PeaShadowPF2PRJ",
+    "prefab": "projectiles/PeaShadowPF2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSling1PRJ",
+    "name": "PeaSling1PRJ",
+    "prefab": "projectiles/PeaSling1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EgyptBricksARMOR",
+    "name": "EgyptBricksARMOR",
+    "prefab": "armors/EgyptBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Pea1PRJ",
+    "name": "Pea1PRJ",
+    "prefab": "projectiles/Pea1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GooPeashooterDIS",
+    "name": "GooPeashooterDIS",
+    "prefab": "plants/GooPeashooterDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CantaloupePultDIS",
+    "name": "CantaloupePultDIS",
+    "prefab": "plants/CantaloupePultDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ImitaterDIS",
+    "name": "ImitaterDIS",
+    "prefab": "plants/ImitaterDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaMegaFireYellowPRJ",
+    "name": "PeaMegaFireYellowPRJ",
+    "prefab": "projectiles/PeaMegaFireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DinoZombossMissilePRJ",
+    "name": "DinoZombossMissilePRJ",
+    "prefab": "projectiles/DinoZombossMissilePRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IceageUltLAWN",
+    "name": "IceageUltLAWN",
+    "prefab": "lawns/IceageUltLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MariGoldRedDIS",
+    "name": "MariGoldRedDIS",
+    "prefab": "plants/MariGoldRedDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "StarFruitDIS",
+    "name": "StarFruitDIS",
+    "prefab": "plants/StarFruitDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MelonMegaPRJ",
+    "name": "MelonMegaPRJ",
+    "prefab": "projectiles/MelonMegaPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "HolidayConeARMOR",
+    "name": "HolidayConeARMOR",
+    "prefab": "armors/HolidayConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DarkMatterPRJ",
+    "name": "DarkMatterPRJ",
+    "prefab": "projectiles/DarkMatterPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BulbkekengiDIS",
+    "name": "BulbkekengiDIS",
+    "prefab": "plants/BulbkekengiDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BonkChoyDIS",
+    "name": "BonkChoyDIS",
+    "prefab": "plants/BonkChoyDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LostcityTOMB",
+    "name": "LostcityTOMB",
+    "prefab": "tombstones/LostcityTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicPirateWORLDMAP",
+    "name": "EpicPirateWORLDMAP",
+    "prefab": "worldmaps/epic/EpicPirateWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PuffSpore0PRJ",
+    "name": "PuffSpore0PRJ",
+    "prefab": "projectiles/PuffSpore0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "_EgyptWORLDMAP",
+    "name": "_EgyptWORLDMAP",
+    "prefab": "worldmaps/_EgyptWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "RedStinger1PRJ",
+    "name": "RedStinger1PRJ",
+    "prefab": "projectiles/RedStinger1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "PeanutDIS",
     "name": "PeanutDIS",
     "prefab": "plants/PeanutDIS",
@@ -7271,15 +7417,6 @@ export const RENDER_ENTRIES=[
     "codename": "BeachMowerPRJ",
     "name": "BeachMowerPRJ",
     "prefab": "projectiles/BeachMowerPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PuffSpore0PRJ",
-    "name": "PuffSpore0PRJ",
-    "prefab": "projectiles/PuffSpore0PRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -7322,10 +7459,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "EgyptWORLDMAP",
-    "name": "EgyptWORLDMAP",
-    "prefab": "worldmaps/EgyptWORLDMAP",
-    "category": "worldmaps",
+    "codename": "CoconutCannonDIS",
+    "name": "CoconutCannonDIS",
+    "prefab": "plants/CoconutCannonDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -7340,36 +7477,9 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "CoconutCannonDIS",
-    "name": "CoconutCannonDIS",
-    "prefab": "plants/CoconutCannonDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "CowboyMowerPRJ",
     "name": "CowboyMowerPRJ",
     "prefab": "projectiles/CowboyMowerPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "TutorialZombieVASE",
-    "name": "TutorialZombieVASE",
-    "prefab": "vases/TutorialZombieVASE",
-    "category": "vases",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LotorpedoTPDPRJ",
-    "name": "LotorpedoTPDPRJ",
-    "prefab": "projectiles/LotorpedoTPDPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -7385,6 +7495,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "EgyptWORLDMAP",
+    "name": "EgyptWORLDMAP",
+    "prefab": "worldmaps/EgyptWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "EpicBeachWORLDMAP",
     "name": "EpicBeachWORLDMAP",
     "prefab": "worldmaps/epic/EpicBeachWORLDMAP",
@@ -7394,10 +7513,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SkyshooterMGPDIS",
-    "name": "SkyshooterMGPDIS",
-    "prefab": "plants/SkyshooterMGPDIS",
-    "category": "plant-parts",
+    "codename": "LotorpedoTPDPRJ",
+    "name": "LotorpedoTPDPRJ",
+    "prefab": "projectiles/LotorpedoTPDPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -7439,51 +7558,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "BackpackTOMB",
-    "name": "BackpackTOMB",
-    "prefab": "tombstones/BackpackTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSling0FireBluePRJ",
-    "name": "PeaSling0FireBluePRJ",
-    "prefab": "projectiles/PeaSling0FireBluePRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicModernWORLDMAP",
-    "name": "EpicModernWORLDMAP",
-    "prefab": "worldmaps/epic/EpicModernWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "JalapenoDIS",
-    "name": "JalapenoDIS",
-    "prefab": "plants/JalapenoDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FutureZombossMissilePRJ",
-    "name": "FutureZombossMissilePRJ",
-    "prefab": "projectiles/FutureZombossMissilePRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "PteroDINOSAUR",
     "name": "PteroDINOSAUR",
     "prefab": "dinosaurs/PteroDINOSAUR",
@@ -7511,6 +7585,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "BackpackTOMB",
+    "name": "BackpackTOMB",
+    "prefab": "tombstones/BackpackTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSling0FireBluePRJ",
+    "name": "PeaSling0FireBluePRJ",
+    "prefab": "projectiles/PeaSling0FireBluePRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "SeaSpore1PRJ",
     "name": "SeaSpore1PRJ",
     "prefab": "projectiles/SeaSpore1PRJ",
@@ -7529,10 +7621,46 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "PoolNightM4LAWN",
+    "name": "PoolNightM4LAWN",
+    "prefab": "lawns/PoolNightM4LAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicModernWORLDMAP",
+    "name": "EpicModernWORLDMAP",
+    "prefab": "worldmaps/epic/EpicModernWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "JalapenoDIS",
+    "name": "JalapenoDIS",
+    "prefab": "plants/JalapenoDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "TentTOMB",
     "name": "TentTOMB",
     "prefab": "tombstones/TentTOMB",
     "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CranJellyDIS",
+    "name": "CranJellyDIS",
+    "prefab": "plants/CranJellyDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -7551,6 +7679,15 @@ export const RENDER_ENTRIES=[
     "name": "ArmaMintDIS",
     "prefab": "plants/ArmaMintDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PoolLAWN",
+    "name": "PoolLAWN",
+    "prefab": "lawns/PoolLAWN",
+    "category": "lawns",
     "armors": [],
     "costumes": 0
   },
@@ -7583,10 +7720,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "CranJellyDIS",
-    "name": "CranJellyDIS",
-    "prefab": "plants/CranJellyDIS",
-    "category": "plant-parts",
+    "codename": "MelonWinterMegaPRJ",
+    "name": "MelonWinterMegaPRJ",
+    "prefab": "projectiles/MelonWinterMegaPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -7601,9 +7738,9 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "MelonWinterMegaPRJ",
-    "name": "MelonWinterMegaPRJ",
-    "prefab": "projectiles/MelonWinterMegaPRJ",
+    "codename": "FutureZombossMissilePRJ",
+    "name": "FutureZombossMissilePRJ",
+    "prefab": "projectiles/FutureZombossMissilePRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -7614,24 +7751,6 @@ export const RENDER_ENTRIES=[
     "name": "Pepper2PRJ",
     "prefab": "projectiles/Pepper2PRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardFallsLAWN",
-    "name": "FrontyardFallsLAWN",
-    "prefab": "lawns/FrontyardFallsLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GarlicDIS",
-    "name": "GarlicDIS",
-    "prefab": "plants/GarlicDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -7709,6 +7828,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "PineappleDIS",
+    "name": "PineappleDIS",
+    "prefab": "plants/PineappleDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "GhostPepperDIS",
     "name": "GhostPepperDIS",
     "prefab": "plants/GhostPepperDIS",
@@ -7718,10 +7846,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PineappleDIS",
-    "name": "PineappleDIS",
-    "prefab": "plants/PineappleDIS",
-    "category": "plant-parts",
+    "codename": "IceweedSawPRJ",
+    "name": "IceweedSawPRJ",
+    "prefab": "projectiles/IceweedSawPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -7736,10 +7864,37 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "TangleKelpDIS",
-    "name": "TangleKelpDIS",
-    "prefab": "plants/TangleKelpDIS",
+    "codename": "BloomerangDIS",
+    "name": "BloomerangDIS",
+    "prefab": "plants/BloomerangDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BlastBerryVineDIS",
+    "name": "BlastBerryVineDIS",
+    "prefab": "plants/BlastBerryVineDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BowlingWallnutPRJ",
+    "name": "BowlingWallnutPRJ",
+    "prefab": "projectiles/BowlingWallnutPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicFutureWORLDMAP",
+    "name": "EpicFutureWORLDMAP",
+    "prefab": "worldmaps/epic/EpicFutureWORLDMAP",
+    "category": "worldmaps",
     "armors": [],
     "costumes": 0
   },
@@ -7754,10 +7909,82 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PeaShadowPF0PRJ",
-    "name": "PeaShadowPF0PRJ",
-    "prefab": "projectiles/PeaShadowPF0PRJ",
+    "codename": "PlanternDIS",
+    "name": "PlanternDIS",
+    "prefab": "plants/PlanternDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "StPatricksConeARMOR",
+    "name": "StPatricksConeARMOR",
+    "prefab": "armors/StPatricksConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Star2PRJ",
+    "name": "Star2PRJ",
+    "prefab": "projectiles/Star2PRJ",
     "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MagGrass1PRJ",
+    "name": "MagGrass1PRJ",
+    "prefab": "projectiles/MagGrass1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ParsnipDIS",
+    "name": "ParsnipDIS",
+    "prefab": "plants/ParsnipDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DragonFruit1PRJ",
+    "name": "DragonFruit1PRJ",
+    "prefab": "projectiles/DragonFruit1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BeachBucketARMOR",
+    "name": "BeachBucketARMOR",
+    "prefab": "armors/BeachBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TangleKelpDIS",
+    "name": "TangleKelpDIS",
+    "prefab": "plants/TangleKelpDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BirthdayBoxZombieTOMB",
+    "name": "BirthdayBoxZombieTOMB",
+    "prefab": "tombstones/BirthdayBoxZombieTOMB",
+    "category": "tombstones",
     "armors": [],
     "costumes": 0
   },
@@ -7767,6 +7994,42 @@ export const RENDER_ENTRIES=[
     "name": "TorchwoodDIS",
     "prefab": "plants/TorchwoodDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MagicShroomCardExchangePRJ",
+    "name": "MagicShroomCardExchangePRJ",
+    "prefab": "projectiles/MagicShroomCardExchangePRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaShadowPF0PRJ",
+    "name": "PeaShadowPF0PRJ",
+    "prefab": "projectiles/PeaShadowPF0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSky0FireYellowPRJ",
+    "name": "PeaSky0FireYellowPRJ",
+    "prefab": "projectiles/PeaSky0FireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "KongfuWORLDMAP",
+    "name": "KongfuWORLDMAP",
+    "prefab": "worldmaps/KongfuWORLDMAP",
+    "category": "worldmaps",
     "armors": [],
     "costumes": 0
   },
@@ -7785,24 +8048,6 @@ export const RENDER_ENTRIES=[
     "name": "StrawburstDIS",
     "prefab": "plants/StrawburstDIS",
     "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "KongfuWORLDMAP",
-    "name": "KongfuWORLDMAP",
-    "prefab": "worldmaps/KongfuWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSky0FireYellowPRJ",
-    "name": "PeaSky0FireYellowPRJ",
-    "prefab": "projectiles/PeaSky0FireYellowPRJ",
-    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -7871,109 +8116,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "IceweedSawPRJ",
-    "name": "IceweedSawPRJ",
-    "prefab": "projectiles/IceweedSawPRJ",
+    "codename": "MagicShroomCardPRJ",
+    "name": "MagicShroomCardPRJ",
+    "prefab": "projectiles/MagicShroomCardPRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BloomerangDIS",
-    "name": "BloomerangDIS",
-    "prefab": "plants/BloomerangDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BowlingWallnutPRJ",
-    "name": "BowlingWallnutPRJ",
-    "prefab": "projectiles/BowlingWallnutPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "StPatricksConeARMOR",
-    "name": "StPatricksConeARMOR",
-    "prefab": "armors/StPatricksConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Star2PRJ",
-    "name": "Star2PRJ",
-    "prefab": "projectiles/Star2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DragonFruit1PRJ",
-    "name": "DragonFruit1PRJ",
-    "prefab": "projectiles/DragonFruit1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BlastBerryVineDIS",
-    "name": "BlastBerryVineDIS",
-    "prefab": "plants/BlastBerryVineDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicFutureWORLDMAP",
-    "name": "EpicFutureWORLDMAP",
-    "prefab": "worldmaps/epic/EpicFutureWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PlanternDIS",
-    "name": "PlanternDIS",
-    "prefab": "plants/PlanternDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ParsnipDIS",
-    "name": "ParsnipDIS",
-    "prefab": "plants/ParsnipDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BeachBucketARMOR",
-    "name": "BeachBucketARMOR",
-    "prefab": "armors/BeachBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BirthdayBoxZombieTOMB",
-    "name": "BirthdayBoxZombieTOMB",
-    "prefab": "tombstones/BirthdayBoxZombieTOMB",
-    "category": "tombstones",
     "armors": [],
     "costumes": 0
   },
@@ -7997,18 +8143,18 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "Butter0PRJ",
-    "name": "Butter0PRJ",
-    "prefab": "projectiles/Butter0PRJ",
+    "codename": "AppleFoodPRJ",
+    "name": "AppleFoodPRJ",
+    "prefab": "projectiles/AppleFoodPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "MagGrass1PRJ",
-    "name": "MagGrass1PRJ",
-    "prefab": "projectiles/MagGrass1PRJ",
+    "codename": "Butter0PRJ",
+    "name": "Butter0PRJ",
+    "prefab": "projectiles/Butter0PRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -8046,15 +8192,6 @@ export const RENDER_ENTRIES=[
     "name": "UmbrellaLeafDIS",
     "prefab": "plants/UmbrellaLeafDIS",
     "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AppleFoodPRJ",
-    "name": "AppleFoodPRJ",
-    "prefab": "projectiles/AppleFoodPRJ",
-    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -8105,69 +8242,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "DinoConeARMOR",
-    "name": "DinoConeARMOR",
-    "prefab": "armors/DinoConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BeachLAWN",
-    "name": "BeachLAWN",
-    "prefab": "lawns/BeachLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "HollyLeafPRJ",
-    "name": "HollyLeafPRJ",
-    "prefab": "projectiles/HollyLeafPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PotholePuddleTILE",
-    "name": "PotholePuddleTILE",
-    "prefab": "tiles/PotholePuddleTILE",
-    "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicLostCityWORLDMAP",
-    "name": "EpicLostCityWORLDMAP",
-    "prefab": "worldmaps/epic/EpicLostCityWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AnkyloDINOSAUR",
-    "name": "AnkyloDINOSAUR",
-    "prefab": "dinosaurs/AnkyloDINOSAUR",
-    "category": "dinosaurs",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EightiesConeARMOR",
-    "name": "EightiesConeARMOR",
-    "prefab": "armors/EightiesConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "PotionToughnessDIS",
     "name": "PotionToughnessDIS",
     "prefab": "plants/PotionToughnessDIS",
@@ -8189,6 +8263,24 @@ export const RENDER_ENTRIES=[
     "codename": "MissileToeArrow1PRJ",
     "name": "MissileToeArrow1PRJ",
     "prefab": "projectiles/MissileToeArrow1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BeachLAWN",
+    "name": "BeachLAWN",
+    "prefab": "lawns/BeachLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "HollyLeafPRJ",
+    "name": "HollyLeafPRJ",
+    "prefab": "projectiles/HollyLeafPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -8231,6 +8323,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "DinoConeARMOR",
+    "name": "DinoConeARMOR",
+    "prefab": "armors/DinoConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "ElectricPeaMGPPRJ",
     "name": "ElectricPeaMGPPRJ",
     "prefab": "projectiles/ElectricPeaMGPPRJ",
@@ -8267,10 +8368,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "DragonbruitBabyDIS",
-    "name": "DragonbruitBabyDIS",
-    "prefab": "plants/DragonbruitBabyDIS",
-    "category": "plant-parts",
+    "codename": "Cantaloupe1PRJ",
+    "name": "Cantaloupe1PRJ",
+    "prefab": "projectiles/Cantaloupe1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PotholePuddleTILE",
+    "name": "PotholePuddleTILE",
+    "prefab": "tiles/PotholePuddleTILE",
+    "category": "tiles",
     "armors": [],
     "costumes": 0
   },
@@ -8294,6 +8404,33 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "Guacodile0PRJ",
+    "name": "Guacodile0PRJ",
+    "prefab": "projectiles/Guacodile0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicLostCityWORLDMAP",
+    "name": "EpicLostCityWORLDMAP",
+    "prefab": "worldmaps/epic/EpicLostCityWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DragonbruitBabyDIS",
+    "name": "DragonbruitBabyDIS",
+    "prefab": "plants/DragonbruitBabyDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "PyreVineDIS",
     "name": "PyreVineDIS",
     "prefab": "plants/PyreVineDIS",
@@ -8303,10 +8440,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "Cantaloupe1PRJ",
-    "name": "Cantaloupe1PRJ",
-    "prefab": "projectiles/Cantaloupe1PRJ",
-    "category": "projectiles",
+    "codename": "AnkyloDINOSAUR",
+    "name": "AnkyloDINOSAUR",
+    "prefab": "dinosaurs/AnkyloDINOSAUR",
+    "category": "dinosaurs",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EightiesConeARMOR",
+    "name": "EightiesConeARMOR",
+    "prefab": "armors/EightiesConeARMOR",
+    "category": "armors",
     "armors": [],
     "costumes": 0
   },
@@ -8357,6 +8503,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "SolarSageDIS",
+    "name": "SolarSageDIS",
+    "prefab": "plants/SolarSageDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "CranjellyTILELIQUID",
     "name": "CranjellyTILELIQUID",
     "prefab": "tileliquids/CranjellyTILELIQUID",
@@ -8370,15 +8525,6 @@ export const RENDER_ENTRIES=[
     "name": "StickyBomb1PRJ",
     "prefab": "projectiles/StickyBomb1PRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SolarSageDIS",
-    "name": "SolarSageDIS",
-    "prefab": "plants/SolarSageDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -8447,15 +8593,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "TallnutDIS",
-    "name": "TallnutDIS",
-    "prefab": "plants/TallnutDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "SplitPeaDIS",
     "name": "SplitPeaDIS",
     "prefab": "plants/SplitPeaDIS",
@@ -8486,6 +8623,15 @@ export const RENDER_ENTRIES=[
     "codename": "MoonBeanDIS",
     "name": "MoonBeanDIS",
     "prefab": "plants/MoonBeanDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TallnutDIS",
+    "name": "TallnutDIS",
+    "prefab": "plants/TallnutDIS",
     "category": "plant-parts",
     "armors": [],
     "costumes": 0
@@ -8573,6 +8719,33 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "FrontyardNightLAWN",
+    "name": "FrontyardNightLAWN",
+    "prefab": "lawns/FrontyardNightLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GumnutPRJ",
+    "name": "GumnutPRJ",
+    "prefab": "projectiles/GumnutPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PowerEpsilonTILE",
+    "name": "PowerEpsilonTILE",
+    "prefab": "tiles/PowerEpsilonTILE",
+    "category": "tiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "HollyKnightDIS",
     "name": "HollyKnightDIS",
     "prefab": "plants/HollyKnightDIS",
@@ -8595,24 +8768,6 @@ export const RENDER_ENTRIES=[
     "name": "PowerAlphaTILE",
     "prefab": "tiles/PowerAlphaTILE",
     "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardNightLAWN",
-    "name": "FrontyardNightLAWN",
-    "prefab": "lawns/FrontyardNightLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GumnutPRJ",
-    "name": "GumnutPRJ",
-    "prefab": "projectiles/GumnutPRJ",
-    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -8654,19 +8809,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PowerEpsilonTILE",
-    "name": "PowerEpsilonTILE",
-    "prefab": "tiles/PowerEpsilonTILE",
-    "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GrapeshotPRJ",
-    "name": "GrapeshotPRJ",
-    "prefab": "projectiles/GrapeshotPRJ",
-    "category": "projectiles",
+    "codename": "PirateTOMB",
+    "name": "PirateTOMB",
+    "prefab": "tombstones/PirateTOMB",
+    "category": "tombstones",
     "armors": [],
     "costumes": 0
   },
@@ -8676,15 +8822,6 @@ export const RENDER_ENTRIES=[
     "name": "Thistle2PRJ",
     "prefab": "projectiles/Thistle2PRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PirateTOMB",
-    "name": "PirateTOMB",
-    "prefab": "tombstones/PirateTOMB",
-    "category": "tombstones",
     "armors": [],
     "costumes": 0
   },
@@ -8708,37 +8845,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SnowDropDIS",
-    "name": "SnowDropDIS",
-    "prefab": "plants/SnowDropDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SlingPeaMGPDIS",
-    "name": "SlingPeaMGPDIS",
-    "prefab": "plants/SlingPeaMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "WinterMintDIS",
-    "name": "WinterMintDIS",
-    "prefab": "plants/WinterMintDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IceageTOMB",
-    "name": "IceageTOMB",
-    "prefab": "tombstones/IceageTOMB",
-    "category": "tombstones",
+    "codename": "GrapeshotPRJ",
+    "name": "GrapeshotPRJ",
+    "prefab": "projectiles/GrapeshotPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -8789,6 +8899,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "PlantFoodPRJ",
+    "name": "PlantFoodPRJ",
+    "prefab": "projectiles/PlantFoodPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IceageTOMB",
+    "name": "IceageTOMB",
+    "prefab": "tombstones/IceageTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "MurkadamiaNutDIS",
     "name": "MurkadamiaNutDIS",
     "prefab": "plants/MurkadamiaNutDIS",
@@ -8825,6 +8953,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "KongfuBombPRJ",
+    "name": "KongfuBombPRJ",
+    "prefab": "projectiles/KongfuBombPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Melon1PRJ",
+    "name": "Melon1PRJ",
+    "prefab": "projectiles/Melon1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "EndangeredTILE",
     "name": "EndangeredTILE",
     "prefab": "tiles/EndangeredTILE",
@@ -8843,10 +8989,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "Melon1PRJ",
-    "name": "Melon1PRJ",
-    "prefab": "projectiles/Melon1PRJ",
-    "category": "projectiles",
+    "codename": "PoolM4LAWN",
+    "name": "PoolM4LAWN",
+    "prefab": "lawns/PoolM4LAWN",
+    "category": "lawns",
     "armors": [],
     "costumes": 0
   },
@@ -8951,15 +9097,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PlantFoodPRJ",
-    "name": "PlantFoodPRJ",
-    "prefab": "projectiles/PlantFoodPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "BloomingHeartDIS",
     "name": "BloomingHeartDIS",
     "prefab": "plants/BloomingHeartDIS",
@@ -9005,6 +9142,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "KongfuZombossBombPRJ",
+    "name": "KongfuZombossBombPRJ",
+    "prefab": "projectiles/KongfuZombossBombPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MirrorNutDIS",
+    "name": "MirrorNutDIS",
+    "prefab": "plants/MirrorNutDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "PirateMowerPRJ",
     "name": "PirateMowerPRJ",
     "prefab": "projectiles/PirateMowerPRJ",
@@ -9032,46 +9187,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "ThistleFoodPRJ",
-    "name": "ThistleFoodPRJ",
-    "prefab": "projectiles/ThistleFoodPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "KongfuZombossBombPRJ",
-    "name": "KongfuZombossBombPRJ",
-    "prefab": "projectiles/KongfuZombossBombPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MirrorNutDIS",
-    "name": "MirrorNutDIS",
-    "prefab": "plants/MirrorNutDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "PeaSling1FireBluePRJ",
     "name": "PeaSling1FireBluePRJ",
     "prefab": "projectiles/PeaSling1FireBluePRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ChomperDIS",
-    "name": "ChomperDIS",
-    "prefab": "plants/ChomperDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -9095,10 +9214,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "IceageHelmetARMOR",
-    "name": "IceageHelmetARMOR",
-    "prefab": "armors/IceageHelmetARMOR",
-    "category": "armors",
+    "codename": "ChomperDIS",
+    "name": "ChomperDIS",
+    "prefab": "plants/ChomperDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -9122,10 +9241,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "MariGoldGreenDIS",
-    "name": "MariGoldGreenDIS",
-    "prefab": "plants/MariGoldGreenDIS",
-    "category": "plant-parts",
+    "codename": "IceageHelmetARMOR",
+    "name": "IceageHelmetARMOR",
+    "prefab": "armors/IceageHelmetARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ThistleFoodPRJ",
+    "name": "ThistleFoodPRJ",
+    "prefab": "projectiles/ThistleFoodPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9140,10 +9268,28 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "MariGoldGreenDIS",
+    "name": "MariGoldGreenDIS",
+    "prefab": "plants/MariGoldGreenDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "DinoLAWN",
     "name": "DinoLAWN",
     "prefab": "lawns/DinoLAWN",
     "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaPrimal1PRJ",
+    "name": "PeaPrimal1PRJ",
+    "prefab": "projectiles/PeaPrimal1PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9176,28 +9322,37 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "AbbotChiPRJ",
-    "name": "AbbotChiPRJ",
-    "prefab": "projectiles/AbbotChiPRJ",
-    "category": "projectiles",
+    "codename": "SnowDropDIS",
+    "name": "SnowDropDIS",
+    "prefab": "plants/SnowDropDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "Shootingstar0PRJ",
-    "name": "Shootingstar0PRJ",
-    "prefab": "projectiles/Shootingstar0PRJ",
-    "category": "projectiles",
+    "codename": "SlingPeaMGPDIS",
+    "name": "SlingPeaMGPDIS",
+    "prefab": "plants/SlingPeaMGPDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "Guacodile0PRJ",
-    "name": "Guacodile0PRJ",
-    "prefab": "projectiles/Guacodile0PRJ",
-    "category": "projectiles",
+    "codename": "WinterMintDIS",
+    "name": "WinterMintDIS",
+    "prefab": "plants/WinterMintDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "HeadbutterLettuceDIS",
+    "name": "HeadbutterLettuceDIS",
+    "prefab": "plants/HeadbutterLettuceDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -9230,10 +9385,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PeaPrimal1PRJ",
-    "name": "PeaPrimal1PRJ",
-    "prefab": "projectiles/PeaPrimal1PRJ",
-    "category": "projectiles",
+    "codename": "ThreePeaterDIS",
+    "name": "ThreePeaterDIS",
+    "prefab": "plants/ThreePeaterDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -9257,24 +9412,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "DinoBricksARMOR",
-    "name": "DinoBricksARMOR",
-    "prefab": "armors/DinoBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ThreePeaterDIS",
-    "name": "ThreePeaterDIS",
-    "prefab": "plants/ThreePeaterDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "FutureWORLDMAP",
     "name": "FutureWORLDMAP",
     "prefab": "worldmaps/FutureWORLDMAP",
@@ -9293,10 +9430,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "AnthuriumDIS",
-    "name": "AnthuriumDIS",
-    "prefab": "plants/AnthuriumDIS",
-    "category": "plant-parts",
+    "codename": "DinoBricksARMOR",
+    "name": "DinoBricksARMOR",
+    "prefab": "armors/DinoBricksARMOR",
+    "category": "armors",
     "armors": [],
     "costumes": 0
   },
@@ -9306,6 +9443,15 @@ export const RENDER_ENTRIES=[
     "name": "Boomerang1PRJ",
     "prefab": "projectiles/Boomerang1PRJ",
     "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AnthuriumDIS",
+    "name": "AnthuriumDIS",
+    "prefab": "plants/AnthuriumDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -9329,6 +9475,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "BasicBricksARMOR",
+    "name": "BasicBricksARMOR",
+    "prefab": "armors/BasicBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "SliderDownTILE",
     "name": "SliderDownTILE",
     "prefab": "tiles/SliderDownTILE",
@@ -9338,10 +9493,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "BasicBricksARMOR",
-    "name": "BasicBricksARMOR",
-    "prefab": "armors/BasicBricksARMOR",
-    "category": "armors",
+    "codename": "AbbotChiPRJ",
+    "name": "AbbotChiPRJ",
+    "prefab": "projectiles/AbbotChiPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Shootingstar0PRJ",
+    "name": "Shootingstar0PRJ",
+    "prefab": "projectiles/Shootingstar0PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9360,15 +9524,6 @@ export const RENDER_ENTRIES=[
     "name": "GatlingPeaMGPDIS",
     "prefab": "plants/GatlingPeaMGPDIS",
     "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BoulderPRJ",
-    "name": "BoulderPRJ",
-    "prefab": "projectiles/BoulderPRJ",
-    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9395,6 +9550,15 @@ export const RENDER_ENTRIES=[
     "codename": "BloverDIS",
     "name": "BloverDIS",
     "prefab": "plants/BloverDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BrainBeanDIS",
+    "name": "BrainBeanDIS",
+    "prefab": "plants/BrainBeanDIS",
     "category": "plant-parts",
     "armors": [],
     "costumes": 0
@@ -9428,15 +9592,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PuffSpore1PRJ",
-    "name": "PuffSpore1PRJ",
-    "prefab": "projectiles/PuffSpore1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "Bowling0PRJ",
     "name": "Bowling0PRJ",
     "prefab": "projectiles/Bowling0PRJ",
@@ -9455,10 +9610,28 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "PuffSpore1PRJ",
+    "name": "PuffSpore1PRJ",
+    "prefab": "projectiles/PuffSpore1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "BowlingPrimalWallnutPRJ",
     "name": "BowlingPrimalWallnutPRJ",
     "prefab": "projectiles/BowlingPrimalWallnutPRJ",
     "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PirateWORLDMAP",
+    "name": "PirateWORLDMAP",
+    "prefab": "worldmaps/PirateWORLDMAP",
+    "category": "worldmaps",
     "armors": [],
     "costumes": 0
   },
@@ -9473,10 +9646,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PirateWORLDMAP",
-    "name": "PirateWORLDMAP",
-    "prefab": "worldmaps/PirateWORLDMAP",
-    "category": "worldmaps",
+    "codename": "BoulderPRJ",
+    "name": "BoulderPRJ",
+    "prefab": "projectiles/BoulderPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9581,6 +9754,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "lightningCloudBabyPRJ",
+    "name": "lightningCloudBabyPRJ",
+    "prefab": "projectiles/lightningCloudBabyPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "SlingPeaDIS",
     "name": "SlingPeaDIS",
     "prefab": "plants/SlingPeaDIS",
@@ -9599,6 +9781,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "SnapPeaMGPDIS",
+    "name": "SnapPeaMGPDIS",
+    "prefab": "plants/SnapPeaMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "TurnipDIS",
     "name": "TurnipDIS",
     "prefab": "plants/TurnipDIS",
@@ -9612,24 +9803,6 @@ export const RENDER_ENTRIES=[
     "name": "PeaPrimalFireBlue2PRJ",
     "prefab": "projectiles/PeaPrimalFireBlue2PRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SnapPeaMGPDIS",
-    "name": "SnapPeaMGPDIS",
-    "prefab": "plants/SnapPeaMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MariGoldPinkDIS",
-    "name": "MariGoldPinkDIS",
-    "prefab": "plants/MariGoldPinkDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -9662,6 +9835,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "PoolNightLAWN",
+    "name": "PoolNightLAWN",
+    "prefab": "lawns/PoolNightLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MariGoldPinkDIS",
+    "name": "MariGoldPinkDIS",
+    "prefab": "plants/MariGoldPinkDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "DarkBricksARMOR",
     "name": "DarkBricksARMOR",
     "prefab": "armors/DarkBricksARMOR",
@@ -9689,15 +9880,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "BowlingTallNutPRJ",
-    "name": "BowlingTallNutPRJ",
-    "prefab": "projectiles/BowlingTallNutPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "DinoWORLDMAP",
     "name": "DinoWORLDMAP",
     "prefab": "worldmaps/DinoWORLDMAP",
@@ -9711,6 +9893,15 @@ export const RENDER_ENTRIES=[
     "name": "BombardMintDIS",
     "prefab": "plants/BombardMintDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BowlingTallNutPRJ",
+    "name": "BowlingTallNutPRJ",
+    "prefab": "projectiles/BowlingTallNutPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9734,19 +9925,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PinkStar1PRJ",
-    "name": "PinkStar1PRJ",
-    "prefab": "projectiles/PinkStar1PRJ",
-    "category": "projectiles",
+    "codename": "PepperMintDIS",
+    "name": "PepperMintDIS",
+    "prefab": "plants/PepperMintDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "PepperMintDIS",
-    "name": "PepperMintDIS",
-    "prefab": "plants/PepperMintDIS",
-    "category": "plant-parts",
+    "codename": "PinkStar1PRJ",
+    "name": "PinkStar1PRJ",
+    "prefab": "projectiles/PinkStar1PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9815,6 +10006,15 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "TyrannoDINOSAUR",
+    "name": "TyrannoDINOSAUR",
+    "prefab": "dinosaurs/TyrannoDINOSAUR",
+    "category": "dinosaurs",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "PeaVineDIS",
     "name": "PeaVineDIS",
     "prefab": "plants/PeaVineDIS",
@@ -9824,10 +10024,28 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "KongfuTNTTOMB",
-    "name": "KongfuTNTTOMB",
-    "prefab": "tombstones/KongfuTNTTOMB",
-    "category": "tombstones",
+    "codename": "HolidayBucketARMOR",
+    "name": "HolidayBucketARMOR",
+    "prefab": "armors/HolidayBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EasterBucketARMOR",
+    "name": "EasterBucketARMOR",
+    "prefab": "armors/EasterBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FisherHookPRJ",
+    "name": "FisherHookPRJ",
+    "prefab": "projectiles/FisherHookPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -9846,24 +10064,6 @@ export const RENDER_ENTRIES=[
     "name": "IceblockPlantTOMB",
     "prefab": "tombstones/IceblockPlantTOMB",
     "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardBeachLAWN",
-    "name": "FrontyardBeachLAWN",
-    "prefab": "lawns/FrontyardBeachLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PirateConeARMOR",
-    "name": "PirateConeARMOR",
-    "prefab": "armors/PirateConeARMOR",
-    "category": "armors",
     "armors": [],
     "costumes": 0
   },
@@ -9941,24 +10141,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "TyrannoDINOSAUR",
-    "name": "TyrannoDINOSAUR",
-    "prefab": "dinosaurs/TyrannoDINOSAUR",
-    "category": "dinosaurs",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "StPatricksBucketARMOR",
-    "name": "StPatricksBucketARMOR",
-    "prefab": "armors/StPatricksBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "TurkeyBigPRJ",
     "name": "TurkeyBigPRJ",
     "prefab": "projectiles/TurkeyBigPRJ",
@@ -9977,15 +10159,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "RedStingerDIS",
-    "name": "RedStingerDIS",
-    "prefab": "plants/RedStingerDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "DarkLAWN",
     "name": "DarkLAWN",
     "prefab": "lawns/DarkLAWN",
@@ -9995,10 +10168,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "EightiesSpeakerWavePRJ",
-    "name": "EightiesSpeakerWavePRJ",
-    "prefab": "projectiles/EightiesSpeakerWavePRJ",
-    "category": "projectiles",
+    "codename": "StPatricksBucketARMOR",
+    "name": "StPatricksBucketARMOR",
+    "prefab": "armors/StPatricksBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "RedStingerDIS",
+    "name": "RedStingerDIS",
+    "prefab": "plants/RedStingerDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -10007,6 +10189,15 @@ export const RENDER_ENTRIES=[
     "codename": "SapflingPRJ",
     "name": "SapflingPRJ",
     "prefab": "projectiles/SapflingPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EightiesSpeakerWavePRJ",
+    "name": "EightiesSpeakerWavePRJ",
+    "prefab": "projectiles/EightiesSpeakerWavePRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -10076,15 +10267,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "HolidayBucketARMOR",
-    "name": "HolidayBucketARMOR",
-    "prefab": "armors/HolidayBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "ThunderTrapTILE",
     "name": "ThunderTrapTILE",
     "prefab": "tiles/ThunderTrapTILE",
@@ -10097,24 +10279,6 @@ export const RENDER_ENTRIES=[
     "codename": "BlastBerrySmall2PRJ",
     "name": "BlastBerrySmall2PRJ",
     "prefab": "projectiles/BlastBerrySmall2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EasterBucketARMOR",
-    "name": "EasterBucketARMOR",
-    "prefab": "armors/EasterBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FisherHookPRJ",
-    "name": "FisherHookPRJ",
-    "prefab": "projectiles/FisherHookPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -10143,6 +10307,15 @@ export const RENDER_ENTRIES=[
     "name": "CantaloupeMegaPRJ",
     "prefab": "projectiles/CantaloupeMegaPRJ",
     "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "KongfuTNTTOMB",
+    "name": "KongfuTNTTOMB",
+    "prefab": "tombstones/KongfuTNTTOMB",
+    "category": "tombstones",
     "armors": [],
     "costumes": 0
   },
@@ -10215,6 +10388,24 @@ export const RENDER_ENTRIES=[
     "name": "MegaGatlingPeaDIS",
     "prefab": "plants/MegaGatlingPeaDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardBeachLAWN",
+    "name": "FrontyardBeachLAWN",
+    "prefab": "lawns/FrontyardBeachLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PirateConeARMOR",
+    "name": "PirateConeARMOR",
+    "prefab": "armors/PirateConeARMOR",
+    "category": "armors",
     "armors": [],
     "costumes": 0
   },
@@ -10310,199 +10501,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "KongfuBricksARMOR",
-    "name": "KongfuBricksARMOR",
-    "prefab": "armors/KongfuBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SeaPea2FirePRJ",
-    "name": "SeaPea2FirePRJ",
-    "prefab": "projectiles/SeaPea2FirePRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GuacodileChildPRJ",
-    "name": "GuacodileChildPRJ",
-    "prefab": "projectiles/GuacodileChildPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "BeachConeARMOR",
-    "name": "BeachConeARMOR",
-    "prefab": "armors/BeachConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Corn0PRJ",
-    "name": "Corn0PRJ",
-    "prefab": "projectiles/Corn0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DefaultPINATA",
-    "name": "DefaultPINATA",
-    "prefab": "pinatas/DefaultPINATA",
-    "category": "pinatas",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SkyConeARMOR",
-    "name": "SkyConeARMOR",
-    "prefab": "armors/SkyConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "InfernoTornadoPRJ",
-    "name": "InfernoTornadoPRJ",
-    "prefab": "projectiles/InfernoTornadoPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Eighties8BitConeARMOR",
-    "name": "Eighties8BitConeARMOR",
-    "prefab": "armors/Eighties8BitConeARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Spore1PRJ",
-    "name": "Spore1PRJ",
-    "prefab": "projectiles/Spore1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaShadow0PRJ",
-    "name": "PeaShadow0PRJ",
-    "prefab": "projectiles/PeaShadow0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AquaVine0PRJ",
-    "name": "AquaVine0PRJ",
-    "prefab": "projectiles/AquaVine0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "TurkeyPRJ",
-    "name": "TurkeyPRJ",
-    "prefab": "projectiles/TurkeyPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GooPeashooterMGPDIS",
-    "name": "GooPeashooterMGPDIS",
-    "prefab": "plants/GooPeashooterMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "Cantaloupe0PRJ",
     "name": "Cantaloupe0PRJ",
     "prefab": "projectiles/Cantaloupe0PRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EightiesWORLDMAP",
-    "name": "EightiesWORLDMAP",
-    "prefab": "worldmaps/EightiesWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSling0FireYellowPRJ",
-    "name": "PeaSling0FireYellowPRJ",
-    "prefab": "projectiles/PeaSling0FireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LostcityBricksARMOR",
-    "name": "LostcityBricksARMOR",
-    "prefab": "armors/LostcityBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DandelionSmallPRJ",
-    "name": "DandelionSmallPRJ",
-    "prefab": "projectiles/DandelionSmallPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Banana0PRJ",
-    "name": "Banana0PRJ",
-    "prefab": "projectiles/Banana0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "RailTILE",
-    "name": "RailTILE",
-    "prefab": "tiles/RailTILE",
-    "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GrapeShotDIS",
-    "name": "GrapeShotDIS",
-    "prefab": "plants/GrapeShotDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -10539,6 +10541,42 @@ export const RENDER_ENTRIES=[
     "name": "HunterSnowballPRJ",
     "prefab": "projectiles/HunterSnowballPRJ",
     "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TurkeyPRJ",
+    "name": "TurkeyPRJ",
+    "prefab": "projectiles/TurkeyPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GooPeashooterMGPDIS",
+    "name": "GooPeashooterMGPDIS",
+    "prefab": "plants/GooPeashooterMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "RailTILE",
+    "name": "RailTILE",
+    "prefab": "tiles/RailTILE",
+    "category": "tiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GrapeShotDIS",
+    "name": "GrapeShotDIS",
+    "prefab": "plants/GrapeShotDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -10598,6 +10636,78 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "EightiesWORLDMAP",
+    "name": "EightiesWORLDMAP",
+    "prefab": "worldmaps/EightiesWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSling0FireYellowPRJ",
+    "name": "PeaSling0FireYellowPRJ",
+    "prefab": "projectiles/PeaSling0FireYellowPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LostcityBricksARMOR",
+    "name": "LostcityBricksARMOR",
+    "prefab": "armors/LostcityBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DandelionSmallPRJ",
+    "name": "DandelionSmallPRJ",
+    "prefab": "projectiles/DandelionSmallPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Banana0PRJ",
+    "name": "Banana0PRJ",
+    "prefab": "projectiles/Banana0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SeaSpore0PRJ",
+    "name": "SeaSpore0PRJ",
+    "prefab": "projectiles/SeaSpore0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AnthuriumBoltBigPRJ",
+    "name": "AnthuriumBoltBigPRJ",
+    "prefab": "projectiles/AnthuriumBoltBigPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "IceageZombossIcebergPRJ",
+    "name": "IceageZombossIcebergPRJ",
+    "prefab": "projectiles/IceageZombossIcebergPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "DragonFruit0PRJ",
     "name": "DragonFruit0PRJ",
     "prefab": "projectiles/DragonFruit0PRJ",
@@ -10643,15 +10753,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SeaSpore0PRJ",
-    "name": "SeaSpore0PRJ",
-    "prefab": "projectiles/SeaSpore0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "StarFoodPRJ",
     "name": "StarFoodPRJ",
     "prefab": "projectiles/StarFoodPRJ",
@@ -10688,10 +10789,64 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "KongfuBricksARMOR",
+    "name": "KongfuBricksARMOR",
+    "prefab": "armors/KongfuBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SeaPea2FirePRJ",
+    "name": "SeaPea2FirePRJ",
+    "prefab": "projectiles/SeaPea2FirePRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "AppeaseMintDIS",
     "name": "AppeaseMintDIS",
     "prefab": "plants/AppeaseMintDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Corn0PRJ",
+    "name": "Corn0PRJ",
+    "prefab": "projectiles/Corn0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DefaultPINATA",
+    "name": "DefaultPINATA",
+    "prefab": "pinatas/DefaultPINATA",
+    "category": "pinatas",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SkyConeARMOR",
+    "name": "SkyConeARMOR",
+    "prefab": "armors/SkyConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GuacodileChildPRJ",
+    "name": "GuacodileChildPRJ",
+    "prefab": "projectiles/GuacodileChildPRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -10742,18 +10897,54 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "AnthuriumBoltBigPRJ",
-    "name": "AnthuriumBoltBigPRJ",
-    "prefab": "projectiles/AnthuriumBoltBigPRJ",
+    "codename": "ElectricPeaSmallPRJ",
+    "name": "ElectricPeaSmallPRJ",
+    "prefab": "projectiles/ElectricPeaSmallPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
   {
     "kind": "misc",
-    "codename": "ElectricPeaSmallPRJ",
-    "name": "ElectricPeaSmallPRJ",
-    "prefab": "projectiles/ElectricPeaSmallPRJ",
+    "codename": "InfernoTornadoPRJ",
+    "name": "InfernoTornadoPRJ",
+    "prefab": "projectiles/InfernoTornadoPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Eighties8BitConeARMOR",
+    "name": "Eighties8BitConeARMOR",
+    "prefab": "armors/Eighties8BitConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Spore1PRJ",
+    "name": "Spore1PRJ",
+    "prefab": "projectiles/Spore1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EasterBricksARMOR",
+    "name": "EasterBricksARMOR",
+    "prefab": "armors/EasterBricksARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MissileToeArrow0PRJ",
+    "name": "MissileToeArrow0PRJ",
+    "prefab": "projectiles/MissileToeArrow0PRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -10764,6 +10955,24 @@ export const RENDER_ENTRIES=[
     "name": "ColdSnapDragonDIS",
     "prefab": "plants/ColdSnapDragonDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaShadow0PRJ",
+    "name": "PeaShadow0PRJ",
+    "prefab": "projectiles/PeaShadow0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AquaVine0PRJ",
+    "name": "AquaVine0PRJ",
+    "prefab": "projectiles/AquaVine0PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -10796,10 +11005,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "MissileToeArrow0PRJ",
-    "name": "MissileToeArrow0PRJ",
-    "prefab": "projectiles/MissileToeArrow0PRJ",
-    "category": "projectiles",
+    "codename": "BrainflowerTwinDIS",
+    "name": "BrainflowerTwinDIS",
+    "prefab": "plants/BrainflowerTwinDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -10814,9 +11023,36 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "PoolNightM2LAWN",
+    "name": "PoolNightM2LAWN",
+    "prefab": "lawns/PoolNightM2LAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "ArmaMintPRJ",
     "name": "ArmaMintPRJ",
     "prefab": "projectiles/ArmaMintPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BeachConeARMOR",
+    "name": "BeachConeARMOR",
+    "prefab": "armors/BeachConeARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SeaSpore2PRJ",
+    "name": "SeaSpore2PRJ",
+    "prefab": "projectiles/SeaSpore2PRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -10841,37 +11077,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "SeaSpore2PRJ",
-    "name": "SeaSpore2PRJ",
-    "prefab": "projectiles/SeaSpore2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EasterBricksARMOR",
-    "name": "EasterBricksARMOR",
-    "prefab": "armors/EasterBricksARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "SliderDownModernTILE",
     "name": "SliderDownModernTILE",
     "prefab": "tiles/SliderDownModernTILE",
     "category": "tiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "IceageZombossIcebergPRJ",
-    "name": "IceageZombossIcebergPRJ",
-    "prefab": "projectiles/IceageZombossIcebergPRJ",
-    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -10913,42 +11122,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "AquaVine2PRJ",
-    "name": "AquaVine2PRJ",
-    "prefab": "projectiles/AquaVine2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Rotobaga0PRJ",
-    "name": "Rotobaga0PRJ",
-    "prefab": "projectiles/Rotobaga0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Peanut2PRJ",
-    "name": "Peanut2PRJ",
-    "prefab": "projectiles/Peanut2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SkyBucketARMOR",
-    "name": "SkyBucketARMOR",
-    "prefab": "armors/SkyBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "PepperPultDIS",
     "name": "PepperPultDIS",
     "prefab": "plants/PepperPultDIS",
@@ -10962,6 +11135,15 @@ export const RENDER_ENTRIES=[
     "name": "EscapeRootDIS",
     "prefab": "plants/EscapeRootDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AquaVine2PRJ",
+    "name": "AquaVine2PRJ",
+    "prefab": "projectiles/AquaVine2PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -10994,6 +11176,33 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "Rotobaga0PRJ",
+    "name": "Rotobaga0PRJ",
+    "prefab": "projectiles/Rotobaga0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Peanut2PRJ",
+    "name": "Peanut2PRJ",
+    "prefab": "projectiles/Peanut2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SkyBucketARMOR",
+    "name": "SkyBucketARMOR",
+    "prefab": "armors/SkyBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "DuskLobberDIS",
     "name": "DuskLobberDIS",
     "prefab": "plants/DuskLobberDIS",
@@ -11006,24 +11215,6 @@ export const RENDER_ENTRIES=[
     "codename": "PeaSky1FireYellowPRJ",
     "name": "PeaSky1FireYellowPRJ",
     "prefab": "projectiles/PeaSky1FireYellowPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardDarkLAWN",
-    "name": "FrontyardDarkLAWN",
-    "prefab": "lawns/FrontyardDarkLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ShootingstarFoodPRJ",
-    "name": "ShootingstarFoodPRJ",
-    "prefab": "projectiles/ShootingstarFoodPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -11057,6 +11248,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "FrontyardDarkLAWN",
+    "name": "FrontyardDarkLAWN",
+    "prefab": "lawns/FrontyardDarkLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ShootingstarFoodPRJ",
+    "name": "ShootingstarFoodPRJ",
+    "prefab": "projectiles/ShootingstarFoodPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "MelonWinter1PRJ",
     "name": "MelonWinter1PRJ",
     "prefab": "projectiles/MelonWinter1PRJ",
@@ -11075,6 +11284,24 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
+    "codename": "CowboyWORLDMAP",
+    "name": "CowboyWORLDMAP",
+    "prefab": "worldmaps/CowboyWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SquashDIS",
+    "name": "SquashDIS",
+    "prefab": "plants/SquashDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
     "codename": "FireGourdDIS",
     "name": "FireGourdDIS",
     "prefab": "plants/FireGourdDIS",
@@ -11087,6 +11314,24 @@ export const RENDER_ENTRIES=[
     "codename": "LycheeDIS",
     "name": "LycheeDIS",
     "prefab": "plants/LycheeDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PrimalBrainflowerDIS",
+    "name": "PrimalBrainflowerDIS",
+    "prefab": "plants/PrimalBrainflowerDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "BrainflowerDIS",
+    "name": "BrainflowerDIS",
+    "prefab": "plants/BrainflowerDIS",
     "category": "plant-parts",
     "armors": [],
     "costumes": 0
@@ -11138,28 +11383,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "CowboyWORLDMAP",
-    "name": "CowboyWORLDMAP",
-    "prefab": "worldmaps/CowboyWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "KongfuZombossChiRackPRJ",
     "name": "KongfuZombossChiRackPRJ",
     "prefab": "projectiles/KongfuZombossChiRackPRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SquashDIS",
-    "name": "SquashDIS",
-    "prefab": "plants/SquashDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -11187,6 +11414,15 @@ export const RENDER_ENTRIES=[
     "name": "EightiesSpeakerTOMB",
     "prefab": "tombstones/EightiesSpeakerTOMB",
     "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MagicShroomDIS",
+    "name": "MagicShroomDIS",
+    "prefab": "plants/MagicShroomDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -11255,15 +11491,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "WorldmapChooserWORLDMAP",
-    "name": "WorldmapChooserWORLDMAP",
-    "prefab": "worldmaps/WorldmapChooserWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "SeaPea0PRJ",
     "name": "SeaPea0PRJ",
     "prefab": "projectiles/SeaPea0PRJ",
@@ -11273,37 +11500,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "AquaVinePFPRJ",
-    "name": "AquaVinePFPRJ",
-    "prefab": "projectiles/AquaVinePFPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MeteorPRJ",
-    "name": "MeteorPRJ",
-    "prefab": "projectiles/MeteorPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DragonFruit2PRJ",
-    "name": "DragonFruit2PRJ",
-    "prefab": "projectiles/DragonFruit2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EnlightenMintDIS",
-    "name": "EnlightenMintDIS",
-    "prefab": "plants/EnlightenMintDIS",
-    "category": "plant-parts",
+    "codename": "WorldmapChooserWORLDMAP",
+    "name": "WorldmapChooserWORLDMAP",
+    "prefab": "worldmaps/WorldmapChooserWORLDMAP",
+    "category": "worldmaps",
     "armors": [],
     "costumes": 0
   },
@@ -11318,108 +11518,9 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "LotorpedoDIS",
-    "name": "LotorpedoDIS",
-    "prefab": "plants/LotorpedoDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Dusk0PRJ",
-    "name": "Dusk0PRJ",
-    "prefab": "projectiles/Dusk0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "TutorialPlantVASE",
-    "name": "TutorialPlantVASE",
-    "prefab": "vases/TutorialPlantVASE",
-    "category": "vases",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CaulipowerDIS",
-    "name": "CaulipowerDIS",
-    "prefab": "plants/CaulipowerDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "Pea1FireBluePRJ",
     "name": "Pea1FireBluePRJ",
     "prefab": "projectiles/Pea1FireBluePRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardDinoLAWN",
-    "name": "FrontyardDinoLAWN",
-    "prefab": "lawns/FrontyardDinoLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PrimalSunflowerDIS",
-    "name": "PrimalSunflowerDIS",
-    "prefab": "plants/PrimalSunflowerDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DandelionDIS",
-    "name": "DandelionDIS",
-    "prefab": "plants/DandelionDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SpearMintSawPRJ",
-    "name": "SpearMintSawPRJ",
-    "prefab": "projectiles/SpearMintSawPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Dusk2PRJ",
-    "name": "Dusk2PRJ",
-    "prefab": "projectiles/Dusk2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Star0PRJ",
-    "name": "Star0PRJ",
-    "prefab": "projectiles/Star0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CabbageMegaPRJ",
-    "name": "CabbageMegaPRJ",
-    "prefab": "projectiles/CabbageMegaPRJ",
     "category": "projectiles",
     "armors": [],
     "costumes": 0
@@ -11453,325 +11554,10 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "EpicDarkWORLDMAP",
-    "name": "EpicDarkWORLDMAP",
-    "prefab": "worldmaps/epic/EpicDarkWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "DarkSunTOMB",
-    "name": "DarkSunTOMB",
-    "prefab": "tombstones/DarkSunTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicIceageWORLDMAP",
-    "name": "EpicIceageWORLDMAP",
-    "prefab": "worldmaps/epic/EpicIceageWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SnowDropPRJ",
-    "name": "SnowDropPRJ",
-    "prefab": "projectiles/SnowDropPRJ",
+    "codename": "Corn1PRJ",
+    "name": "Corn1PRJ",
+    "prefab": "projectiles/Corn1PRJ",
     "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ScaredySpore2PRJ",
-    "name": "ScaredySpore2PRJ",
-    "prefab": "projectiles/ScaredySpore2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EnforceMintDIS",
-    "name": "EnforceMintDIS",
-    "prefab": "plants/EnforceMintDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Citron0PRJ",
-    "name": "Citron0PRJ",
-    "prefab": "projectiles/Citron0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "LostCityLAWN",
-    "name": "LostCityLAWN",
-    "prefab": "lawns/LostCityLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PirateBucketARMOR",
-    "name": "PirateBucketARMOR",
-    "prefab": "armors/PirateBucketARMOR",
-    "category": "armors",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaShadowPF1PRJ",
-    "name": "PeaShadowPF1PRJ",
-    "prefab": "projectiles/PeaShadowPF1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaPrimalFireBlue0PRJ",
-    "name": "PeaPrimalFireBlue0PRJ",
-    "prefab": "projectiles/PeaPrimalFireBlue0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Thistle1PRJ",
-    "name": "Thistle1PRJ",
-    "prefab": "projectiles/Thistle1PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CactusThornFoodPRJ",
-    "name": "CactusThornFoodPRJ",
-    "prefab": "projectiles/CactusThornFoodPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FutureNightLAWN",
-    "name": "FutureNightLAWN",
-    "prefab": "lawns/FutureNightLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "MagGrass2PRJ",
-    "name": "MagGrass2PRJ",
-    "prefab": "projectiles/MagGrass2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Corn2PRJ",
-    "name": "Corn2PRJ",
-    "prefab": "projectiles/Corn2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EgyptTOMB",
-    "name": "EgyptTOMB",
-    "prefab": "tombstones/EgyptTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "CaulipowerPRJ",
-    "name": "CaulipowerPRJ",
-    "prefab": "projectiles/CaulipowerPRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardValentinesLAWN",
-    "name": "FrontyardValentinesLAWN",
-    "prefab": "lawns/FrontyardValentinesLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GoldBloomDIS",
-    "name": "GoldBloomDIS",
-    "prefab": "plants/GoldBloomDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PirateLAWN",
-    "name": "PirateLAWN",
-    "prefab": "lawns/PirateLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "AilMintDIS",
-    "name": "AilMintDIS",
-    "prefab": "plants/AilMintDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FloawerPotDIS",
-    "name": "FloawerPotDIS",
-    "prefab": "plants/FloawerPotDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "SkyShiplessNightLAWN",
-    "name": "SkyShiplessNightLAWN",
-    "prefab": "lawns/SkyShiplessNightLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "TutorialTOMB",
-    "name": "TutorialTOMB",
-    "prefab": "tombstones/TutorialTOMB",
-    "category": "tombstones",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "NightShadeDIS",
-    "name": "NightShadeDIS",
-    "prefab": "plants/NightShadeDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicWORLDMAP",
-    "name": "EpicWORLDMAP",
-    "prefab": "worldmaps/EpicWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Lotorpedo2PRJ",
-    "name": "Lotorpedo2PRJ",
-    "prefab": "projectiles/Lotorpedo2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "GreenLAWN",
-    "name": "GreenLAWN",
-    "prefab": "lawns/GreenLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Coconut0PRJ",
-    "name": "Coconut0PRJ",
-    "prefab": "projectiles/Coconut0PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "HurrikaleDIS",
-    "name": "HurrikaleDIS",
-    "prefab": "plants/HurrikaleDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "RedStinger2PRJ",
-    "name": "RedStinger2PRJ",
-    "prefab": "projectiles/RedStinger2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ToadstoolDIS",
-    "name": "ToadstoolDIS",
-    "prefab": "plants/ToadstoolDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "ElectricPeashooterMGPDIS",
-    "name": "ElectricPeashooterMGPDIS",
-    "prefab": "plants/ElectricPeashooterMGPDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "EpicEightiesWORLDMAP",
-    "name": "EpicEightiesWORLDMAP",
-    "prefab": "worldmaps/epic/EpicEightiesWORLDMAP",
-    "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaCommandoDIS",
-    "name": "PeaCommandoDIS",
-    "prefab": "plants/PeaCommandoDIS",
-    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -11790,15 +11576,6 @@ export const RENDER_ENTRIES=[
     "name": "EpicEgyptWORLDMAP",
     "prefab": "worldmaps/epic/EpicEgyptWORLDMAP",
     "category": "worldmaps",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "Corn1PRJ",
-    "name": "Corn1PRJ",
-    "prefab": "projectiles/Corn1PRJ",
-    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -11876,33 +11653,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "EnchantMintDIS",
-    "name": "EnchantMintDIS",
-    "prefab": "plants/EnchantMintDIS",
-    "category": "plant-parts",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "PeaSky2PRJ",
-    "name": "PeaSky2PRJ",
-    "prefab": "projectiles/PeaSky2PRJ",
-    "category": "projectiles",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
-    "codename": "FrontyardPaddysLAWN",
-    "name": "FrontyardPaddysLAWN",
-    "prefab": "lawns/FrontyardPaddysLAWN",
-    "category": "lawns",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "Dandelion1PRJ",
     "name": "Dandelion1PRJ",
     "prefab": "projectiles/Dandelion1PRJ",
@@ -11930,10 +11680,478 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "PeaPrimal0PRJ",
-    "name": "PeaPrimal0PRJ",
-    "prefab": "projectiles/PeaPrimal0PRJ",
+    "codename": "EpicDarkWORLDMAP",
+    "name": "EpicDarkWORLDMAP",
+    "prefab": "worldmaps/epic/EpicDarkWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicIceageWORLDMAP",
+    "name": "EpicIceageWORLDMAP",
+    "prefab": "worldmaps/epic/EpicIceageWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AquaVinePFPRJ",
+    "name": "AquaVinePFPRJ",
+    "prefab": "projectiles/AquaVinePFPRJ",
     "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EnlightenMintDIS",
+    "name": "EnlightenMintDIS",
+    "prefab": "plants/EnlightenMintDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LotorpedoDIS",
+    "name": "LotorpedoDIS",
+    "prefab": "plants/LotorpedoDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MeteorPRJ",
+    "name": "MeteorPRJ",
+    "prefab": "projectiles/MeteorPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Dusk0PRJ",
+    "name": "Dusk0PRJ",
+    "prefab": "projectiles/Dusk0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DragonFruit2PRJ",
+    "name": "DragonFruit2PRJ",
+    "prefab": "projectiles/DragonFruit2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TutorialPlantVASE",
+    "name": "TutorialPlantVASE",
+    "prefab": "vases/TutorialPlantVASE",
+    "category": "vases",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CaulipowerDIS",
+    "name": "CaulipowerDIS",
+    "prefab": "plants/CaulipowerDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PrimalSunflowerDIS",
+    "name": "PrimalSunflowerDIS",
+    "prefab": "plants/PrimalSunflowerDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DandelionDIS",
+    "name": "DandelionDIS",
+    "prefab": "plants/DandelionDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Star0PRJ",
+    "name": "Star0PRJ",
+    "prefab": "projectiles/Star0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CabbageMegaPRJ",
+    "name": "CabbageMegaPRJ",
+    "prefab": "projectiles/CabbageMegaPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SpearMintSawPRJ",
+    "name": "SpearMintSawPRJ",
+    "prefab": "projectiles/SpearMintSawPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Dusk2PRJ",
+    "name": "Dusk2PRJ",
+    "prefab": "projectiles/Dusk2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "DarkSunTOMB",
+    "name": "DarkSunTOMB",
+    "prefab": "tombstones/DarkSunTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SnowDropPRJ",
+    "name": "SnowDropPRJ",
+    "prefab": "projectiles/SnowDropPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ScaredySpore2PRJ",
+    "name": "ScaredySpore2PRJ",
+    "prefab": "projectiles/ScaredySpore2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardDinoLAWN",
+    "name": "FrontyardDinoLAWN",
+    "prefab": "lawns/FrontyardDinoLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EnforceMintDIS",
+    "name": "EnforceMintDIS",
+    "prefab": "plants/EnforceMintDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LostCityLAWN",
+    "name": "LostCityLAWN",
+    "prefab": "lawns/LostCityLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PirateBucketARMOR",
+    "name": "PirateBucketARMOR",
+    "prefab": "armors/PirateBucketARMOR",
+    "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Citron0PRJ",
+    "name": "Citron0PRJ",
+    "prefab": "projectiles/Citron0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaShadowPF1PRJ",
+    "name": "PeaShadowPF1PRJ",
+    "prefab": "projectiles/PeaShadowPF1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Thistle1PRJ",
+    "name": "Thistle1PRJ",
+    "prefab": "projectiles/Thistle1PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaPrimalFireBlue0PRJ",
+    "name": "PeaPrimalFireBlue0PRJ",
+    "prefab": "projectiles/PeaPrimalFireBlue0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "LightningReedBabyDIS",
+    "name": "LightningReedBabyDIS",
+    "prefab": "plants/LightningReedBabyDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CactusThornFoodPRJ",
+    "name": "CactusThornFoodPRJ",
+    "prefab": "projectiles/CactusThornFoodPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FutureNightLAWN",
+    "name": "FutureNightLAWN",
+    "prefab": "lawns/FutureNightLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "AilMintDIS",
+    "name": "AilMintDIS",
+    "prefab": "plants/AilMintDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FloawerPotDIS",
+    "name": "FloawerPotDIS",
+    "prefab": "plants/FloawerPotDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "SkyShiplessNightLAWN",
+    "name": "SkyShiplessNightLAWN",
+    "prefab": "lawns/SkyShiplessNightLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "TutorialTOMB",
+    "name": "TutorialTOMB",
+    "prefab": "tombstones/TutorialTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "MagGrass2PRJ",
+    "name": "MagGrass2PRJ",
+    "prefab": "projectiles/MagGrass2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Corn2PRJ",
+    "name": "Corn2PRJ",
+    "prefab": "projectiles/Corn2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EgyptTOMB",
+    "name": "EgyptTOMB",
+    "prefab": "tombstones/EgyptTOMB",
+    "category": "tombstones",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "CaulipowerPRJ",
+    "name": "CaulipowerPRJ",
+    "prefab": "projectiles/CaulipowerPRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Lotorpedo2PRJ",
+    "name": "Lotorpedo2PRJ",
+    "prefab": "projectiles/Lotorpedo2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GoldBloomDIS",
+    "name": "GoldBloomDIS",
+    "prefab": "plants/GoldBloomDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "NightShadeDIS",
+    "name": "NightShadeDIS",
+    "prefab": "plants/NightShadeDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicWORLDMAP",
+    "name": "EpicWORLDMAP",
+    "prefab": "worldmaps/EpicWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "GreenLAWN",
+    "name": "GreenLAWN",
+    "prefab": "lawns/GreenLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "Coconut0PRJ",
+    "name": "Coconut0PRJ",
+    "prefab": "projectiles/Coconut0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "HurrikaleDIS",
+    "name": "HurrikaleDIS",
+    "prefab": "plants/HurrikaleDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardValentinesLAWN",
+    "name": "FrontyardValentinesLAWN",
+    "prefab": "lawns/FrontyardValentinesLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PirateLAWN",
+    "name": "PirateLAWN",
+    "prefab": "lawns/PirateLAWN",
+    "category": "lawns",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "RedStinger2PRJ",
+    "name": "RedStinger2PRJ",
+    "prefab": "projectiles/RedStinger2PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ToadstoolDIS",
+    "name": "ToadstoolDIS",
+    "prefab": "plants/ToadstoolDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ElectricPeashooterMGPDIS",
+    "name": "ElectricPeashooterMGPDIS",
+    "prefab": "plants/ElectricPeashooterMGPDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EpicEightiesWORLDMAP",
+    "name": "EpicEightiesWORLDMAP",
+    "prefab": "worldmaps/epic/EpicEightiesWORLDMAP",
+    "category": "worldmaps",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaCommandoDIS",
+    "name": "PeaCommandoDIS",
+    "prefab": "plants/PeaCommandoDIS",
+    "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "EnchantMintDIS",
+    "name": "EnchantMintDIS",
+    "prefab": "plants/EnchantMintDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },
@@ -11943,6 +12161,24 @@ export const RENDER_ENTRIES=[
     "name": "IcebergLettuceDIS",
     "prefab": "plants/IcebergLettuceDIS",
     "category": "plant-parts",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaPrimal0PRJ",
+    "name": "PeaPrimal0PRJ",
+    "prefab": "projectiles/PeaPrimal0PRJ",
+    "category": "projectiles",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "PeaSky2PRJ",
+    "name": "PeaSky2PRJ",
+    "prefab": "projectiles/PeaSky2PRJ",
+    "category": "projectiles",
     "armors": [],
     "costumes": 0
   },
@@ -11966,15 +12202,6 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "HalloweenPINATA",
-    "name": "HalloweenPINATA",
-    "prefab": "pinatas/HalloweenPINATA",
-    "category": "pinatas",
-    "armors": [],
-    "costumes": 0
-  },
-  {
-    "kind": "misc",
     "codename": "Shootingstar1PRJ",
     "name": "Shootingstar1PRJ",
     "prefab": "projectiles/Shootingstar1PRJ",
@@ -11984,10 +12211,19 @@ export const RENDER_ENTRIES=[
   },
   {
     "kind": "misc",
-    "codename": "ScaredyShroomDIS",
-    "name": "ScaredyShroomDIS",
-    "prefab": "plants/ScaredyShroomDIS",
-    "category": "plant-parts",
+    "codename": "HalloweenPINATA",
+    "name": "HalloweenPINATA",
+    "prefab": "pinatas/HalloweenPINATA",
+    "category": "pinatas",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "FrontyardPaddysLAWN",
+    "name": "FrontyardPaddysLAWN",
+    "prefab": "lawns/FrontyardPaddysLAWN",
+    "category": "lawns",
     "armors": [],
     "costumes": 0
   },
@@ -12006,6 +12242,15 @@ export const RENDER_ENTRIES=[
     "name": "KongfuHelmetARMOR",
     "prefab": "armors/KongfuHelmetARMOR",
     "category": "armors",
+    "armors": [],
+    "costumes": 0
+  },
+  {
+    "kind": "misc",
+    "codename": "ScaredyShroomDIS",
+    "name": "ScaredyShroomDIS",
+    "prefab": "plants/ScaredyShroomDIS",
+    "category": "plant-parts",
     "armors": [],
     "costumes": 0
   },

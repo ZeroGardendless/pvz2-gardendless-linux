@@ -6,3 +6,8 @@ const commands=new Set();for(const file of await files('public/gpnext')){const t
 const registration=await readFile('src-tauri/src/lib.rs','utf8');
 for(const command of commands)assert.ok(registration.includes('::'+command+','),`Missing native registration for frontend command ${command}`);
 console.log(`Native bridge audit: ${commands.size} GP-Next/audio commands registered, including batched package and metadata APIs.`);
+
+const pvpBridge=await readFile('public/desktop/Pvp.js','utf8');
+for(const command of ['pvp_game','pvp_auth']){assert(registration.includes('::'+command+','));assert(pvpBridge.includes(command));}
+assert(!registration.includes('::pvp_window,'));
+console.log('PASS: in-game PvP panels use scoped native requests, without standalone panel commands.');

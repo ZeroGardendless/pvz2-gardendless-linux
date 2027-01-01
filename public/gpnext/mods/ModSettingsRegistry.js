@@ -16,7 +16,7 @@ function g(e2) {
   return Array.isArray(e2) ? e2.map(g) : e2 && typeof e2 == `object` ? Object.fromEntries(Object.entries(e2).map(([e3, t2]) => [e3, g(t2)])) : e2;
 }
 function _(e2) {
-  return { namespace: e2.namespace, title: e2.title, description: e2.description, schemaVersion: e2.schemaVersion, fields: Array.isArray(e2.fields) ? e2.fields.map(g) : [] };
+  return { live: e2.live === true, namespace: e2.namespace, title: e2.title, description: e2.description, schemaVersion: e2.schemaVersion, fields: Array.isArray(e2.fields) ? e2.fields.map(g) : [] };
 }
 function v(e2) {
   return String(e2 || ``).trim();
@@ -194,7 +194,7 @@ function T(e2 = {}) {
     if (!t2) throw Error(`registerModSettings() requires a namespace`);
     let n2 = m2.get(t2);
     n2 || (n2 = {}, m2.set(t2, n2));
-    let r2 = { namespace: t2, title: String(e3?.title || t2), description: typeof e3?.description == `string` ? e3.description : ``, schemaVersion: Number.isFinite(Number(e3?.schemaVersion)) ? Number(e3.schemaVersion) : 1, fields: Array.isArray(e3?.fields) ? e3.fields.map(g) : [] };
+    let r2 = { live: e3.live === true, namespace: t2, title: String(e3?.title || t2), description: typeof e3?.description == `string` ? e3.description : ``, schemaVersion: Number.isFinite(Number(e3?.schemaVersion)) ? Number(e3.schemaVersion) : 1, fields: Array.isArray(e3?.fields) ? e3.fields.map(g) : [] };
     return N2(async () => {
       let e4 = await R(), i2 = e4.mods[t2];
       return i2 ? e4.mods[t2] = S(r2, i2) : e4.mods[t2] = { schemaVersion: r2.schemaVersion, values: x(r2) }, await k2(e4, { namespace: t2, operation: `register` }), m2.get(t2) === n2 && f2.set(t2, r2), _(r2);

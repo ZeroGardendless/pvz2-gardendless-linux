@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createDownloadSaver} from '../../public/gpnext/platform/Downloads.js';
+let chooseCount=0;const writes=[],resolvers=[];
+const save=createDownloadSaver({choose:options=>new Promise(resolve=>{chooseCount++;assert(!options.defaultPath.includes('/'));resolvers.push(resolve);}),write:async(path,bytes)=>writes.push([path,[...bytes]])});
+const first=save(new Blob([new Uint8Array([0,255,37])]),'../../atlas.png');
+const second=save(new Blob(['json']),'skeleton.json');
+await new Promise(resolve=>setImmediate(resolve));assert.equal(chooseCount,1,'dialogs serialize');
+resolvers.shift()('/selected/atlas.png');await first;await new Promise(resolve=>setImmediate(resolve));assert.equal(chooseCount,2);
+resolvers.shift()(null);assert.deepEqual(await second,{cancelled:true});assert.deepEqual(writes,[['/selected/atlas.png',[0,255,37]]]);
+let attempts=0;
+const failing=createDownloadSaver({choose:async()=>'/selected/file',write:async()=>{if(attempts++===0)throw Error('Permission denied');}});
+await assert.rejects(failing(new Blob(['x']),'x'),/Permission denied/);assert.equal((await failing(new Blob(['y']),'y')).cancelled,false);
+console.log('PASS: native exports preserve bytes, sanitize names, serialize dialogs, handle cancellation and recover after errors.');

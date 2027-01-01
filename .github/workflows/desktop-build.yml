@@ -1,0 +1,139 @@
+name: Community Desktop Builds
+on:
+  workflow_call:
+    inputs:
+      resources_url:
+        required: true
+        type: string
+      resources_sha256:
+        required: true
+        type: string
+      release_tag:
+        default: ''
+        type: string
+      platform:
+        default: all
+        type: string
+permissions:
+  contents: write
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - id: select
+        env:
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          python - <<'PY'
+          import json, os
+          targets = [
+            {'platform':'windows','runner':'windows-latest','target':'x86_64-pc-windows-msvc','arch':'x64'},
+            {'platform':'macos','runner':'macos-15','target':'aarch64-apple-darwin','arch':'arm64'},
+            {'platform':'macos','runner':'macos-15-intel','target':'x86_64-apple-darwin','arch':'x64'}]
+          platform = os.environ['PLATFORM']
+          if platform not in ['all','windows','macos']: raise ValueError('Unknown platform')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix='+json.dumps({'include':[t for t in targets if platform=='all' or t['platform']==platform]})+'\n')
+          PY
+  build:
+    needs: targets
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.targets.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      RESOURCES_URL: ${{ inputs.resources_url }}
+      RESOURCES_SHA256: ${{ inputs.resources_sha256 }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      CARGO_BUILD_JOBS: 2
+      CARGO_NET_RETRY: 5
+      PYTHONUTF8: '1'
+    steps:
+      - name: Enable Long Paths And Preserve Source Line Endings
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache Locked Crate Downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-v1-${{ matrix.target }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run check:assets
+      - name: Check Native Toolchain And Fetch Dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='${{ matrix.target }}'
+          rustup target add "$target"
+          rustc -vV | tr -d '\r' | grep -Fx "host: $target"
+          if [[ "$RUNNER_OS" == macOS ]]; then xcrun --show-sdk-path; fi
+          node node_modules/@tauri-apps/cli/tauri.js --version
+          cargo fetch --locked --manifest-path src-tauri/Cargo.toml --target "$target"
+      - name: Download Verified Game Resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/releases/FetchResources.py
+      - name: Prepare Release Branding And Metadata
+        run: node scripts/releases/PrepareCommunity.mjs
+      - name: Generate Shared Host Assets
+        run: node scripts/native/PrepareHost.mjs
+      - run: npm run check
+      - name: Check Native Systems
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked --lib --target '${{ matrix.target }}'
+      # The checked-out frontend is immutable here. Local builds still snapshot it.
+      - name: Build Windows Installer
+        if: matrix.platform == 'windows'
+        run: node node_modules/@tauri-apps/cli/tauri.js build --ci --target '${{ matrix.target }}' --bundles nsis
+      - name: Build macOS Application And Disk Image
+        if: matrix.platform == 'macos'
+        run: node node_modules/@tauri-apps/cli/tauri.js build --ci --target '${{ matrix.target }}' --bundles app,dmg
+      - name: Collect Windows Downloads
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item 'src-tauri/target/${{ matrix.target }}/release/gardendless.exe' dist/gardendless-windows-x64.exe
+          $installers = @(Get-ChildItem 'src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe')
+          if ($installers.Count -ne 1) { throw 'Expected one NSIS installer' }
+          Copy-Item $installers[0].FullName dist/gardendless-windows-x64-setup.exe
+      - name: Collect macOS Downloads
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          mkdir -p dist
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, subprocess
+          root=Path('src-tauri/target/${{ matrix.target }}/release/bundle')
+          dmgs=list((root/'dmg').glob('*.dmg'))
+          apps=list((root/'macos').glob('*.app'))
+          if len(dmgs)!=1 or len(apps)!=1: raise ValueError('Expected one DMG and app')
+          shutil.copy2(dmgs[0], 'dist/gardendless-macos-${{ matrix.arch }}-unsigned.dmg')
+          subprocess.run(['ditto','-c','-k','--sequesterRsrc','--keepParent',str(apps[0]),
+                          'dist/gardendless-macos-${{ matrix.arch }}-unsigned.app.zip'],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Community-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

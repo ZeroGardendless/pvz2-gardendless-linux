@@ -1,0 +1,13 @@
+name: Community Edition v0.17.0
+on:
+  push:
+    tags: [v0.17.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: ./.github/workflows/community-release.yml
+    with:
+      release_tag: v0.17.0
+      resources_url: draft:v0.17.0
+      resources_sha256: 57a8cc714687430951d377811366d6aeb62b70b9bcf4a57ebf80c9711ea3d88b

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 globalThis.localStorage={getItem:()=>null,setItem(){}};
 let scene=null;
-const names=['PlantFeatures','ZombieFeatures','ProjectileFeatures','PlantProps','ZombieProps','ProjectileProps'];
+// Property assets are lazy-loaded in the official main/world-map scenes.
+const names=['PlantFeatures','ZombieFeatures','ProjectileFeatures'];
 const legacy={assetManager:{assets:{_map:Object.fromEntries(names.map(name=>[name,{_name:name,json:{}}]))}},resources:{load(){}},game:{setFrameRate(){}},js:{getClassByName:()=>({lyrics:{}})},director:{getScene:()=>scene}};
 const namespace={...legacy,dragonBones:{ArmatureDisplay:class{}}};globalThis.window={cc:legacy};
 const {s:bind,p:getCc,c:api}=await import('../../public/gpnext/ui/Translations.js');

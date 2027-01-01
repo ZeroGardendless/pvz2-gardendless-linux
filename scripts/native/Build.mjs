@@ -19,7 +19,7 @@ try {
   const config = JSON.stringify({build: {frontendDist: snapshot}});
   const result = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [
-      'node_modules/@tauri-apps/cli/tauri.js', 'build', '--no-bundle', '--config', config, ...arguments_
+      'node_modules/@tauri-apps/cli/tauri.js', 'build', ...(arguments_.includes('--bundles') ? [] : ['--no-bundle']), '--config', config, ...arguments_
     ], {stdio: 'inherit', env: {...process.env, CARGO_BUILD_JOBS: process.env.CARGO_BUILD_JOBS || '2'}});
     child.once('error', reject);
     child.once('exit', code => resolve(code ?? 1));

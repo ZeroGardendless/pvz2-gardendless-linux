@@ -1,11 +1,11 @@
-//! Batched package I/O for GP-Next 1.5.10. Never executes package code.
+//! Batched, verified Packs I/O. Never executes package code.
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs,
-    io::Read,
+    io::{Cursor, Read},
     path::{Path, PathBuf},
     time::UNIX_EPOCH,
 };
@@ -127,6 +127,42 @@ fn read_tree(root: &Path) -> Result<BTreeMap<String, Vec<u8>>, String> {
     walk(root, root, &mut out, &mut 0, 0)?;
     Ok(out)
 }
+fn read_package(path: &Path) -> Result<BTreeMap<String, Vec<u8>>, String> {
+    if path.is_dir() { return read_tree(path); }
+    let input = read_limited(path, BYTE_LIMIT as u64)?;
+    let mut archive = zip::ZipArchive::new(Cursor::new(input)).map_err(|e| e.to_string())?;
+    if archive.len() > FILE_LIMIT { return Err("Package has too many ZIP entries".into()); }
+    let mut files = BTreeMap::new();
+    let mut total = 0;
+    for index in 0..archive.len() {
+        let entry = archive.by_index(index).map_err(|e| e.to_string())?;
+        let name = entry.name().replace('\\', "/");
+        let name = name.trim().trim_end_matches('/');
+        let parts = components(name)?;
+        if entry.unix_mode().is_some_and(|mode| !matches!(mode & 0o170000, 0 | 0o100000 | 0o040000)) {
+            return Err("ZIP symlinks and special files are not supported".into());
+        }
+        if parts.iter().any(|part| part.starts_with('.') || matches!(part.to_lowercase().as_str(), "__macosx" | "thumbs.db" | "ehthumbs.db" | "ehthumbs_vista.db" | "desktop.ini" | "$recycle.bin" | "system volume information" | "icon\r")) {
+            continue;
+        }
+        if entry.is_dir() { continue; }
+        if entry.size() > SINGLE_LIMIT { return Err("ZIP entry exceeds size limit".into()); }
+        let mut bytes = Vec::new();
+        entry.take(SINGLE_LIMIT + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+        total += bytes.len();
+        if bytes.len() as u64 > SINGLE_LIMIT || total > BYTE_LIMIT || files.insert(name.to_owned(), bytes).is_some() {
+            return Err("Invalid or oversized ZIP package".into());
+        }
+    }
+    let prefix = files.keys().next().and_then(|name| name.split_once('/')).map(|(prefix,_)| prefix.to_owned());
+    if let Some(prefix) = prefix {
+        let prefix = prefix + "/";
+        if files.keys().all(|name| name.starts_with(&prefix)) {
+            return Ok(files.into_iter().map(|(name,bytes)| (name[prefix.len()..].to_owned(),bytes)).collect());
+        }
+    }
+    Ok(files)
+}
 fn snapshot_digest(files: &BTreeMap<String, Vec<u8>>) -> String {
     let mut hash = Sha256::new();
     hash.update(b"gp-next-pack-snapshot-v1\0");
@@ -154,14 +190,40 @@ fn read_installed(root: &Path, digest: &str) -> Result<Option<Vec<PackFile>>, St
     if !digest_valid(digest) {
         return Err("Invalid package digest".into());
     }
-    let path = resolve(root, &format!("gp-next/installed/{digest}"))?;
+    let legacy = resolve(root, &format!("gp-next/installed/{digest}"))?;
+    let path = if legacy.exists() { legacy } else { package_directory(root, digest)? };
     if !path.try_exists().map_err(|e| e.to_string())? {
         return Ok(None);
     }
     // The frontend verifies the same canonical digest, including during startup.
-    Ok(Some(encoded(read_tree(&path)?)))
+    Ok(Some(encoded(read_package(&path)?)))
 }
+pub(crate) fn package_directory(root: &Path, digest: &str) -> Result<PathBuf, String> {
+    let index = resolve(root, "gp-next/packs/.gpn-index.json")?;
+    if index.exists() {
+        let data: serde_json::Value = serde_json::from_slice(&read_limited(&index, 8 * 1024 * 1024)?)
+            .map_err(|e| e.to_string())?;
+        if let Some(source) = data["entries"][digest].as_str() {
+            validate_pack_destination(source)?;
+            return resolve(root, source);
+        }
+    }
+    let legacy = resolve(root, &format!("gp-next/installed/{digest}"))?;
+    if legacy.exists() { return Ok(legacy); }
+    resolve(root, &format!("gp-next/packs/.gpn-history-{digest}"))
+}
+fn validate_pack_destination(destination: &str) -> Result<(), String> {
+    let parts = components(destination)?;
+    if parts.len() != 3 || parts[..2] != ["gp-next", "packs"] {
+        return Err("Package destination must be inside Packs".into());
+    }
+    Ok(())
+}
+#[cfg(test)]
 fn install(root: &Path, digest: &str, input: Vec<PackFile>) -> Result<bool, String> {
+    install_at(root, digest, input, None)
+}
+fn install_at(root: &Path, digest: &str, input: Vec<PackFile>, destination: Option<&str>) -> Result<bool, String> {
     if !digest_valid(digest) || input.len() > FILE_LIMIT {
         return Err("Invalid package snapshot".into());
     }
@@ -192,9 +254,12 @@ fn install(root: &Path, digest: &str, input: Vec<PackFile>) -> Result<bool, Stri
     if snapshot_digest(&files) != digest {
         return Err("Package snapshot digest mismatch".into());
     }
-    let parent = resolve(root, "gp-next/installed")?;
+    let parent = resolve(root, "gp-next/packs")?;
     fs::create_dir_all(&parent).map_err(|e| e.to_string())?;
-    let target = resolve(root, &format!("gp-next/installed/{digest}"))?;
+    let fallback = format!("gp-next/packs/.gpn-history-{digest}");
+    let destination = destination.unwrap_or(&fallback);
+    validate_pack_destination(destination)?;
+    let target = resolve(root, destination)?;
     if target.exists() {
         if snapshot_digest(&read_tree(&target)?) != digest {
             return Err("Installed snapshot failed verification".into());
@@ -202,7 +267,7 @@ fn install(root: &Path, digest: &str, input: Vec<PackFile>) -> Result<bool, Stri
         return Ok(true);
     }
     let temporary = parent.join(format!(
-        "pending-{}",
+        ".gpn-pending-{}",
         format!(
             "{}-{}",
             std::process::id(),
@@ -364,12 +429,44 @@ pub async fn gp_next_install_pack(
     app: tauri::AppHandle,
     digest: String,
     files: Vec<PackFile>,
+    destination: Option<String>,
 ) -> Result<bool, String> {
     let root = root(&window, &app)?;
-    tauri::async_runtime::spawn_blocking(move || install(&root, &digest, files))
+    tauri::async_runtime::spawn_blocking(move || install_at(&root, &digest, files, destination.as_deref()))
         .await
         .map_err(|e| e.to_string())?
 }
+fn migrate_legacy(root: &Path, digest: &str, requested: &str) -> Result<String, String> {
+    if !digest_valid(digest) { return Err("Invalid package digest".into()); }
+    validate_pack_destination(requested)?;
+    let legacy = resolve(root, &format!("gp-next/installed/{digest}"))?;
+    let files = read_tree(&legacy)?;
+    if snapshot_digest(&files) != digest { return Err("Legacy package failed migration verification".into()); }
+    let mut destination = requested.to_owned();
+    let mut target = resolve(root, &destination)?;
+    if target.exists() && snapshot_digest(&read_package(&target)?) != digest {
+        destination = format!("gp-next/packs/.gpn-history-{digest}");
+        target = resolve(root, &destination)?;
+    }
+    fs::create_dir_all(resolve(root, "gp-next/packs")?).map_err(|e| e.to_string())?;
+    if target.exists() {
+        if snapshot_digest(&read_package(&target)?) != digest { return Err("Rollback content differs during migration".into()); }
+        fs::remove_dir_all(legacy).map_err(|e| e.to_string())?;
+    } else { fs::rename(legacy, target).map_err(|e| e.to_string())?; }
+    Ok(destination)
+}
+#[tauri::command]
+pub async fn gp_next_migrate_legacy_pack(
+    window: WebviewWindow,
+    app: tauri::AppHandle,
+    digest: String,
+    destination: String,
+) -> Result<String, String> {
+    let root = root(&window, &app)?;
+    tauri::async_runtime::spawn_blocking(move || migrate_legacy(&root, &digest, &destination))
+        .await.map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 pub async fn gp_next_capture_local_pack(
     window: WebviewWindow,
@@ -426,11 +523,11 @@ mod tests {
         assert_eq!(read.len(), 2);
         assert_eq!(STANDARD.decode(&read[0].base64).unwrap(), vec![0, 255, 128]);
         assert_eq!(
-            read_tree(&root.join("gp-next/installed").join(&digest)).unwrap(),
+            read_tree(&root.join("gp-next/packs").join(format!(".gpn-history-{digest}"))).unwrap(),
             files
         );
         assert!(
-            !root.join("gp-next/installed").read_dir().unwrap().any(|e| e
+            !root.join("gp-next/packs").read_dir().unwrap().any(|e| e
                 .unwrap()
                 .file_name()
                 .to_string_lossy()
@@ -494,5 +591,196 @@ mod tests {
         assert!(capture(&root, "gp-next/packs/Example").is_err());
         fs::remove_dir_all(root).unwrap();
         fs::remove_dir_all(external).unwrap();
+    }
+}
+
+#[derive(Serialize)]
+pub struct PackageIndexEntry {
+    path: String,
+    length: usize,
+    sha256: String,
+}
+#[derive(Serialize)]
+pub struct PackageIndex {
+    digest: String,
+    files: Vec<PackageIndexEntry>,
+}
+#[derive(Serialize)]
+pub struct IndexedPackage {
+    index: PackageIndex,
+    eager: Vec<PackFile>,
+}
+
+// Validate the complete snapshot in Rust, but transfer media only when requested.
+// This avoids base64-decoding hundreds of megabytes on WebKit's startup thread.
+#[tauri::command]
+pub async fn gp_next_read_package_index(
+    window: WebviewWindow,
+    app: tauri::AppHandle,
+    digest: String,
+) -> Result<Option<IndexedPackage>, String> {
+    let root = root(&window, &app)?;
+    tauri::async_runtime::spawn_blocking(move || indexed_package(&root, &digest))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn gp_next_read_package_file(
+    window: WebviewWindow,
+    app: tauri::AppHandle,
+    digest: String,
+    path: String,
+    length: usize,
+    sha256: String,
+) -> Result<tauri::ipc::Response, String> {
+    let root = root(&window, &app)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        if !digest_valid(&digest) || !digest_valid(&sha256) || length as u64 > SINGLE_LIMIT {
+            return Err("Invalid indexed package file".into());
+        }
+        components(&path)?;
+        let directory = package_directory(&root, &digest)?;
+        let bytes = if directory.is_dir() {
+            read_limited(&resolve(&directory, &path)?, SINGLE_LIMIT)?
+        } else {
+            read_package(&directory)?.remove(&path).ok_or("Package file is missing")?
+        };
+        if bytes.len() != length || format!("{:x}", Sha256::digest(&bytes)) != sha256 {
+            return Err("Package file differs from verified index".into());
+        }
+        Ok(tauri::ipc::Response::new(bytes))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+fn indexed_package(root: &Path, digest: &str) -> Result<Option<IndexedPackage>, String> {
+    if !digest_valid(&digest) {
+        return Err("Invalid package digest".into());
+    }
+    let directory = package_directory(root, digest)?;
+    if !directory.try_exists().map_err(|e| e.to_string())? {
+        return Ok(None);
+    }
+    let bytes = read_package(&directory)?;
+    if snapshot_digest(&bytes) != digest {
+        return Err("Package digest differs from stored bytes".into());
+    }
+    let files = bytes
+        .iter()
+        .map(|(path, data)| PackageIndexEntry {
+            path: path.clone(),
+            length: data.len(),
+            sha256: format!("{:x}", Sha256::digest(data)),
+        })
+        .collect();
+    let eager = encoded(
+        bytes
+            .into_iter()
+            .filter(|(path, _)| {
+                matches!(
+                    Path::new(path).extension().and_then(|v| v.to_str()),
+                    Some("json" | "json5" | "js" | "mjs" | "txt" | "css" | "html")
+                )
+            })
+            .collect(),
+    );
+    Ok(Some(IndexedPackage {
+        index: PackageIndex {
+            digest: digest.to_owned(),
+            files,
+        },
+        eager,
+    }))
+}
+
+#[cfg(test)]
+mod indexed_tests {
+    use super::*;
+    #[test]
+    fn indexed_snapshot_verifies_and_defers_media() {
+        let root = std::env::temp_dir().join(format!("gp-index-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let files = BTreeMap::from([
+            ("pack.json".into(), b"{}".to_vec()),
+            ("idle.png".into(), vec![1, 2, 3, 4]),
+        ]);
+        let digest = snapshot_digest(&files);
+        install(&root, &digest, encoded(files)).unwrap();
+        let result = indexed_package(&root, &digest).unwrap().unwrap();
+        assert_eq!(result.index.files.len(), 2);
+        assert_eq!(result.eager.len(), 1);
+        assert_eq!(result.eager[0].path, "pack.json");
+        fs::write(
+            root.join(format!("gp-next/packs/.gpn-history-{digest}/idle.png")),
+            [9],
+        )
+        .unwrap();
+        assert!(indexed_package(&root, &digest).is_err());
+        assert!(indexed_package(&root, "../bad").is_err());
+        fs::remove_dir_all(root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod packs_layout_tests {
+    use super::*;
+    use std::io::Write;
+    fn root() -> PathBuf {
+        let path = std::env::temp_dir().join(format!("packs-layout-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos()));
+        fs::create_dir_all(&path).unwrap(); path
+    }
+    fn files() -> BTreeMap<String,Vec<u8>> {
+        BTreeMap::from([("pack.json".into(),b"{\"uuid\":\"fixture.mod\",\"version\":\"1\"}".to_vec()),("idle.png".into(),vec![1,2,255])])
+    }
+    #[test]
+    fn primary_pack_index_and_native_migration() {
+        let root = root(); let files = files(); let digest = snapshot_digest(&files);
+        let legacy = resolve(&root,&format!("gp-next/installed/{digest}")).unwrap();
+        fs::create_dir_all(&legacy).unwrap();
+        for (name,bytes) in &files {fs::write(legacy.join(name),bytes).unwrap();}
+        let destination = "gp-next/packs/fixture.mod";
+        assert_eq!(migrate_legacy(&root,&digest,destination).unwrap(),destination);
+        assert!(!legacy.exists());
+        fs::write(root.join("gp-next/packs/.gpn-index.json"),serde_json::json!({"version":1,"entries":{digest.clone():destination}}).to_string()).unwrap();
+        assert_eq!(read_package(&package_directory(&root,&digest).unwrap()).unwrap(),files);
+        assert_eq!(indexed_package(&root,&digest).unwrap().unwrap().index.digest,digest);
+        assert!(install_at(&root,&digest,encoded(files.clone()),Some(destination)).unwrap());
+        assert!(install_at(&root,&digest,encoded(files),Some("gp-next/../escape")).is_err());
+        fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn packs_zip_uses_the_same_unwrapped_digest() {
+        let root = root(); let files = files(); let digest = snapshot_digest(&files);
+        let path = root.join("Fixture.zip");
+        let mut archive = zip::ZipWriter::new(fs::File::create(&path).unwrap());
+        for (name,bytes) in &files {
+            archive.start_file(format!("Wrapper/{name}"),zip::write::SimpleFileOptions::default()).unwrap();
+            archive.write_all(bytes).unwrap();
+        }
+        archive.finish().unwrap();
+        assert_eq!(snapshot_digest(&read_package(&path).unwrap()),digest);
+        let packs = root.join("gp-next/packs"); fs::create_dir_all(&packs).unwrap();
+        fs::rename(&path,packs.join("Fixture.zip")).unwrap();
+        fs::write(packs.join(".gpn-index.json"),serde_json::json!({"version":1,"entries":{digest.clone():"gp-next/packs/Fixture.zip"}}).to_string()).unwrap();
+        assert_eq!(indexed_package(&root,&digest).unwrap().unwrap().index.digest,digest);
+        fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn migration_adopts_identical_source_and_preserves_a_changed_source() {
+        let root=root(); let files=files(); let digest=snapshot_digest(&files);
+        let legacy=resolve(&root,&format!("gp-next/installed/{digest}")).unwrap();
+        let primary=root.join("gp-next/packs/fixture.mod");fs::create_dir_all(&primary).unwrap();
+        for(name,bytes)in &files {fs::write(primary.join(name),bytes).unwrap();}
+        for changed in [false,true] {
+            fs::create_dir_all(&legacy).unwrap();for(name,bytes)in &files{fs::write(legacy.join(name),bytes).unwrap();}
+            if changed {fs::write(primary.join("idle.png"),b"changed by user").unwrap();}
+            let result=migrate_legacy(&root,&digest,"gp-next/packs/fixture.mod").unwrap();
+            assert_eq!(result,if changed{format!("gp-next/packs/.gpn-history-{digest}")}else{"gp-next/packs/fixture.mod".into()});
+            assert!(!legacy.exists());
+        }
+        assert_eq!(fs::read(primary.join("idle.png")).unwrap(),b"changed by user");
+        fs::remove_dir_all(root).unwrap();
     }
 }

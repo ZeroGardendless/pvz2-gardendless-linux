@@ -1,12 +1,12 @@
 {
   "uuid": "gardendless.aurum",
   "name": "Aurum",
-  "version": "0.5.0-alpha",
-  "description": "Guarded draw culling, reduced shader work, bounded reference parsing and collision checks. Keeps full simulation, animation and sound.",
+  "version": "0.8.1-alpha",
+  "description": "Guarded rendering and collision optimizations, bounded warm node pools, lean shuffling, startup tuning and diagnostics. Preserves native object caches, gameplay timing, animation and sound.",
   "author": "Gardendless Linux project",
   "packFormatVersion": 1,
   "apiVersion": 2,
-  "gpNextVersion": ">=1.5.10",
+  "gpNextVersion": ">=1.6.4",
   "capabilities": [
     "js"
   ],

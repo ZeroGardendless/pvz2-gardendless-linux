@@ -12,6 +12,8 @@ let pauseButton = null;
 let query = "";
 let levelFilter = "all";
 let paused = false;
+let pausedEntries = null;
+const displayedEntries = () => paused ? pausedEntries || [] : getLogs();
 let unsubscribe = null;
 let refreshTimer = null;
 const entryRows = /* @__PURE__ */ new WeakMap();
@@ -27,7 +29,7 @@ function bindDiagnostics(provider) {
 function formatEntry(entry) {
   return `[${new Date(entry.time).toLocaleString()}] [${String(entry.level).toUpperCase()}] [${entry.module}] ${entry.msg}`;
 }
-function visibleEntries(entries = getLogs()) {
+function visibleEntries(entries = displayedEntries()) {
   const search = query.trim().toLocaleLowerCase();
   return entries.filter((entry) => {
     if (levelFilter !== "all" && entry.level !== levelFilter) return false;
@@ -62,23 +64,27 @@ function createEntry(entry) {
 }
 function refreshView() {
   if (!activeContainer || !activeList) return;
-  const entries = getLogs();
+  const entries = displayedEntries();
   const matches = visibleEntries(entries);
   countLabel.textContent = o("log.showing", matches.length, entries.length);
-  activeList.replaceChildren();
   if (!entries.length) {
     const empty = document.createElement("p");
     empty.className = "gp-log-empty gp-text-muted";
     empty.textContent = o("log.empty");
-    activeList.appendChild(empty);
+    activeList.replaceChildren(empty);
   } else if (!matches.length) {
     const empty = document.createElement("p");
     empty.className = "gp-log-empty gp-text-muted";
     empty.textContent = o("log.noMatches");
-    activeList.appendChild(empty);
+    activeList.replaceChildren(empty);
   } else {
-    for (let index = matches.length - 1; index >= 0; index--) {
-      activeList.appendChild(createEntry(matches[index]));
+    const rows = matches.slice().reverse().map(createEntry);
+    const retained = new Set(rows);
+    for (const child of [...activeList.children]) if (!retained.has(child)) child.remove();
+    let cursor = activeList.firstChild;
+    for (const row of rows) {
+      if (row === cursor) cursor = cursor.nextSibling;
+      else activeList.insertBefore(row, cursor);
     }
   }
 }
@@ -138,6 +144,7 @@ function render(container) {
   actions.className = "gp-inline-actions gp-log-actions";
   pauseButton = makeButton(o(paused ? "log.resume" : "log.pause"), () => {
     paused = !paused;
+    pausedEntries = paused ? getLogs().slice() : null;
     pauseButton.textContent = o(paused ? "log.resume" : "log.pause");
     pauseButton.setAttribute("aria-pressed", String(paused));
     refreshView();
@@ -151,6 +158,7 @@ function render(container) {
   }, { small: true });
   const clearButton = makeButton(o("log.clear"), () => {
     getLogs().splice(0, getLogs().length);
+    if (paused) pausedEntries = [];
     refreshView();
   }, { small: true, variant: "danger" });
   actions.append(pauseButton, copyVisibleButton, copyAllButton, clearButton);

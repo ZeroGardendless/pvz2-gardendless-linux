@@ -6,8 +6,12 @@ import ts from "typescript";
 import { transform } from "esbuild";
 
 const assetDirectory = moduleDirectory;
-const fileNames = (await listModules())
-  .map((name) => path.join(assetDirectory, name));
+const fileNames = [
+ ...(await listModules()).map(name=>path.join(assetDirectory,name)),
+ ...await listModules(path.resolve('public/launcher')).then(files=>files.map(name=>path.resolve('public/launcher',name))),
+ ...await listModules(path.resolve('public/desktop')).then(files=>files.map(name=>path.resolve('public/desktop',name))),
+ path.resolve('public/ui/Icons.js')
+];
 const program = ts.createProgram(fileNames, {
   allowJs: true,
   checkJs: false,

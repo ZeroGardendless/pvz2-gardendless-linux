@@ -1,3 +1,4 @@
+import { collectHpEntities } from './HpEntityScan.js';
 import { setSettings, getSettings } from "../core/SettingsStore.js";
 import { h as n, m as r, p as i, v as a } from "../ui/Translations.js";
 import { t } from "../data/EntityInspector.js";
@@ -101,15 +102,6 @@ function N(e2) {
   let r2 = k(e2);
   return { current: Math.max(0, Math.round(t2)), max: typeof n2 == `number` && Number.isFinite(n2) && n2 > 0 ? Math.round(n2) : null, secondaryCurrent: r2?.current ? Math.round(r2.current) : null, secondaryMax: r2?.max ? Math.round(r2.max) : null };
 }
-function P(e2, t2) {
-  let n2 = [];
-  for (let r2 of t2) if (r2) try {
-    let t3 = e2.getComponentsInChildren(r2);
-    Array.isArray(t3) && t3.length > 0 && n2.push(...t3);
-  } catch {
-  }
-  return n2;
-}
 function F(e2) {
   let t2 = [], n2 = [], r2 = [], i2 = [e2];
   for (; i2.length > 0; ) {
@@ -138,21 +130,6 @@ function I(e2) {
 function L(e2) {
   let t2 = t(e2);
   return t2 ? { current: t2.current, max: t2.max, secondaryCurrent: t2.secondary?.current ?? null, secondaryMax: t2.secondary?.max ?? null } : null;
-}
-function R(e2) {
-  let t2 = [], n2 = [e2];
-  for (; n2.length > 0; ) {
-    let e3 = n2.pop();
-    if (!e3) continue;
-    let r2 = e3.components || e3._components || [];
-    for (let e4 of r2) if (S(e4) && !j(e4) && N(e4) !== null) {
-      t2.push(e4);
-      break;
-    }
-    let i2 = e3.children || [];
-    for (let e4 of i2) n2.push(e4);
-  }
-  return t2;
 }
 function z(e2, t2) {
   try {
@@ -269,15 +246,11 @@ function Z() {
   g ||= z(t2, e2);
   let n2 = r(`Plant`), o2 = a(`chunks:///_virtual/Zombie.ts`, `Zombie`), s2 = r(`Tomb`);
   if (!n2 && !o2 && !s2) return;
-  let c2 = P(t2, [n2]), l2 = P(t2, [o2]), u2 = P(t2, [s2]);
-  if (c2.length === 0 || l2.length === 0 || u2.length === 0) {
-    let e3 = F(t2);
-    c2.length === 0 && (c2 = e3.plants), l2.length === 0 && (l2 = e3.zombies), u2.length === 0 && (u2 = e3.tombs);
-  }
-  l2.length === 0 && (l2 = R(t2).filter((e3) => {
-    let t3 = String(e3.constructor?.name || ``), n3 = I(e3.node);
-    return /zombie|undead|walker|zmb/i.test(t3) || /zombie|undead|walker|zmb/i.test(n3);
-  })), p || X(`plant`), m || X(`zombie`), h || X(`tomb`);
+  const { entities } = collectHpEntities(t2,
+    { plants: n2, zombies: o2, tombs: s2 },
+    { plants: p, zombies: m, tombs: h }, F);
+  const { plants: c2, zombies: l2, tombs: u2 } = entities;
+  p || X(`plant`), m || X(`zombie`), h || X(`tomb`);
   let f2 = /* @__PURE__ */ new Map(), _2 = (e3, t3) => {
     let n3 = e3?.node?.worldPosition;
     if (!n3) return 0;
@@ -341,7 +314,7 @@ function te() {
   !d && !f && _.size === 0 || (d = false, f &&= (clearInterval(f), null), Y(), g = null);
 }
 function ne(e2 = {}) {
-  typeof e2.showPlant == `boolean` && (p = e2.showPlant), typeof e2.showZombie == `boolean` && (m = e2.showZombie), typeof e2.showTomb == `boolean` && (h = e2.showTomb), b(), d && (p || X(`plant`), m || X(`zombie`), h || X(`tomb`), Z());
+  typeof e2.showPlant == `boolean` && (p = e2.showPlant), typeof e2.showZombie == `boolean` && (m = e2.showZombie), typeof e2.showTomb == `boolean` && (h = e2.showTomb), b(), !p && !m && !h ? te() : d ? (p || X(`plant`), m || X(`zombie`), h || X(`tomb`), Z()) : Q();
 }
 function $() {
   return { showPlant: p, showZombie: m, showTomb: h };
@@ -357,12 +330,13 @@ function re() {
 function ie(e2 = null) {
   let t2 = e2 || n();
   if (!t2) return { status: `unavailable`, reason: `scene-unavailable` };
-  let i2 = r(`Plant`), o2 = a(`chunks:///_virtual/Zombie.ts`, `Zombie`), s2 = r(`Tomb`), c2 = P(t2, [i2]), l2 = P(t2, [o2]), u2 = P(t2, [s2]), d2 = { plant: false, zombie: false, tomb: false };
-  if (c2.length === 0 || l2.length === 0 || u2.length === 0) {
-    let e3 = F(t2);
-    i2 || (d2.plant = true), o2 || (d2.zombie = true), s2 || (d2.tomb = true), c2.length === 0 && e3.plants.length > 0 && (c2 = e3.plants, d2.plant = true), l2.length === 0 && e3.zombies.length > 0 && (l2 = e3.zombies, d2.zombie = true), u2.length === 0 && e3.tombs.length > 0 && (u2 = e3.tombs, d2.tomb = true);
-  }
-  return { status: `available`, source: d2.plant || d2.zombie || d2.tomb ? `class+fallback-scan` : `class-scan`, counts: { plant: c2.length, zombie: l2.length, tomb: u2.length }, classAvailable: { plant: !!i2, zombie: !!o2, tomb: !!s2 }, fallbackUsed: d2 };
+  const classes = { plants: r(`Plant`), zombies: a(`chunks:///_virtual/Zombie.ts`, `Zombie`), tombs: r(`Tomb`) };
+  const { entities, fallbackUsed } = collectHpEntities(t2, classes,
+    { plants: true, zombies: true, tombs: true }, F);
+  return { status: `available`, source: Object.values(fallbackUsed).some(Boolean) ? `class+fallback-scan` : `class-scan`,
+    counts: { plant: entities.plants.length, zombie: entities.zombies.length, tomb: entities.tombs.length },
+    classAvailable: { plant: !!classes.plants, zombie: !!classes.zombies, tomb: !!classes.tombs },
+    fallbackUsed: { plant: fallbackUsed.plants, zombie: fallbackUsed.zombies, tomb: fallbackUsed.tombs } };
 }
 y(), (p || m || h) && Q();
 export {

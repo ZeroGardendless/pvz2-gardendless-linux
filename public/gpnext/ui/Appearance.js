@@ -1,23 +1,12 @@
+import {actionLabel} from '../../ui/Labels.js';
+import { f as toggle, l as section } from './Components.js';
 import { o } from "./Translations.js";
 function renderAppearance(container) {
-  const mk = (title) => {
-    const section = document.createElement(`div`);
-    section.className = `gp-section`;
-    const button = document.createElement(`button`);
-    button.type = `button`, button.className = `gp-section-title`, button.setAttribute(`aria-expanded`, `true`);
-    const arrow = document.createElement(`span`);
-    arrow.className = `gp-section-arrow`, arrow.textContent = `\u25BC`;
-    const label = document.createElement(`span`);
-    label.textContent = title, button.append(arrow, label);
-    button.addEventListener(`click`, () => {
-      section.classList.toggle(`gp-collapsed`), button.setAttribute(`aria-expanded`, String(!section.classList.contains(`gp-collapsed`)));
-    });
-    const body = document.createElement(`div`);
-    body.className = `gp-section-body`, section.append(button, body), container.appendChild(section);
-    return body;
-  };
-  const appearance = mk(o(`settings.appearance`));
-  appearance.innerHTML = `<div class="gp-appearance-controls"><label class="gp-appearance-toggle"><input type="checkbox" id="gpnBlur"><span><strong>${o(`settings.blurBackground`)}</strong><small>${o(`settings.blurBackgroundDesc`)}</small></span></label><label class="gp-appearance-toggle"><input type="checkbox" id="gpnCompact"><span><strong>${o(`settings.compactLayout`)}</strong><small>${o(`settings.compactLayoutDesc`)}</small></span></label><label class="gp-appearance-toggle"><input type="checkbox" id="gpnReduceMotion"><span><strong>${o(`settings.reduceMotion`)}</strong><small>${o(`settings.reduceMotionDesc`)}</small></span></label><label class="gp-appearance-color-row" for="gpnAccent"><span class="gp-appearance-color-copy"><strong>${o(`settings.accentColor`)}</strong><small>${o(`settings.accentColorDesc`)}</small><code id="gpnAccentValue"></code></span><input type="color" id="gpnAccent" value="#4a9eff" aria-label="${o(`settings.accentColor`)}"></label><div id="gpnAppearanceRanges"></div></div>`;
+  const panel = section(o(`settings.sidebarAppearance`));
+  container.append(panel);
+  const appearance = panel._body;
+  appearance.innerHTML = `<div class="gp-appearance-controls"><label class="gp-appearance-color-row" for="gpnAccent"><span class="gp-appearance-color-copy"><strong>${o(`settings.accentColor`)}</strong><small>${o(`settings.accentColorDesc`)}</small><code id="gpnAccentValue"></code></span><input type="color" id="gpnAccent" value="#4a9eff" aria-label="${o(`settings.accentColor`)}"></label><div id="gpnAppearanceRanges"></div></div>`;
+  for (const label of appearance.querySelectorAll('strong')) label.textContent = actionLabel(label.textContent);
   const storageKey = `gpnext-ui`;
   const ui = { blur: true, accent: [74, 158, 255], tint: 24, opacity: 92, radius: 11, compact: false, reduceMotion: false };
   try {
@@ -47,32 +36,32 @@ function renderAppearance(container) {
     } catch {
     }
   };
-  const blurToggle = appearance.querySelector(`#gpnBlur`);
-  const compactToggle = appearance.querySelector(`#gpnCompact`);
-  const motionToggle = appearance.querySelector(`#gpnReduceMotion`);
+  const switches = [
+    ['blur', 'gpnBlur', 'settings.blurBackground', 'settings.blurBackgroundDesc'],
+    ['compact', 'gpnCompact', 'settings.compactLayout', 'settings.compactLayoutDesc'],
+    ['reduceMotion', 'gpnReduceMotion', 'settings.reduceMotion', 'settings.reduceMotionDesc']
+  ];
+  for (const [key, id, label, description] of switches) {
+    const control = toggle(o(label), ui[key], value => { ui[key] = value; apply(); });
+    control.querySelector('button').id = id;
+    const copy = document.createElement('small');
+    copy.className = 'gp-text-muted'; copy.textContent = o(description);
+    control.querySelector('.gp-toggle-label').append(document.createElement('br'), copy);
+    appearance.insertBefore(control, appearance.querySelector('.gp-appearance-controls'));
+  }
   const colorPicker = appearance.querySelector(`#gpnAccent`);
   const colorValue = appearance.querySelector(`#gpnAccentValue`);
-  blurToggle.checked = ui.blur, compactToggle.checked = ui.compact, motionToggle.checked = ui.reduceMotion;
   const updateColor = () => {
     const hex = colorPicker.value;
     ui.accent = [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
     colorValue.textContent = hex.toUpperCase(), apply();
   };
   colorPicker.value = `#${ui.accent.map((channel) => channel.toString(16).padStart(2, `0`)).join(``)}`, colorValue.textContent = colorPicker.value.toUpperCase();
-  blurToggle.addEventListener(`change`, () => {
-    ui.blur = blurToggle.checked, apply();
-  });
-  compactToggle.addEventListener(`change`, () => {
-    ui.compact = compactToggle.checked, apply();
-  });
-  motionToggle.addEventListener(`change`, () => {
-    ui.reduceMotion = motionToggle.checked, apply();
-  });
   colorPicker.addEventListener(`input`, updateColor);
   const ranges = appearance.querySelector(`#gpnAppearanceRanges`);
   const addRange = (key, titleKey, descriptionKey, min, max, suffix) => {
     const row = document.createElement(`label`), copy = document.createElement(`span`), title = document.createElement(`strong`), description = document.createElement(`small`), value = document.createElement(`output`), input = document.createElement(`input`);
-    row.className = `gp-appearance-range`, copy.className = `gp-appearance-color-copy`, title.textContent = o(titleKey), description.textContent = o(descriptionKey), value.textContent = `${ui[key]}${suffix}`;
+    row.className = `gp-appearance-range`, copy.className = `gp-appearance-color-copy`, title.textContent = actionLabel(o(titleKey)), description.textContent = o(descriptionKey), value.textContent = `${ui[key]}${suffix}`;
     input.type = `range`, input.min = String(min), input.max = String(max), input.step = `1`, input.value = String(ui[key]), input.setAttribute(`aria-label`, o(titleKey));
     input.addEventListener(`input`, () => {
       ui[key] = Number(input.value), value.textContent = `${ui[key]}${suffix}`, apply();

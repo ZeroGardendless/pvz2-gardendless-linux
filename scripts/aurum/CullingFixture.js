@@ -12,7 +12,7 @@ import {installOcclusion} from '/__aurum/Occlusion.js';
     return()=>{target[methodName]=original;};
   }};
   const log={info(){},warn(message){throw Error(message);}};
-  const entities=[];let cleanup;
+  const entities=[],spriteNodes=[];let cleanup,frameAsset;
   try{
     camera.targetTexture=null;target.reset({width:512,height:512});camera.targetTexture=target;
     camera.node.setPosition(0,0,1000);camera.orthoHeight=256;
@@ -22,6 +22,13 @@ import {installOcclusion} from '/__aurum/Occlusion.js';
       entity.node.setPosition(index===0?0:1000+index*50,0);
       for(const {display}of entity.displays){display.timeScale=0;display.armature().animation.gotoAndStopByProgress('Idle',0);display.armature().advanceTime(0);display.updateAnimation(0);}
       entities.push(entity);
+    }
+    frameAsset=new cc.SpriteFrame();frameAsset.texture=cc.builtinResMgr.get('white-texture');frameAsset.packable=false;
+    for(let index=0;index<24;index++){
+      const node=new cc.Node('Aurum sprite probe');node.layer=cc.Layers.Enum.UI_2D;runtime.canvasNode.addChild(node);
+      node.addComponent(cc.UITransform).setContentSize(18,18);
+      const sprite=node.addComponent(cc.Sprite);sprite.spriteFrame=frameAsset;sprite.sizeMode=cc.Sprite.SizeMode.CUSTOM;
+      node.setPosition(index===0?-100:1200+index*40,100);spriteNodes.push(node);
     }
     entities[0].node.setSiblingIndex(99999);
     entities[7].node.setPosition(65,0);
@@ -37,7 +44,7 @@ import {installOcclusion} from '/__aurum/Occlusion.js';
       await settle();const baseline=await checksum();
       cleanup=await startCulling();await settle();
       const actual=await checksum();if(actual!==baseline)throw Error('Pixel oracle mismatch: '+name);
-      const stats=cleanup.stats;if(!stats.offscreen)throw Error('Culling did not activate: '+JSON.stringify(stats));
+      const stats=cleanup.stats;if(!stats.offscreen)throw Error('Culling did not activate: '+JSON.stringify(stats));if(!stats.spriteCulled)throw Error('Sprite culling did not activate: '+JSON.stringify(stats));
       cleanup();cleanup=null;cases.push({mode,name,pixelIdentical:true,stats});
     }
     }
@@ -53,5 +60,5 @@ import {installOcclusion} from '/__aurum/Occlusion.js';
     await fetch('/__result',{method:'POST',body:JSON.stringify(result)});
     document.title='RESULT: PASS draw culling pixel oracle, partial/mirrored meshes and opaque-window restoration';
   }catch(error){document.title='RESULT: FAIL '+error.stack;}
-  finally{cleanup?.();for(const entity of entities)await disposeEntity(runtime,entity);cc.game.pause();}
+  finally{cleanup?.();for(const node of spriteNodes)node.destroy();frameAsset?.destroy();for(const entity of entities)await disposeEntity(runtime,entity);cc.game.pause();}
 })();

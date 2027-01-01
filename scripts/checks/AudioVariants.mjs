@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+import {GameAudioBridge} from '../../public/gpnext/audio/GameAudioBridge.js';
+const manifest=JSON.parse(await readFile('public/audio/manifest.json','utf8'));
+for(const entry of Object.values(manifest))for(const path of Array.isArray(entry)?entry:[entry])await access('public/audio/'+path);
+const loaded=[];const engine={load:async url=>{loaded.push(url);return {onEnded(){},play:async()=>{},destroy(){}};},report(){}};
+const bridge=new GameAudioBridge(engine,{Variant:['first.mp3','second.mp3'],Single:'one.mp3',Empty:[]},new URL('https://fixture.invalid/audio/'));
+assert.equal(bridge.play('Empty'),null);bridge.play('Variant');bridge.play('Single');
+await new Promise(resolve=>setTimeout(resolve,0));
+assert.match(loaded[0],/\/(first|second)\.mp3$/);assert.match(loaded[1],/\/one\.mp3$/);
+for(const id of bridge.voices.keys())bridge.destroy(id);
+console.log('Named audio variants and all upstream manifest files verified.');

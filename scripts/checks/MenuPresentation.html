@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Menu Presentation</title><base href="tauri://localhost/">
+<style>html,body{margin:0;width:100%;height:100%;background:#07564d}body::before{content:'Game Canvas';position:absolute;inset:24px;color:#b1e6d6;font:18px system-ui}</style>
+<script type="module">
+import {initializeGamePlatform} from '/desktop/Platform.js';
+const kind='__MENU_KIND__';
+window.__TAURI_INTERNALS__={invoke:async(command,args)=>{
+ if(command==='pvp_auth'&&args.action==='context')return {account:'',hasToken:false,avatar:0};
+ if(command==='game_http_get')return new TextEncoder().encode(JSON.stringify({truncated:false,tree:[
+   {type:'blob',path:'Sandbox/sandbox.json',sha:'a'.repeat(40),size:50},
+   {type:'blob',path:'Sandbox/sandbox_modern.json',sha:'b'.repeat(40),size:50}
+ ]})).buffer;
+ throw Error('Unexpected request');
+}};
+const api=window.electronAPI={openUrl:async()=>{}};
+initializeGamePlatform(api);
+if(kind==='auth')void api.openAuthWindow('en','');else await api.openGithubWindow({},'en');
+</script>

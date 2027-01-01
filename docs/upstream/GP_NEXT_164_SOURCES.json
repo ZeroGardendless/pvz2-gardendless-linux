@@ -1,0 +1,18 @@
+{
+  "reference": "/home/zero/gardendless-reference/gpnext-164/extracted",
+  "version": "1.6.4",
+  "records": [
+    {
+      "file": "action-shortcuts-B-lUVs7F.js",
+      "sha256": "394ccc9d79cb28309df3b892645165d4aa08027ea658b718ad92401c1353e227"
+    },
+    {
+      "file": "tab-cheats-BckZXKCI.js",
+      "sha256": "968ffd319b41c49acc0cb642b67622871fb4bc2078b427c93c19b6be60355859"
+    },
+    {
+      "file": "tab-tools-kkEEttyh.js",
+      "sha256": "e10c18218e6affdeb5f0c2eef54f009512ed58b54330dee9d92dc7997ce47ac0"
+    }
+  ]
+}

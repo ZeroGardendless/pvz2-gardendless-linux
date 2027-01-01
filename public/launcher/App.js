@@ -1,15 +1,16 @@
+import { actionLabel } from '../ui/Labels.js';
 import {RELEASE_NOTES,RELEASE_VERSION} from './ReleaseNotes.js';
 import {AURUM_ID, readAurumSelection, aurumKnobMarkup} from './Aurum.js';
 import { readDroppedPackages } from "./DropImports.js";
 import { installDiagnostics } from "./Diagnostics.js";
 installDiagnostics();
-import { catalog, gardenestMarkup, refreshCatalog, versionFor } from "./Gardenest.js";
-import { prepareGardenestInstall, prepareLocalInstall, prepareDroppedInstall, profileFileSystem, ensureModConfiguration, setPackageEnabled } from "./Gpnext.js";
+import { catalog, gardenestMarkup, refreshCatalog, versionFor, projectDetails, projectUrl } from "./Gardenest.js";
+import { prepareGardenestInstall, prepareLocalInstall, prepareDroppedInstall, profileFileSystem, ensureModConfiguration, setPackageEnabled, removePackage } from "./Gpnext.js";
 import {packageCards, packageDetails, filterPackages} from './Packages.js';
 import {logsMarkup, filteredLog} from './Logs.js';
 import { installControls } from './Controls.js';
 import { palettes, modes, getAppearance, setAppearance, startCaelestiaSync } from './Theme.js';
-import { icon } from './Icons.js';
+import { icon } from '../ui/Icons.js';
 import { mountEditors } from './Editors.js';
 import { invoke, isDesktop, escapeHtml as esc, formatSize, freshProfile, loadState } from './Store.js';
 const app = document.querySelector('#app');
@@ -53,7 +54,7 @@ const isFlatpak = () => state?.distribution === 'flatpak';
 const launchActions = ['play', 'open-mods', 'open-tools', 'open-performance', 'open-settings'];
 const game = () => state.games.find(g => g.id === selectedGame) || state.games[0];
 const profile = () => state.profiles.find(p => p.id === selectedProfile) || state.profiles[0];
-const button = (action, text, glyph, classes = '', attributes = '') => `<button type="button" class="button ${classes}" data-action="${action}" ${attributes}>${glyph ? icon(glyph) : ''}${text}</button>`;
+const button = (action, text, glyph, classes = '', attributes = '') => `<button type="button" class="button ${classes}" data-action="${action}" ${attributes}>${glyph ? icon(glyph) : ''}${text.startsWith('<') ? text : actionLabel(text)}</button>`;
 const hint = text => `<p class="muted">${text}</p>`;
 function notify(message, error = false) {
     if (error) console.error("[Launcher]", String(message?.message || message), message?.stack || "");
@@ -136,7 +137,8 @@ async function refreshAurum() {
     const request = ++aurumRequest, id = profile().id;
     if (aurumProfile !== id) aurumSelection = {status:'loading'};
     aurumProfile = id;
-    aurumSelection = {...aurumSelection,status:'loading'}; updateAurumControl();
+    // Keep the last confirmed state while re-reading the same profile.
+    updateAurumControl();
     try {
         const selection = isDesktop ? await readAurumSelection(profileFileSystem(id)) : {status:'ready',installed:false,enabled:false};
         if (request === aurumRequest && profile().id === id) aurumSelection = selection;
@@ -154,7 +156,7 @@ async function reviewAurum() {
 function libraryPage() {
     const current = game();
     return `${heading('', 'Library', 'Game versions, profiles, and launch controls.', button('import', 'Import game', 'plus', 'secondary', 'data-mutates'))}
-    <section class="hero" aria-label="Selected game"><div class="hero-copy"><span class="badge ${current.available ? 'green' : 'red'}">${current.available ? (state.running ? 'Game running' : 'Ready to play') : 'Executable missing'}</span><h2>${esc(current.name)}</h2><div class="hero-version">${icon('leaf')}<span>${esc(current.version)}</span><span>${current.builtin ? 'Included game' : 'Imported installation'}</span></div><p>${current.builtin ? 'GP-Next included · Separate save profiles · Offline play' : 'This version uses its original game saves and GP-Next.'}</p></div><div class="hero-symbol" aria-hidden="true">${icon('leaf')}</div></section>
+    <section class="hero" aria-label="Selected game"><div class="hero-copy"><span class="badge ${current.available ? 'green' : 'red'}">${current.available ? (state.running ? 'Game running' : 'Ready to play') : 'Executable missing'}</span><h2>${esc(current.name)}</h2><div class="hero-version">${icon('leaf')}<span>${esc(current.version)}</span><span>${current.builtin ? 'Included game' : 'Imported installation'}</span></div><p>${current.builtin ? 'GP-Next included · Separate save profiles · Offline play' : 'This version uses its original game saves and GP-Next.'}</p></div><div class="hero-symbol" aria-hidden="true"><img src="./Icon.png" alt=""></div></section>
     <section class="launch-bar" aria-label="Launch controls"><label><span>Game version</span><select id="game-choice">${selectOptions(state.games, current.id, g => `${g.name} · ${g.builtin ? 'included' : g.version}`)}</select></label><label><span>Profile</span><select id="profile-choice">${selectOptions(state.profiles, profile().id)}</select></label>${button('edit-current', '<span class="sr-only">Edit selected profile</span>', 'sliders', 'icon-button secondary', 'title="Edit profile"')}<div class="play-actions"><div id="aurum-launch-control" class="aurum-launch-control">${aurumKnobMarkup(aurumSelection, {available:isDesktop && current.builtin, busy, running:Boolean(state.running)})}</div>${button('play', state.running ? 'Game running' : 'Play', 'play', 'primary play-button', 'data-mutates')}</div></section>
     ${isFlatpak() ? `<div class="notice">${icon('info')}<p>This installation updates through Flatpak. Native executable imports are available in the standalone launcher.</p></div>` : ''}
     ${!current.available ? `<div class="notice warning">${icon('info')}<p>The executable has moved or was removed. Import its new location to launch this version.</p></div>` : ''}
@@ -176,7 +178,7 @@ function gpnextPage() {
     <section class="gpn-banner"><div class="gpn-mark">${icon('puzzle')}</div><div><h2>${esc(profile().name)}</h2><p>Manage installed datapacks here. GP-Next validates your selection when the game starts.</p></div><span class="badge green">Ready</span></section>
     <section class="datapack-drop" id="datapack-drop"><div class="drop-symbol">${icon('download')}</div><div><h2>Drop your datapacks here</h2><p>ZIP files or folders containing pack.json. Imports use <strong>${esc(profile().name)}</strong>.</p></div><div class="drop-actions">${button('import-packs', 'Choose ZIPs', 'plus', 'primary', 'data-mutates')}${button('import-pack-folder', 'Choose folder', 'folder', 'secondary', 'data-mutates')}${button('go-gardenest', 'Browse Gardenest', 'external', 'quiet')}</div></section>
     <section class="panel"><div class="section-heading"><div><h2>Aurum</h2><span class="badge">Experimental</span></div>${button('install-aurum', 'Review Aurum', 'activity', 'secondary', 'data-mutates')}</div><p class="muted">Configurable startup improvements and performance diagnostics. Install it for this profile, then enable it in Datapacks. Speedups are still being measured.</p></section>
-    <section class="panel"><div class="section-heading"><div><h2>Installed datapacks</h2><span id="package-count" class="muted">${gpnextPackages?.length ?? 0} datapacks</span></div>${button('refresh-packages', 'Refresh', 'refresh', 'secondary')}</div><label class="package-search">${icon('search')}<input id="package-search" type="search" placeholder="Search names, authors and descriptions" value="${esc(packageQuery)}" aria-label="Search datapacks"></label><div class="package-cards">${packageCards(gpnextPackages)}</div><p class="empty-state" id="package-no-results" hidden>No matching datapacks.</p><div class="card-actions">${button('open-mod-folder', 'Open package folder', 'folder', 'secondary')}${button('edit-current', 'Edit launch preferences', 'sliders', 'secondary')}</div></section>
+    <section class="panel"><div class="section-heading"><div><h2>Installed datapacks</h2><span id="package-count" class="muted">${gpnextPackages?.length ?? 0} datapacks</span></div>${button('refresh-packages', 'Refresh', 'refresh', 'secondary')}</div><label class="package-search">${icon('search')}<input id="package-search" type="search" placeholder="Search names, authors and descriptions" value="${esc(packageQuery)}" aria-label="Search datapacks"></label><div class="package-cards">${packageCards(gpnextPackages)}</div><p class="empty-state" id="package-no-results" hidden>No matching datapacks.</p><div class="card-actions">${button('open-mod-folder', 'Open Packs Folder', 'folder', 'secondary')}${button('edit-current', 'Edit launch preferences', 'sliders', 'secondary')}</div></section>
     <div class="tool-grid">${[
         ['go-save', 'save', 'Save progress', 'Edit plants, worlds, upgrades, and currencies before launch.', 'Open save editor'],
         ['go-keybinds', 'keyboard', 'Keybinds', 'Change controls for the selected profile.', 'Edit keybinds'],
@@ -205,13 +207,13 @@ function gardenestPage() {
         ['tasks','activity','Tasks & daily check-in','Check in, follow quests, and view your account level and experience.','Open Task Center'],
         ['creator','edit','Creator Center','Create projects, upload versions, publish changelogs, and manage collaborators.','Manage projects'],
     ].map(([section,glyph,title,description,label]) => `<article class="panel tool-card"><div class="tool-icon">${icon(glyph)}</div><h2>${title}</h2><p>${description}</p>${button('gardenest',label,'arrow','text-button',`data-section="${section}"`)}</article>`).join('')}</div>
-    <section class="panel"><h2>Connected to the official site</h2><p>Gardenest opens in a dedicated window. Your sign-in stays in its website session; the launcher does not ask for your password. Check-ins, quests, and publication use the official interface.</p><p class="muted">Downloaded datapack ZIPs can be reviewed and imported into your selected profile. Enable mods and approve scripts in GP-Next. External sign-in providers may require your browser.</p>${button('website-tool','Open in browser','external','secondary','data-url="https://nest.pvzge.com/discover"')}</section>`;
+    <section class="panel"><h2>Connected to the official site</h2><p>Gardenest opens in a dedicated window. Your sign-in stays in its website session; the launcher does not ask for your password. Check-ins, quests, and publication use the official interface.</p><p class="muted">Downloaded mod and datapack ZIPs can be reviewed and imported into your selected profile. New packages start disabled; updates preserve the existing enabled state. Manage activation in Datapacks or GP-Next. External sign-in providers may require your browser.</p>${button('website-tool','Open in browser','external','secondary','data-url="https://nest.pvzge.com/discover"')}</section>`;
 }
 const localImportQueue = [];
 function reviewInstallation(installation) {
     gardenestInstallation = installation;
     const preview = installation.preview;
-    openDialog(preview.update ? "Review mod update" : "Review mod installation", `<div class="package-detail-head"><span class="nest-art">${icon('puzzle')}</span><div><h2>${esc(preview.name)}</h2><p>${esc(preview.previousVersion ? preview.previousVersion + ' → ' : '')}${esc(preview.version)}</p></div></div><p>This package will be installed disabled in <strong>${esc(profile().name)}</strong>. Enable it from Datapacks when ready.</p>${preview.warnings.map(warning => `<p class="notice warning">${esc(warning)}</p>`).join('')}${preview.requirements.filter(requirement => requirement.status !== 'ready').map(requirement => `<p class="notice warning">${esc(requirement.name || requirement.id)}: ${esc(requirement.status)}</p>`).join('')}${preview.containsScripts ? '<label class="toggle"><input id="nest-trust" type="checkbox"><span>I trust the author and this script version.</span></label>' : ''}<div class="dialog-actions">${button('close-dialog','Cancel','','secondary')}${button('nest-confirm',preview.update ? 'Install update' : 'Install disabled','download','primary')}</div>`);
+    openDialog(preview.update ? "Review mod update" : "Review mod installation", `<div class="package-detail-head"><span class="nest-art">${icon('puzzle')}</span><div><h2>${esc(preview.name)}</h2><p>${esc(preview.previousVersion ? preview.previousVersion + ' → ' : '')}${esc(preview.version)}</p></div></div><p>This package will be installed in <strong>${esc(installation.profileName || profile().name)}</strong>. ${preview.enabled ? "Its enabled state will be preserved." : "It will remain disabled until you enable it in Datapacks."}</p>${preview.warnings.map(warning => `<p class="notice warning">${esc(warning)}</p>`).join('')}${preview.requirements.filter(requirement => requirement.status !== 'ready').map(requirement => `<p class="notice warning">${esc(requirement.name || requirement.id)}: ${esc(requirement.status)}</p>`).join('')}${preview.containsScripts ? '<label class="toggle"><input id="nest-trust" type="checkbox"><span>I trust the author and this script version.</span></label>' : ''}<div class="dialog-actions">${button('close-dialog','Cancel','','secondary')}${button('nest-confirm',preview.update ? 'Install update' : 'Install disabled','download','primary')}</div>`);
 }
 async function nextLocalImport() {
     const next = localImportQueue.shift();
@@ -316,15 +318,15 @@ function downloadMarkup() {
 }
 function appearancePanel() {
     const current = getAppearance();
-    return `<section class="panel"><h2>Appearance</h2><div class="appearance-controls"><fieldset><legend>Theme</legend><div class="segmented">${Object.entries(modes).map(([value, label]) => `<label><input type="radio" name="appearance-mode" data-appearance="mode" value="${value}" ${current.mode === value ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div></fieldset><fieldset><legend>Color palette</legend><div class="palette-options">${Object.entries(palettes).map(([value, label]) => `<label class="palette-option" data-palette="${value}"><input type="radio" name="appearance-palette" data-appearance="palette" value="${value}" ${current.palette === value ? 'checked' : ''}><span>${icon('check')}</span>${label}</label>`).join('')}</div><p class="muted">Follow Caelestia reads its current Quickshell Material scheme on Linux and updates as it changes. If unavailable, the Garden palette is used.</p></fieldset></div></section>`;
+    return `<section class="panel"><h2>Appearance</h2><div class="appearance-controls"><fieldset><legend>Theme</legend><div class="segmented">${Object.entries(modes).map(([value, label]) => `<label><input type="radio" name="appearance-mode" data-appearance="mode" value="${value}" ${current.mode === value ? 'checked' : ''}><span class="theme-option">${icon(value==='dark'?'moon':value==='light'?'sun':'system')}<strong>${label}</strong>${icon('check','theme-selected')}</span></label>`).join('')}</div></fieldset><fieldset><legend>Color palette</legend><div class="palette-options">${Object.entries(palettes).map(([value, label]) => `<label class="palette-option" data-palette="${value}"><input type="radio" name="appearance-palette" data-appearance="palette" value="${value}" ${current.palette === value ? 'checked' : ''}><span>${icon('check')}</span>${label}</label>`).join('')}</div><p class="muted">Follow Caelestia reads its current Quickshell Material scheme on Linux and updates as it changes. If unavailable, the Garden palette is used.</p></fieldset></div></section>`;
 }
 function settingsPage() {
     return `${heading('', 'Settings', 'Appearance, graphics, and application support.')}
     ${appearancePanel()}
-    <section class="panel"><div class="section-heading"><h2>Graphics selection</h2>${icon('cpu')}</div><p class="muted">${state.platform === 'windows' ? 'Windows manages GPU preference in Settings → System → Display → Graphics. Add the game executable there.' : 'Automatic selection favors a primary AMD GPU, then integrated Intel/AMD graphics. NVIDIA uses X11 when available with DMA-BUF disabled, while keeping WebGL acceleration. Choose graphics and the window backend per profile.'}</p>
+    <section class="panel"><div class="section-heading"><h2>Game graphics</h2>${icon('cpu')}</div><p class="muted">${state.platform === 'windows' ? 'Windows manages GPU preference in Settings → System → Display → Graphics. Add the game executable there.' : 'Automatic selection favors a primary AMD GPU, then integrated Intel/AMD graphics. NVIDIA uses X11 when available with DMA-BUF disabled, while keeping WebGL acceleration. Choose graphics and the window backend per profile.'}</p>
     <div class="device-list">${state.gpus.map(g => `<div>${icon('cpu')}<span><strong>${esc(g.label)}</strong><small>${g.primary ? 'Primary GPU' : 'Secondary GPU'}${g.nvidia ? ' · DMA-BUF fallback' : ''}</small></span>${g.recommended ? '<span class="badge green">Auto choice</span>' : ''}</div>`).join('') || '<p class="muted">No selectable Linux render devices reported.</p>'}</div>${button('edit-current', 'Edit profile graphics', 'sliders', 'secondary')}</section>
-    <section class="panel"><div class="section-heading"><h2>Audio support</h2>${button('diagnostics', 'Check runtime', 'activity', 'secondary', 'data-mutates')}</div><p class="muted">Check that the system can find the audio plugins Gardendless needs.</p>${checks ? `<ul class="runtime-checks">${checks.map(c => `<li><span class="badge ${c.status === 'available' ? 'green' : c.status === 'missing' ? 'red' : ''}">${esc(c.status)}</span><div><strong>${esc(c.name)}</strong><p>${esc(c.detail)}</p></div></li>`).join('')}</ul>` : ''}</section>
-    <section class="panel"><h2>Files & support</h2><div class="folder-actions">${button('open-profile', 'Profile data', 'folder', 'secondary')}${button('open-versions', 'Installed versions', 'folder', 'secondary')}${button('open-logs', 'Session logs', 'folder', 'secondary')}</div><p class="muted file-path">${esc(state.dataDir)}</p><p class="muted">While a game is running, closing the launcher minimizes it so session tracking stays active. Exit the game first to close the launcher.</p></section>
+    <section class="panel"><div class="section-heading"><h2>Runtime diagnostics</h2>${button('diagnostics', 'Check audio dependencies', 'activity', 'secondary', 'data-mutates')}</div><p class="muted">Check that the system can find the audio plugins Gardendless needs.</p>${checks ? `<ul class="runtime-checks">${checks.map(c => `<li><span class="badge ${c.status === 'available' ? 'green' : c.status === 'missing' ? 'red' : ''}">${esc(c.status)}</span><div><strong>${esc(c.name)}</strong><p>${esc(c.detail)}</p></div></li>`).join('')}</ul>` : ''}</section>
+    <section class="panel"><h2>Data folders and session logs</h2><div class="folder-actions">${button('open-profile', 'Open profile folder', 'folder', 'secondary')}${button('open-versions', 'Open versions folder', 'folder', 'secondary')}${button('open-logs', 'Open logs folder', 'folder', 'secondary')}</div><p class="muted file-path">${esc(state.dataDir)}</p><p class="muted">While a game is running, closing the launcher minimizes it so session tracking stays active. Exit the game first to close the launcher.</p></section>
     <p class="footer-note">Gardendless Launcher ${esc(state.launcherVersion)} · ${isFlatpak() ? 'Flatpak installation' : state.platform === 'windows' ? 'Windows' : state.platform === 'linux' ? 'Linux' : 'Browser preview'}</p>`;
 }
 function profileContext(description) {
@@ -500,6 +502,12 @@ async function handleAction(target) {
         if (name === "nest-page") catalog.page = Math.max(1, Number(target.dataset.page) || 1);
         await refreshCatalog(profile().id, app); return;
     }
+    if (name === "nest-details") {
+        const project = catalog.result?.projects[Number(target.dataset.index)];
+        if (!project) return;
+        openDialog('Gardenest project', `${projectDetails(project)}<div class="dialog-actions">${button('close-dialog','Close','','secondary')}${button('website-tool','Open on Gardenest','external','secondary',`data-url="${esc(projectUrl(project))}"`)}${versionFor(project) ? button('nest-install','Review installation','download','primary',`data-index="${Number(target.dataset.index)}"`) : ''}</div>`);
+        return;
+    }
     if (name === "nest-install") {
         const project = catalog.result?.projects[Number(target.dataset.index)];
         if (!project || !versionFor(project)) return;
@@ -512,7 +520,7 @@ async function handleAction(target) {
         if (gardenestInstallation.preview.containsScripts && !dialog.querySelector('#nest-trust')?.checked) {notify('Review the script trust confirmation first.', true);return;}
         await action(async () => {
             await gardenestInstallation.commit(); gardenestInstallation = null; dialog.close();
-            notify('Package installed disabled. Enable it from Datapacks when ready.');
+            notify('Package installed. Review its enabled state in Datapacks.');
             gpnextPackages = null;
             await refreshAurum();
             if (page === 'gardenest') await refreshCatalog(profile().id, app);
@@ -575,7 +583,7 @@ async function handleAction(target) {
     }
     if (name === 'inspect-package') {
         const pack = gpnextPackages?.[Number(target.dataset.index)];
-        if (pack) openDialog('Datapack details', `${packageDetails(pack)}<div class="dialog-actions">${button('close-dialog', 'Close', '', 'secondary')}${pack.managed ? button('toggle-package', pack.enabled ? 'Disable' : 'Enable on next launch', 'check', 'primary', `data-index="${target.dataset.index}"`) : button('review-package', 'Review installation', 'plus', 'primary', `data-index="${target.dataset.index}"`)}</div>`);
+        if (pack) openDialog('Datapack details', `${packageDetails(pack)}<div class="dialog-actions">${button('close-dialog', 'Close', '', 'secondary')}${pack.managed ? button('remove-package', 'Remove mod…', 'trash', 'danger', `data-index="${target.dataset.index}"`) : ''}${pack.managed ? button('toggle-package', pack.enabled ? 'Disable' : 'Enable on next launch', 'check', 'primary', `data-index="${target.dataset.index}"`) : button('review-package', 'Review installation', 'plus', 'primary', `data-index="${target.dataset.index}"`)}</div>`);
         return;
     }
     if (name === 'review-package') {
@@ -584,6 +592,14 @@ async function handleAction(target) {
             reviewInstallation(await prepareLocalInstall({...profile()}, pack.fileName));
         }, name);
         return;
+    }
+    if (name === 'remove-package') {
+        const pack=gpnextPackages?.[Number(target.dataset.index)], targetProfile={...profile()};
+        if(!pack?.managed)return;
+        openDialog('Remove mod', `<p>Remove <strong>${esc(pack.name)}</strong> from <strong>${esc(targetProfile.name)}</strong>?</p><p>Its files and mod-list entry will move to a recovery backup. Saves will be kept.</p><div class="dialog-actions">${button('close-dialog','Cancel','','secondary')}${button('confirm-remove-package','Remove mod','trash','danger')}</div>`);
+        dialog.querySelector('[data-action=confirm-remove-package]').addEventListener('click',()=>action(async()=>{
+            const result=await removePackage(targetProfile,pack.uuid);dialog.close();await refreshPackages();await refreshAurum();notify('Mod removed. Recovery backup: '+result.backup);
+        },name),{once:true});return;
     }
     if (name === 'toggle-package') {
         const pack = gpnextPackages?.[Number(target.dataset.index)];
@@ -727,9 +743,13 @@ catch (error) {
     app.innerHTML = `<main class="startup-error"><h1>Couldn’t open your library.</h1><p>${esc(error)}</p><p>Your files have not been changed.</p><button onclick="location.reload()">Try again</button></main>`;
 }
 let polling = false;
+let lastSessionPoll = 0;
 setInterval(async () => {
-    if (!isDesktop || !state || polling || (document.hidden && !installing))
+    if (!isDesktop || !state || busy || polling || (document.hidden && !installing))
         return;
+    const now = performance.now();
+    if (!installing && now - lastSessionPoll < (state.running ? 2000 : 5000)) return;
+    lastSessionPoll = now;
     polling = true;
     try {
         const running = await invoke('launcher_running');

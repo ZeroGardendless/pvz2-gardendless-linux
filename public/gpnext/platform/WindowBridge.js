@@ -1,6 +1,6 @@
 import { installGameFilePicker } from "./GameFiles.js";
-import { initializeMusicPacks } from "../../game-music-packs.js";
-import { initializeGamePlatform } from "../../game-platform.js";
+import { initializeMusicPacks } from "../../desktop/MusicPacks.js";
+import { initializeGamePlatform } from "../../desktop/Platform.js";
 import { updatePresence } from "./Presence.js";
 import { d as e, f as t, p as n, u as r } from "./CloudJson.js";
 import { a as i, i as a, n as o, r as s, t as c } from "./Events.js";

@@ -1,3 +1,4 @@
+import { createLiveSettingsRouter } from "../mods/LiveSettings.js";
 import { r as e } from "../vendor/ModuleHelpers.js";
 import { t } from "../core/Logger.js";
 import { n, r, t as i } from "../mods/ModOperationPlan.js";
@@ -38,7 +39,9 @@ function D({ configurationState: e2, saveBoundary: t22, backups: n2, operationPl
     }
   }, async prepared(t3) {
     if (u2 !== `pending`) throw Error(`Cold startup journal is not pending`);
-    f2(t3), await e2.updateColdStartIdentities(l2, t3);
+    f2(t3);
+    await t22.migrate?.(o2.active.entityLedger, t3);
+    await e2.updateColdStartIdentities(l2, t3);
   }, async complete(t3) {
     if (u2 !== `pending`) throw Error(`Cold startup journal is not pending`);
     u2 = `completing`;
@@ -90,7 +93,7 @@ function O(e2) {
     c2 ||= u2.suspendMutations(), c2.close(), r2 = `closed`;
   } });
 }
-function k(e2, t22) {
+function k(e2, t22, getRegistry = () => null) {
   let n2 = () => {
     let t3 = e2.getState();
     return { ...t3, desired: S(t3.desired) };
@@ -126,6 +129,7 @@ function k(e2, t22) {
     let u2 = o2.desired.mods.find((e3) => s(e3) === t3);
     return r3(l2, { version: u2.version, contentDigest: u2.contentDigest, schemaVersion: a3.schemaVersion }, o2.desired.revision);
   };
+  const live = createLiveSettingsRouter({ getState: () => e2.getState(), getRegistry, getDefinition: (namespace) => i2().find((definition) => definition.namespace === namespace) });
   return Object.freeze({ getRegisteredModSettings: i2, subscribe(t3, r3) {
     let i3 = (e3) => JSON.stringify({ settings: e3.desired.modSettings.mods[t3], selected: e3.desired.mods.find((e4) => s(e4) === t3), active: e3.active.configuration.mods.find((e4) => s(e4) === t3), journal: e3.journal?.token ?? null, recovery: e3.recovery }), a3 = i3(n2()), o2 = () => {
       let e3 = i3(n2());
@@ -134,7 +138,8 @@ function k(e2, t22) {
     return () => {
       c2(), l2();
     };
-  }, getModSettings: (e3) => a2(e3, async (t3, n3, r3) => ({ ...await t3.getModSettings(e3), editIdentity: n3, revision: r3 })), updateModSetting: (e3, t3, n3, r3) => {
+  }, getModSettings: async (e3) => await live.read(e3) || a2(e3, async (t3, n3, r3) => ({ ...await t3.getModSettings(e3), editIdentity: n3, revision: r3 })), updateModSetting: async (e3, t3, n3, r3) => {
+    if ((await live.set(e3, t3, n3, r3)).handled) return;
     let i3 = structuredClone(n3), o2 = r3 && structuredClone(r3);
     return a2(e3, async (n4, r4) => {
       let a3 = await n4.getModSettings(e3);
@@ -142,7 +147,7 @@ function k(e2, t22) {
       if (o2 && JSON.stringify(o2.value) !== JSON.stringify(a3.values[t3])) throw Object.assign(Error(`This setting changed since it was displayed`), { code: `MOD_SETTING_CONFLICT`, currentValue: structuredClone(a3.values[t3]), editIdentity: r4 });
       return n4.updateModSetting(e3, t3, i3);
     });
-  }, resetModSettings: (e3) => a2(e3, (t3) => t3.resetModSettings(e3)), exportModSettings: (e3) => a2(e3, (t3) => t3.exportModSettings(e3)) });
+  }, resetModSettings: async (e3) => await live.reset(e3) || a2(e3, (t3) => t3.resetModSettings(e3)), exportModSettings: (e3) => a2(e3, (t3) => t3.exportModSettings(e3)) });
 }
 function A({ configurationState: e2, saveBoundary: t22, backups: n2, plan: a2, getCurrentInput: o2 }) {
   let s2 = r(a2), c2 = e2.getState();
@@ -359,7 +364,7 @@ async function prepareColdStartHost({ configurationState: e2, installStore: n2, 
   }, L = N({ getActive: () => e2.getState().active, getDiagnostics: () => h2.loader.getDiagnostics(), getResources: () => h2.getResourceConsumers() });
   return Object.freeze({ patcher: h2.patcher, loader: h2.loader, result: h2.result, get settingsRegistry() {
     return p2.registry;
-  }, desiredSettings: k(e2, { getRegisteredModSettings: () => [...p2.registry.getRegisteredModSettings(), ...h2.loader.getFailedSettingsSchemas()] }), edits: F({ configurationState: e2, installStore: n2, canEdit: () => y2 === `active` }), prepareInstall: (t22) => E({ snapshot: t22, configurationState: e2, installStore: n2, canEdit: () => y2 === `active`, hasFeature: l }), modSelection: v(e2, { installStore: n2, refresh: createLocalPackSync({ configurationState: e2, installStore: n2, canEdit: () => y2 === `active` }), getRuntimeStatus: () => [...h2.getBlockedStatus(), ...h2.loader.getStatus()], canEdit: () => y2 === `active`, getEditState: () => y2 === `failed-restart-required` ? `restart-required` : y2 === `active` ? `ready` : `busy`, subscribeEditState(e3) {
+  }, desiredSettings: k(e2, { getRegisteredModSettings: () => [...p2.registry.getRegisteredModSettings(), ...h2.loader.getFailedSettingsSchemas()] }, (namespace) => y2 === "active" && h2.loader.getStatus().some((runtime) => runtime.namespace === namespace && ["active", "degraded"].includes(runtime.state)) ? p2.registry : null), edits: F({ configurationState: e2, installStore: n2, canEdit: () => y2 === `active` }), prepareInstall: (t22) => E({ snapshot: t22, configurationState: e2, installStore: n2, canEdit: () => y2 === `active`, hasFeature: l }), modSelection: v(e2, { installStore: n2, refresh: createLocalPackSync({ configurationState: e2, installStore: n2, canEdit: () => y2 === `active` }), getRuntimeStatus: () => [...h2.getBlockedStatus(), ...h2.loader.getStatus()], canEdit: () => y2 === `active`, getEditState: () => y2 === `failed-restart-required` ? `restart-required` : y2 === `active` ? `ready` : `busy`, subscribeEditState(e3) {
     return x2.add(e3), () => x2.delete(e3);
   }, prepare: async (e3) => {
     let t22 = await m({ configuration: e3, installStore: n2 });

@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html data-desktop-view="auth">
+
+<head><script>window.authWindowAPI=parent.__gardendlessPanels[new URLSearchParams(location.search).get("id")];</script>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Account</title>
+    <style>
+        @font-face {
+            font-family: 'Default';
+            src: url('./fonts/Default.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: transparent;
+            font-family: 'Default', system-ui, sans-serif;
+            font-stretch: 125%;
+            font-size: 20px;
+            color: #d4d4d4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 界面文案一律不可选中，只有输入框例外（见下方 input/textarea） */
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: default;
+        }
+
+        /* 账号、密码等输入框里的文字仍需可选中，方便改错字 */
+        input,
+        textarea {
+            user-select: text;
+            -webkit-user-select: text;
+            cursor: text;
+        }
+
+        #scale-wrapper {
+            width: 800px;
+            height: 600px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+        }
+
+        .panel {
+            width: 640px;
+            max-height: 88%;
+            background: rgba(30, 30, 30, 0.96);
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+            /* 让头像气泡可以伸出面板边界 */
+            padding: 20px 25px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+
+        .panel-title {
+            color: #4CAF50;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            background: #c62828;
+            color: #fff;
+            user-select: none;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            transition: background 0.2s;
+            font-family: system-ui, sans-serif;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .close-btn:hover {
+            background: #e53935;
+        }
+
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .label {
+            color: #9a9a9a;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .bound-name {
+            color: #e9ff9b;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 6px 0 4px;
+            word-break: break-all;
+        }
+
+        .bound-account {
+            color: #8a8a94;
+            font-size: 16px;
+            margin-bottom: 22px;
+            word-break: break-all;
+        }
+
+        /* ---- 头像 ---- */
+        .avatar-btn {
+            padding: 0;
+            background: #262626;
+            border: 2px solid #4CAF50;
+            border-radius: 50%;
+            width: 86px;
+            height: 86px;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .avatar-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .bound-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .bound-head .avatar-btn {
+            width: 78px;
+            height: 78px;
+        }
+
+        .bound-info {
+            min-width: 0;
+        }
+
+        .bound-info .bound-name {
+            margin: 2px 0;
+        }
+
+        .bound-info .bound-account {
+            margin-bottom: 0;
+        }
+
+        .bound-position {
+            color: #e9ff9b;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        /* 头像气泡：挂在头像按钮下方，带一个指向头像的小箭头 */
+        .avatar-popover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 30;
+            width: 400px;
+            max-width: calc(100% - 24px);
+            padding: 10px 12px 12px;
+            box-sizing: border-box;
+            background: #1e1e1e;
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .avatar-popover::before,
+        .avatar-popover::after {
+            content: '';
+            position: absolute;
+            left: var(--arrow-left, 30px);
+            width: 0;
+            height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+        }
+
+        .avatar-popover::before {
+            top: -11px;
+            border-bottom: 11px solid #4CAF50;
+        }
+
+        .avatar-popover::after {
+            top: -8px;
+            border-bottom: 10px solid #1e1e1e;
+        }
+
+        .avatar-popover.above::before {
+            top: auto;
+            bottom: -11px;
+            border-bottom: none;
+            border-top: 11px solid #4CAF50;
+        }
+
+        .avatar-popover.above::after {
+            top: auto;
+            bottom: -8px;
+            border-bottom: none;
+            border-top: 10px solid #1e1e1e;
+        }
+
+        .avatar-popover-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #4CAF50;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .avatar-popover-close {
+            padding: 0 4px;
+            background: transparent;
+            color: #9a9a9a;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .avatar-popover-close:hover {
+            color: #fff;
+            opacity: 1;
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            max-height: 240px;
+            overflow-y: auto;
+            padding: 2px;
+        }
+
+        .avatar-option {
+            padding: 0;
+            aspect-ratio: 1 / 1;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            background: #262626;
+            overflow: hidden;
+        }
+
+        .avatar-option img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-option:hover {
+            border-color: #666;
+            opacity: 1;
+        }
+
+        .avatar-option.selected {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.35);
+        }
+
+        .warn-text {
+            color: #f48771;
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 4px 0 20px;
+        }
+
+        .note {
+            color: #9a9a9a;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 4px 0 20px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            background: #262626;
+            color: #d4d4d4;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            font-family: inherit;
+            font-stretch: 125%;
+            font-size: 20px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        input::placeholder {
+            color: #a0a0a0;
+        }
+
+        select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            background: #262626;
+            color: #d4d4d4;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            font-family: inherit;
+            font-stretch: 125%;
+            font-size: 20px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        /* 注册页的规则说明 */
+        .reg-notice {
+            margin: 2px 0 14px;
+            padding: 9px 12px;
+            border-left: 3px solid rgba(255, 206, 110, 0.55);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.18);
+            color: #a9a9a9;
+            font-size: 15px;
+            line-height: 1.55;
+            text-align: left;
+        }
+
+        .reg-notice .line+.line {
+            margin-top: 4px;
+        }
+
+        button {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 4px;
+            background: #2196F3;
+            color: #fff;
+            cursor: pointer;
+            font-size: 20px;
+            font-family: inherit;
+            font-stretch: 125%;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        button.secondary {
+            background: #555;
+        }
+
+        button.danger {
+            background: #c62828;
+        }
+
+        .status {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+            color: #6a9955;
+            font-size: 16px;
+            min-height: 20px;
+            flex-shrink: 0;
+        }
+
+        .status.error {
+            color: #f48771;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #4a4a4a #1e1e1e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+            border-left: 1px solid #2a2a2a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #3a3a3a;
+            border-radius: 5px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #555555;
+        }
+
+        ::-webkit-scrollbar-button {
+            display: none;
+        }
+    </style>
+<link rel="stylesheet" href="../Menus.css"></head>
+
+<body>
+    <div id="scale-wrapper">
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title" id="panel-title">账户</span>
+                <button class="close-btn" id="btn-close">✕</button>
+            </div>
+
+            <div class="panel-body">
+                <!-- 已登录：名字大、账号小 -->
+                <div id="view-bound" class="hide">
+                    <div class="bound-head">
+                        <button class="avatar-btn" id="btn-bound-avatar" type="button">
+                            <img id="bound-avatar-img" alt="">
+                        </button>
+                        <div class="bound-info">
+                            <div class="label" id="bound-label"></div>
+                            <div class="bound-name" id="bound-name"></div>
+                            <div class="bound-account" id="bound-account"></div>
+                            <div class="bound-position" id="bound-position"></div>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button id="btn-rename"></button>
+                        <button id="btn-move" class="secondary"></button>
+                        <button id="btn-setupq" class="secondary"></button>
+                        <button id="btn-switch-account" class="secondary"></button>
+                        <button id="btn-delete" class="danger"></button>
+                    </div>
+                </div>
+
+                <!-- 改名 -->
+                <div id="view-rename" class="hide">
+                    <div class="label" id="rename-label"></div>
+                    <input id="rename-input" maxlength="16" autocomplete="off">
+                    <div class="btns">
+                        <button id="btn-save-name"></button>
+                        <button id="btn-cancel-rename" class="secondary"></button>
+                    </div>
+                </div>
+
+                <!-- 登出二次确认 -->
+                <div id="view-signout" class="hide">
+                    <div class="label" id="signout-label"></div>
+                    <div class="note" id="signout-warn"></div>
+                    <div class="btns">
+                        <button id="btn-confirm-signout"></button>
+                        <button id="btn-cancel-signout" class="secondary"></button>
+                    </div>
+                </div>
+
+                <!-- 注销二次确认 -->
+                <div id="view-confirm" class="hide">
+                    <div class="label" id="confirm-label"></div>
+                    <div class="warn-text" id="confirm-warn"></div>
+                    <div class="btns">
+                        <button id="btn-confirm-delete" class="danger"></button>
+                        <button id="btn-cancel-delete" class="secondary"></button>
+                    </div>
+                </div>
+
+                <!-- 忘记密码：第一步填账号，第二步答问题并设新密码 -->
+                <div id="view-recover" class="hide">
+                    <div class="label" id="recover-label"></div>
+                    <input id="recover-username" autocomplete="username" maxlength="32">
+                    <div id="recover-question" class="note hide"></div>
+                    <input id="recover-answer" class="hide" maxlength="32" autocomplete="off">
+                    <input id="recover-password" type="password" class="hide" maxlength="64"
+                        autocomplete="new-password">
+                    <input id="recover-confirm" type="password" class="hide" maxlength="64" autocomplete="new-password">
+                    <div class="btns">
+                        <button id="btn-recover-next"></button>
+                        <button id="btn-recover-back" class="secondary"></button>
+                    </div>
+                </div>
+
+                <!-- 设置备用问题 -->
+                <div id="view-setupq" class="hide">
+                    <div class="label" id="setupq-label"></div>
+                    <input id="setupq-question" maxlength="64" autocomplete="off">
+                    <input id="setupq-answer" maxlength="32" autocomplete="off">
+                    <div class="btns">
+                        <button id="btn-saveq"></button>
+                        <button id="btn-cancel-setupq" class="secondary"></button>
+                    </div>
+                </div>
+
+                <!-- 未登录 / 凭证失效：登录或注册 -->
+                <div id="view-form" class="hide">
+                    <div class="label" id="form-label"></div>
+                    <input id="displayname" maxlength="16" autocomplete="off">
+                    <input id="username" autocomplete="username" maxlength="32">
+                    <div id="form-step2">
+                        <input id="password" type="password" autocomplete="current-password" maxlength="64">
+                        <input id="confirm" type="password" autocomplete="new-password" maxlength="64" class="hide">
+                    </div>
+                    <div id="reg-notice" class="reg-notice hide">
+                        <div class="line" id="reg-notice-1"></div>
+                        <div class="line" id="reg-notice-2"></div>
+                    </div>
+                    <div class="btns">
+                        <button id="btn-submit"></button>
+                        <button id="btn-back" class="secondary hide"></button>
+                        <button id="btn-switch" class="secondary"></button>
+                        <button id="btn-forgot" class="secondary"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status" id="status"></div>
+
+            <!-- 头像选择气泡：挂在头像下方，不遮挡面板其它部分 -->
+            <div id="avatar-popover" class="avatar-popover hide">
+                <div class="avatar-popover-head">
+                    <span id="avatar-popover-title"></span>
+                    <button class="avatar-popover-close" id="avatar-popover-close" type="button">✕</button>
+                </div>
+                <div class="avatar-grid" id="avatar-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= 缩放（与 markdown 窗口一致）=================
+        // Layout uses CSS at native resolution; no bitmap scaling on resize.
+
+
+        // ================= 多语言 =================
+        const LANG = new URLSearchParams(location.search).get('lang') || 'zh';
+
+        const TEXT = {
+            title: { zh: '账户', en: 'Account' },
+            boundLabel: { zh: '当前登录', en: 'Signed in as' },
+            accountLabel: { zh: '登录号', en: 'Login ID' },
+            avatarTip: { zh: '点击头像更换', en: 'Click the avatar to change' },
+            avatarPickerTitle: { zh: '选择头像', en: 'Choose Avatar' },
+            rename: { zh: '改名', en: 'Rename' },
+            signOut: { zh: '登出', en: 'Sign Out' },
+            signOutConfirm: { zh: '确认登出该账户？', en: 'Sign out of this account?' },
+            signOutWarn: {
+                zh: '本机保存的登录凭证会被删除，下次需要重新输入密码。云端数据不受影响。',
+                en: 'The saved credential on this PC will be removed. You will need to sign in again. Cloud data is not affected.',
+            },
+            confirmSignOut: { zh: '确认登出', en: 'Sign Out' },
+            cancelSignOut: { zh: '取消', en: 'Cancel' },
+            deleteAccount: { zh: '注销账户', en: 'Delete Account' },
+            moveBtn: { zh: '搬家', en: 'Move' },
+            positionText: { zh: '第 {0} 街区 · {1} 栋', en: 'Street {0} · Block {1}' },
+            positionUnknown: { zh: '街道信息不可用', en: 'Street unavailable' },
+            moveDone: { zh: '已搬到第 {0} 街区', en: 'Moved to Street {0}' },
+            moveLimited: { zh: '今天已经搬过家了', en: 'You already moved today' },
+            moveNoTarget: { zh: '暂时没有其他街道可搬', en: 'No other street available yet' },
+            moveFailed: { zh: '搬家失败，请稍后再试', en: 'Move failed, please try again' },
+
+            renameLabel: { zh: '新的昵称（1-16 字）', en: 'New nickname (1-16 chars)' },
+            save: { zh: '保存', en: 'Save' },
+            cancelRename: { zh: '取消', en: 'Cancel' },
+
+            confirmLabel: { zh: '确认注销该账户？', en: 'Delete this account?' },
+            confirmWarn: {
+                zh: '云端存档（PvP 阵容、积分、战绩）会被永久删除，无法恢复。',
+                en: 'Cloud data (formation, rating, records) will be deleted permanently and cannot be recovered.',
+            },
+            confirmDelete: { zh: '确认注销', en: 'Delete Permanently' },
+            cancelDelete: { zh: '取消', en: 'Cancel' },
+
+            formLabelBound: { zh: '该账户的凭证已失效，请重新登录', en: 'Session expired, please sign in again' },
+            formLabelNew: { zh: '登录已有账户，或注册一个新账户', en: 'Sign in, or register a new account' },
+            formLabelRegister1: { zh: '创建账户 · 第 1 步', en: 'Create account · Step 1 of 2' },
+            formLabelRegister2: { zh: '设置密码 · 第 2 步', en: 'Set a password · Step 2 of 2' },
+
+            // 注册须知（只在注册模式显示）
+            regNotice1: {
+                zh: '登录号和昵称不得包含违禁词或冒用他人，违者账户将被注销。',
+                en: 'Login IDs and nicknames must not contain prohibited words or impersonate others. Violating accounts will be deleted.',
+            },
+            regNotice2: {
+                zh: '连续 3 个月未登录的账户将被自动注销，云端数据同时清除且无法恢复。',
+                en: 'Accounts inactive for 3 consecutive months are deleted automatically, along with all cloud data. This cannot be undone.',
+            },
+
+            submitLogin: { zh: '登录', en: 'Sign In' },
+            submitRegister: { zh: '注册并登录', en: 'Register & Sign In' },
+            switchToRegister: { zh: '注册新账户', en: 'Register' },
+            switchToLogin: { zh: '返回登录', en: 'Back to sign in' },
+
+            phDisplayName: { zh: '昵称（可留空，默认用登录号）', en: 'Nickname (optional, defaults to the login ID)' },
+            phUsername: { zh: '登录号（2-32 位）', en: 'Login ID (2-32 chars)' },
+            phPassword: { zh: '密码（至少 6 位）', en: 'Password (min 6 chars)' },
+            phConfirm: { zh: '再输一次密码', en: 'Confirm password' },
+
+            errEmpty: { zh: '登录号和密码不能为空', en: 'Login ID and password are required' },
+            errAccountLen: { zh: '登录号长度需在 2-32 之间', en: 'Login ID must be 2-32 characters' },
+            errPassLen: { zh: '密码至少 6 位', en: 'Password must be at least 6 characters' },
+            errMismatch: { zh: '两次输入的密码不一致', en: 'Passwords do not match' },
+            errNameLen: { zh: '昵称长度需在 1-16 之间', en: 'Nickname must be 1-16 characters' },
+            failed: { zh: '操作失败', en: 'Failed' },
+            working: { zh: '处理中…', en: 'Working...' },
+            needLogin: { zh: '凭证已过期，请重新登录', en: 'Session expired, please sign in again' },
+            badCredentials: { zh: '登录号或密码错误', en: 'Incorrect login ID or password' },
+            tooMany: {
+                zh: '尝试次数过多，请 {time}后再试（{at} 解锁）',
+                en: 'Too many attempts. Try again in {time} (unlocks at {at})',
+            },
+            loggedOut: { zh: '已登出，请重新登录', en: 'Signed out. Please sign in again' },
+            renamed: { zh: '昵称已更新', en: 'Nickname updated' },
+
+            // ---- 忘记密码 / 备用问题 ----
+            forgot: { zh: '忘记密码？', en: 'Forgot password?' },
+            security: { zh: '备用问题', en: 'Security question' },
+            recoverStep1: { zh: '输入登录号，下一步获取备用问题', en: 'Enter your login ID to load the security question' },
+            recoverStep2: { zh: '回答备用问题并设置新密码', en: 'Answer the question and set a new password' },
+            next: { zh: '下一步', en: 'Next' },
+            back: { zh: '返回', en: 'Back' },
+            submitReset: { zh: '重置密码', en: 'Reset password' },
+            resetDone: { zh: '密码已重置，请用新密码登录', en: 'Password reset. Please sign in with the new one' },
+            setupqLabel: { zh: '设置备用问题（忘记密码时使用）', en: 'Set a security question (used for password recovery)' },
+            phQuestion: { zh: '问题，例如：我第一只宠物叫什么？', en: 'Question, e.g. What was my first pet called?' },
+            errQuestion: { zh: '问题长度需在 1-64 之间', en: 'Question must be 1-64 characters' },
+            savedSecurity: { zh: '备用问题已保存', en: 'Security question saved' },
+            phAnswer: { zh: '答案（1-32 字）', en: 'Answer (1-32 chars)' },
+            phNewPass: { zh: '新密码（至少 6 位）', en: 'New password (min 6 chars)' },
+            phNewPassConfirm: { zh: '再输一次新密码', en: 'Confirm new password' },
+            errAnswerEmpty: { zh: '请填写备用问题的答案', en: 'Please answer the security question' },
+        };
+
+        /** 主进程 / 服务端返回的错误码 → 本地化文案 */
+        const ERR_TEXT = {
+            NO_CREDENTIAL: { zh: '本地没有该账户的凭证，请重新登录', en: 'No saved credential on this PC. Please sign in again.' },
+            SESSION_EXPIRED: { zh: '登录已过期，请重新登录', en: 'Session expired. Please sign in again.' },
+            SAVE_FAILED: { zh: '登录成功，但本地凭证保存失败', en: 'Signed in, but saving the credential failed.' },
+            AUTO_LOGIN_FAILED: { zh: '注册成功，但自动登录失败', en: 'Registered, but auto sign-in failed.' },
+            RENAME_FAILED: { zh: '改名失败', en: 'Rename failed.' },
+            DELETE_FAILED: { zh: '注销失败', en: 'Delete failed.' },
+            NETWORK_ERROR: { zh: '网络异常，请检查连接', en: 'Network error. Check your connection.' },
+            BAD_NAME: { zh: '昵称长度需在 1-16 之间', en: 'Nickname must be 1-16 characters.' },
+            NOT_FOUND: { zh: '账户不存在', en: 'Account not found.' },
+            ACCOUNT_MISSING: { zh: '账户不存在', en: 'Account not found.' },
+            RATE_LIMITED: { zh: '尝试次数过多', en: 'Too many attempts.' },
+            RECOVERY_UNAVAILABLE: { zh: '无法获取备用问题', en: 'Could not load the security question.' },
+            NO_RECOVERY: { zh: '该登录号未设置备用问题', en: 'This login ID has no security question set.' },
+            BAD_ANSWER: { zh: '答案不正确', en: 'Incorrect answer.' },
+            BAD_QUESTION: { zh: '问题长度需在 1-64 之间', en: 'Question must be 1-64 characters.' },
+            BAD_ANSWER_LEN: { zh: '答案长度需在 1-32 之间', en: 'Answer must be 1-32 characters.' },
+            WEAK_PASSWORD: { zh: '密码至少 6 位', en: 'Password must be at least 6 characters.' },
+            BAD_RESET_TOKEN: { zh: '重置已过期，请重试', en: 'Reset expired. Please try again.' },
+            RESET_FAILED: { zh: '重置失败', en: 'Reset failed.' },
+            SETUP_FAILED: { zh: '保存备用问题失败', en: 'Failed to save the security question.' },
+            BANNED: { zh: '账户已被封禁', en: 'Account banned.' },
+            BANNED_IP: { zh: '当前网络已被限制', en: 'This network is restricted.' },
+            REGISTER_LIMITED: { zh: '今天注册的账户数量已达上限', en: 'Daily registration limit reached.' },
+        };
+
+        const t = (k) => (TEXT[k] && (TEXT[k][LANG] || TEXT[k].en)) || k;
+
+        /** 封禁到期时间：毫秒时间戳 → 本地可读时间 */
+        function fmtBanUntil(ms) {
+            const n = Number(ms);
+            if (!Number.isFinite(n) || n <= 0) return '';
+            const d = new Date(n);
+            const p = (v) => String(v).padStart(2, '0');
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+
+        /** 错误对象 → 当前语言文案；没有对应错误码时回退到服务端原文 */
+        function errText(r, opts = {}) {
+            if (!r) return t('failed');
+
+            // 封禁：文案本地化，并带上解封时间
+            if (r.code === 'BANNED') {
+                const until = fmtBanUntil(r.until);
+                if (until) {
+                    return LANG === 'zh'
+                        ? `账户已被封禁，解封时间 ${until}`
+                        : `Account banned until ${until}.`;
+                }
+                return LANG === 'zh' ? '账户已被封禁' : 'Account banned.';
+            }
+
+            // IP 被限制：注册 / 登录都会走这里
+            if (r.code === 'BANNED_IP') {
+                const until = fmtBanUntil(r.until);
+                if (until) {
+                    return LANG === 'zh'
+                        ? `当前网络已被限制，解封时间 ${until}`
+                        : `This network is restricted until ${until}.`;
+                }
+                return LANG === 'zh' ? '当前网络已被限制' : 'This network is restricted.';
+            }
+
+            const entry = r.code && ERR_TEXT[r.code];
+            if (entry) return entry[LANG] || entry.en;
+            if (r.status === 401) {
+                return opts.credentials ? t('badCredentials') : t('needLogin');
+            }
+            if (r.status === 403 && r.code === 'BANNED') {
+                return LANG === 'zh' ? '账户已被封禁' : 'Account banned.';
+            }
+            return r.error || t('failed');
+        }
+        const $ = (id) => document.getElementById(id);
+        const A = window.authWindowAPI;
+
+        // ================= 头像 =================
+        // 头像文件放在 pvz2_electron/avatars/ 下，窗口用相对路径直接 <img> 加载，
+        // 主进程只负责给可选列表、按账号保存选择，不需要传图片字节。
+        // 只有已登录账号才显示/可选头像；未登录的登录表单里不出现。
+        const AVATAR_BTN_IDS = ['btn-bound-avatar'];
+        const AVATAR_IMG_IDS = ['bound-avatar-img'];
+
+        let avatarList = [];
+        let currentAvatar = '';
+
+        function avatarSrc(name) {
+            return `avatars/${name}`;
+        }
+
+        function renderAvatar() {
+            for (const id of AVATAR_IMG_IDS) {
+                const img = $(id);
+                if (img) img.src = currentAvatar ? avatarSrc(currentAvatar) : '';
+            }
+            for (const btn of document.querySelectorAll('#avatar-grid .avatar-option')) {
+                btn.classList.toggle('selected', btn.dataset.avatar === currentAvatar);
+            }
+        }
+
+        /**
+         * 设置当前头像。
+         * @param name 头像文件名
+         * @param persist 是否立刻写给当前登录的账号
+         */
+        function setAvatar(name, { persist = true } = {}) {
+            if (!name) return;
+            currentAvatar = name;
+            renderAvatar();
+            if (persist && ctx.account && ctx.hasToken && A.setAvatar) {
+                A.setAvatar(ctx.account, name).catch(() => { });
+            }
+        }
+
+        function randomAvatar() {
+            if (!avatarList.length) return '';
+            return avatarList[Math.floor(Math.random() * avatarList.length)];
+        }
+
+        async function initAvatars() {
+            // 未登录（或凭证失效）：没有账号可挂头像，入口整个隐藏
+            if (!ctx.hasToken || !ctx.account) {
+                for (const id of AVATAR_BTN_IDS) $(id).classList.add('hide');
+                return;
+            }
+
+            try {
+                avatarList = (await A.avatars()) || [];
+            } catch {
+                avatarList = [];
+            }
+
+            // 没有头像资源：隐藏入口，不影响账号功能
+            if (!avatarList.length) {
+                for (const id of AVATAR_BTN_IDS) $(id).classList.add('hide');
+                return;
+            }
+
+            const grid = $('avatar-grid');
+            grid.innerHTML = '';
+            for (const name of avatarList) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'avatar-option';
+                btn.dataset.avatar = name;
+                const img = document.createElement('img');
+                img.src = avatarSrc(name);
+                img.alt = '';
+                img.draggable = false;
+                btn.appendChild(img);
+                btn.onclick = () => chooseAvatar(name);
+                grid.appendChild(btn);
+            }
+
+            // 已登录账号优先用上次保存的头像
+            let initial = '';
+            if (ctx.avatar && avatarList.includes(ctx.avatar)) {
+                // 本机有这张图：直接显示，不必写回
+                initial = ctx.avatar;
+                setAvatar(initial, { persist: false });
+            } else if (!ctx.avatar) {
+                // 从没设置过：随机挑一个并记住
+                setAvatar(randomAvatar());
+            } else {
+                // 远端有头像，但当前版本没有这张图（客户端版本较旧）：
+                // 只显示一个临时的，不要覆盖远端的选择
+                setAvatar(randomAvatar(), { persist: false });
+            }
+        }
+
+        let avatarReturnFocus = null;
+
+        /** 把气泡定位到头像按钮下方，箭头指向头像中心 */
+        function openAvatarPopover() {
+            if (!avatarList.length) return;
+            renderAvatar();
+
+            const pop = $('avatar-popover');
+            const panel = document.querySelector('.panel');
+            const avatarBtn = $('btn-bound-avatar');
+            avatarReturnFocus = document.activeElement;
+
+            pop.classList.remove('hide', 'above');
+            pop.style.left = '0px';
+            pop.style.top = '0px';
+
+            const panelRect = panel.getBoundingClientRect();
+            const btnRect = avatarBtn.getBoundingClientRect();
+            const scale = panel.offsetWidth ? panelRect.width / panel.offsetWidth : 1;
+            const cs = getComputedStyle(panel);
+            const borderL = parseFloat(cs.borderLeftWidth) || 0;
+            const borderT = parseFloat(cs.borderTopWidth) || 0;
+
+            const avatarLeft = (btnRect.left - panelRect.left - borderL * scale) / scale;
+            const avatarTop = (btnRect.top - panelRect.top - borderT * scale) / scale;
+            const avatarW = btnRect.width / scale;
+            const avatarH = btnRect.height / scale;
+
+            const popW = pop.offsetWidth;
+            const popH = pop.offsetHeight;
+
+            const panelTop = panelRect.top;
+            const viewportHeight = window.innerHeight;
+
+            let left = Math.max(8, Math.min(avatarLeft, panel.offsetWidth - popW - 8));
+
+            let top = avatarTop + avatarH + 12;
+            if (panelTop + top + popH > viewportHeight - 8) {
+                const flipped = avatarTop - popH - 12;
+                if (flipped >= 8) {
+                    top = flipped;
+                    pop.classList.add('above');
+                } else {
+                    top = Math.max(8, viewportHeight - panelTop - popH - 8);
+                }
+            }
+
+            pop.style.left = `${left}px`;
+            pop.style.top = `${top}px`;
+
+            // 箭头始终指着头像中心
+            const arrow = avatarLeft - left + avatarW / 2;
+            pop.style.setProperty('--arrow-left', `${Math.max(14, Math.min(arrow - 9, popW - 24))}px`);
+
+            $('avatar-popover-close').focus();
+        }
+
+        function closeAvatarPopover({ restoreFocus = false } = {}) {
+            const pop = $('avatar-popover');
+            const wasOpen = !pop.classList.contains('hide');
+            pop.classList.add('hide');
+            if (restoreFocus && wasOpen) {
+                const target = avatarReturnFocus && document.contains(avatarReturnFocus)
+                    ? avatarReturnFocus
+                    : $('btn-bound-avatar');
+                target.focus();
+            }
+            avatarReturnFocus = null;
+        }
+
+        function chooseAvatar(name) {
+            setAvatar(name);
+            closeAvatarPopover({ restoreFocus: true });
+        }
+
+        const VIEW_IDS = ['view-bound', 'view-confirm', 'view-signout', 'view-rename', 'view-recover', 'view-setupq', 'view-form'];
+        function showView(id) {
+            for (const v of VIEW_IDS) $(v).classList.toggle('hide', v !== id);
+        }
+
+        let ctx = { account: '', hasToken: false, displayName: '' };
+        let mode = 'login';
+        let regStep = 1;
+
+        function setStatus(msg, isError) {
+            const el = $('status');
+            el.textContent = msg || '';
+            el.className = isError ? 'status error' : 'status';
+        }
+
+        /** 秒数 →「3 分 20 秒」/「3m 20s」 */
+        function fmtWait(sec) {
+            const mm = Math.floor(sec / 60);
+            const ss = sec % 60;
+            if (LANG === 'zh') return mm > 0 ? `${mm} 分 ${ss} 秒` : `${ss} 秒`;
+            return mm > 0 ? `${mm}m ${ss}s` : `${ss}s`;
+        }
+
+        /** 时间戳 → 本地时钟，按当前语言格式化 */
+        function fmtClock(ts) {
+            const d = new Date(ts);
+            const opt = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            return d.toLocaleTimeString(LANG === 'zh' ? 'zh-CN' : 'en-US', opt);
+        }
+
+        /** 服务端只给数值：优先用剩余秒数，缺了就用解锁时间戳反推 */
+        function cooldownSeconds(r) {
+            if (r && r.retryAfter > 0) return Math.floor(r.retryAfter);
+            if (r && r.unlockAt > 0) return Math.max(0, Math.round((r.unlockAt - Date.now()) / 1000));
+            return 0;
+        }
+
+        let cooldownTimer = null;
+
+        /** 登录被限流：按钮锁住，状态栏逐秒递减 */
+        function startCooldown(seconds, unlockAt) {
+            if (cooldownTimer) clearInterval(cooldownTimer);
+
+            let left = Math.max(1, Math.floor(seconds));
+            const unlockTs = unlockAt > 0 ? unlockAt : Date.now() + left * 1000;
+            const btn = $('btn-submit');
+            btn.disabled = true;
+
+            const tick = () => {
+                if (left <= 0) {
+                    clearInterval(cooldownTimer);
+                    cooldownTimer = null;
+                    btn.disabled = false;
+                    setStatus('', false);
+                    return;
+                }
+                setStatus(
+                    t('tooMany')
+                        .replace('{time}', fmtWait(left))
+                        .replace('{at}', fmtClock(unlockTs)),
+                    true,
+                );
+                left--;
+            };
+
+            tick();
+            cooldownTimer = setInterval(tick, 1000);
+        }
+
+        function applyI18n() {
+            document.title = t('title');
+            $('panel-title').textContent = t('title');
+            $('avatar-popover-title').textContent = t('avatarPickerTitle');
+            for (const id of AVATAR_BTN_IDS) {
+                const btn = $(id);
+                btn.title = t('avatarTip');
+                btn.setAttribute('aria-label', t('avatarPickerTitle'));
+            }
+            $('btn-rename').textContent = t('rename');
+            $('btn-move').textContent = t('moveBtn');
+            $('btn-switch-account').textContent = t('signOut');
+            $('btn-delete').textContent = t('deleteAccount');
+            $('btn-confirm-signout').textContent = t('confirmSignOut');
+            $('btn-cancel-signout').textContent = t('cancelSignOut');
+            $('btn-save-name').textContent = t('save');
+            $('btn-cancel-rename').textContent = t('cancelRename');
+            $('btn-confirm-delete').textContent = t('confirmDelete');
+            $('btn-cancel-delete').textContent = t('cancelDelete');
+            $('btn-switch').textContent = t('switchToRegister');
+            $('btn-back').textContent = t('back');
+            $('displayname').placeholder = t('phDisplayName');
+            $('username').placeholder = t('phUsername');
+            $('password').placeholder = t('phPassword');
+            $('confirm').placeholder = t('phConfirm');
+
+            $('btn-forgot').textContent = t('forgot');
+            $('btn-setupq').textContent = t('security');
+            $('btn-saveq').textContent = t('save');
+            $('btn-cancel-setupq').textContent = t('cancelRename');
+            $('btn-recover-back').textContent = t('back');
+            $('btn-recover-next').textContent = t('next');
+            $('recover-label').textContent = t('recoverStep1');
+            $('setupq-label').textContent = t('setupqLabel');
+            $('recover-username').placeholder = t('phUsername');
+            $('recover-answer').placeholder = t('phAnswer');
+            $('recover-password').placeholder = t('phNewPass');
+            $('recover-confirm').placeholder = t('phNewPassConfirm');
+            $('setupq-answer').placeholder = t('phAnswer');
+            $('setupq-question').placeholder = t('phQuestion');
+        }
+
+        /** {0}{1} 占位替换 */
+        function fmt(str, ...args) {
+            let s = str || '';
+            args.forEach((v, i) => { s = s.split(`{${i}}`).join(String(v)); });
+            return s;
+        }
+
+        /** 拉一次街道位置，写到「登录号」下面那一行 */
+        async function loadStreet() {
+            const el = $('bound-position');
+            if (!el) return;
+            el.textContent = '';
+
+            if (!window.authWindowAPI?.street || !ctx.account) return;
+
+            let r = null;
+            try {
+                r = await window.authWindowAPI.street(ctx.account);
+            } catch {
+                r = null;
+            }
+
+            el.textContent = (r && r.ok && r.street)
+                ? fmt(t('positionText'), r.street.no, r.street.seat + 1)
+                : t('positionUnknown');
+        }
+
+        async function doMove() {
+            if (!window.authWindowAPI?.move || !ctx.account) return;
+
+            const btn = $('btn-move');
+            btn.disabled = true;
+
+            try {
+                const r = await window.authWindowAPI.move(ctx.account);
+
+                if (r && r.ok && r.street) {
+                    setStatus(fmt(t('moveDone'), r.street.no), false);
+                    await loadStreet();
+                } else if (r && r.code === 'MOVE_LIMITED') {
+                    setStatus(t('moveLimited'), true);
+                } else if (r && r.code === 'NO_OTHER_STREET') {
+                    setStatus(t('moveNoTarget'), true);
+                } else {
+                    setStatus((r && r.error) || t('moveFailed'), true);
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function showBound() {
+            showView('view-bound');
+
+            $('bound-label').textContent = t('boundLabel');
+            $('bound-name').textContent = ctx.displayName || ctx.account;
+            $('bound-account').textContent = `${t('accountLabel')}：${ctx.account}`;
+            loadStreet();
+            setStatus('', false);
+        }
+
+        function showRename() {
+            showView('view-rename');
+
+            $('rename-label').textContent = t('renameLabel');
+            $('rename-input').value = ctx.displayName || ctx.account;
+            setStatus('', false);
+            $('rename-input').focus();
+            $('rename-input').select();
+        }
+
+        function showConfirm() {
+            showView('view-confirm');
+            $('confirm-label').textContent = t('confirmLabel') + ' ' + (ctx.displayName || ctx.account);
+            $('confirm-warn').textContent = t('confirmWarn');
+            setStatus('', false);
+        }
+
+        /** 登出二次确认 */
+        function showSignOut() {
+            showView('view-signout');
+
+            $('signout-label').textContent = t('signOutConfirm') + ' ' + (ctx.displayName || ctx.account);
+            $('signout-warn').textContent = t('signOutWarn');
+            setStatus('', false);
+        }
+
+        function showForm(m, hintKey) {
+            mode = m;
+            showView('view-form');
+
+            const isRegister = m === 'register';
+            regStep = 1;
+
+            $('displayname').classList.toggle('hide', !isRegister);
+            $('confirm').classList.toggle('hide', !isRegister);
+            $('reg-notice-1').textContent = t('regNotice1');
+            $('reg-notice-2').textContent = t('regNotice2');
+            if (!isRegister) $('displayname').value = '';
+            $('confirm').value = '';
+            $('password').value = '';
+
+            if (ctx.account) $('username').value = ctx.account;
+
+            syncFormStep();
+            setStatus(hintKey ? t(hintKey) : '', false);
+
+            if (isRegister) $('displayname').focus();
+            else $('username').focus();
+        }
+
+        /**
+         * 注册分两步：第 1 步填账号/显示名，第 2 步设密码。
+         * 登录只有一页；注册第 1 步高度减半，避免出现滚动条。
+         */
+        function syncFormStep() {
+            const isRegister = mode === 'register';
+            const onStep2 = isRegister && regStep === 2;
+
+            $('form-step2').classList.toggle('hide', !(onStep2 || !isRegister));
+            $('displayname').classList.toggle('hide', !isRegister || onStep2);
+            $('username').classList.toggle('hide', onStep2);
+
+            $('btn-submit').textContent = isRegister
+                ? (onStep2 ? t('submitRegister') : t('next'))
+                : t('submitLogin');
+
+            $('btn-back').classList.toggle('hide', !onStep2);
+            $('btn-back').textContent = t('back');
+
+            // 第 2 步把「返回登录」藏起来，避免和「上一步」混淆
+            $('btn-switch').textContent = isRegister ? t('switchToLogin') : t('switchToRegister');
+            $('btn-switch').classList.toggle('hide', onStep2);
+            $('btn-forgot').classList.toggle('hide', isRegister);
+
+            // 注册须知只在第 1 步显示
+            $('reg-notice').classList.toggle('hide', !isRegister || onStep2);
+
+            $('form-label').textContent = ctx.hasToken && ctx.account
+                ? t('formLabelBound')
+                : (isRegister
+                    ? (onStep2 ? t('formLabelRegister2') : t('formLabelRegister1'))
+                    : t('formLabelNew'));
+        }
+
+        // ================= 操作 =================
+        async function submit() {
+            // Enter can fire while a previous request is still in progress.
+            if ($('btn-submit').disabled) return;
+            const displayName = $('displayname').value.trim();
+            const username = $('username').value.trim();
+            const password = $('password').value;
+
+            // 注册第 1 步：只校验账号和显示名，通过后翻到第 2 步
+            if (mode === 'register' && regStep === 1) {
+                if (!username) return setStatus(t('errEmpty'), true);
+                if (username.length < 2 || username.length > 32) return setStatus(t('errAccountLen'), true);
+                if (displayName.length > 16) return setStatus(t('errNameLen'), true);
+
+                regStep = 2;
+                syncFormStep();
+                setStatus('', false);
+                $('password').focus();
+                return;
+            }
+
+            if (!username || !password) return setStatus(t('errEmpty'), true);
+            if (username.length < 2 || username.length > 32) return setStatus(t('errAccountLen'), true);
+            if (password.length < 6) return setStatus(t('errPassLen'), true);
+            if (mode === 'register') {
+                if (displayName.length > 16) return setStatus(t('errNameLen'), true);
+                if ($('confirm').value !== password) return setStatus(t('errMismatch'), true);
+            }
+
+            setStatus(t('working'), false);
+            $('btn-submit').disabled = true;
+
+            let r;
+            try {
+                r = mode === 'register'
+                    ? await A.register(username, password, displayName || undefined)
+                    : await A.login(username, password);
+            } catch (err) {
+                r = { ok: false, error: (err && err.message) || t('failed') };
+            } finally {
+                $('btn-submit').disabled = false;
+            }
+
+            if (!r || !r.ok) {
+                if (r && r.status === 429) {
+                    const wait = cooldownSeconds(r);
+                    if (wait > 0) {
+                        startCooldown(wait, r.unlockAt);
+                        return;
+                    }
+                }
+                return setStatus(errText(r, { credentials: true }), true);
+            }
+
+            // 登录成功：校验凭证并关窗，结果交回游戏
+            const e = await A.enter(username);
+            if (!e || e.ok === false) {
+                const msg = errText(e);
+                showForm('login');
+                $('username').value = username;
+                setStatus(msg, true);
+            }
+        }
+
+        $('btn-close').onclick = () => A.close();
+
+        // 头像：点头像展开/收起气泡；点面板其它地方或 Esc 只关气泡，不挡 ✕ 和输入框
+        for (const id of AVATAR_BTN_IDS) {
+            $(id).onclick = () => {
+                if ($('avatar-popover').classList.contains('hide')) openAvatarPopover();
+                else closeAvatarPopover({ restoreFocus: true });
+            };
+        }
+        $('avatar-popover-close').onclick = () => closeAvatarPopover({ restoreFocus: true });
+        document.addEventListener('mousedown', (e) => {
+            const pop = $('avatar-popover');
+            if (pop.classList.contains('hide')) return;
+            if (pop.contains(e.target) || $('btn-bound-avatar').contains(e.target)) return;
+            closeAvatarPopover();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !$('avatar-popover').classList.contains('hide')) {
+                e.stopPropagation();
+                closeAvatarPopover({ restoreFocus: true });
+            }
+        }, true);
+        window.addEventListener('resize', () => closeAvatarPopover());
+
+        // 忘记密码
+        $('btn-forgot').onclick = () => showRecover();
+        $('btn-recover-next').onclick = () => recoverNext();
+        $('btn-recover-back').onclick = () => {
+            if (recoverStep === 2) {
+                resetRecover();
+                $('recover-username').focus();
+            } else {
+                showForm('login');
+            }
+        };
+
+        // 设置备用问题
+        $('btn-setupq').onclick = () => showSetupQ();
+        $('btn-saveq').onclick = () => saveSetupQ();
+        $('btn-cancel-setupq').onclick = () => showBound();
+
+        // 改名
+        $('btn-rename').onclick = () => showRename();
+
+        // 搬家：换街道，每天一次
+        $('btn-move').onclick = () => doMove();
+        $('btn-cancel-rename').onclick = () => showBound();
+        $('btn-save-name').onclick = async () => {
+            const name = $('rename-input').value.trim();
+            if (name.length < 1 || name.length > 16) return setStatus(t('errNameLen'), true);
+
+            setStatus(t('working'), false);
+            $('btn-save-name').disabled = true;
+            let r;
+            try {
+                r = await A.rename(ctx.account, name);
+            } catch (err) {
+                r = { ok: false, error: (err && err.message) || t('failed') };
+            } finally {
+                $('btn-save-name').disabled = false;
+            }
+
+            if (!r || !r.ok) return setStatus(errText(r), true);
+
+            ctx.displayName = r.displayName || name;
+            showBound();
+            setStatus(t('renamed'), false);
+        };
+
+        // 登出：先二次确认，确认后删除本地凭证并回到登录表单
+        $('btn-switch-account').onclick = () => showSignOut();
+        $('btn-cancel-signout').onclick = () => showBound();
+        $('btn-confirm-signout').onclick = async () => {
+            setStatus(t('working'), false);
+            $('btn-confirm-signout').disabled = true;
+            try {
+                await A.logout(ctx.account);
+                ctx.hasToken = false;
+                ctx.account = '';
+                ctx.displayName = '';
+                ctx.avatar = '';
+                showForm('login', 'loggedOut');
+            } finally {
+                $('btn-confirm-signout').disabled = false;
+            }
+        };
+
+        // 注销账号：先二次确认
+        $('btn-delete').onclick = () => showConfirm();
+        $('btn-cancel-delete').onclick = () => showBound();
+
+        $('btn-confirm-delete').onclick = async () => {
+            setStatus(t('working'), false);
+            $('btn-confirm-delete').disabled = true;
+            let r;
+            try {
+                r = await A.deleteAccount(ctx.account);
+            } catch (err) {
+                r = { ok: false, error: (err && err.message) || t('failed') };
+            } finally {
+                $('btn-confirm-delete').disabled = false;
+            }
+            if (!r || !r.ok) {
+                showBound();
+                setStatus(errText(r), true);
+            }
+            // 成功时主进程会直接关窗，游戏侧收到 action=delete
+        };
+
+        $('btn-submit').onclick = submit;
+        $('btn-switch').onclick = () => showForm(mode === 'register' ? 'login' : 'register');
+
+        // 注册第 2 步的「上一步」：回到账号/显示名，并清掉已输入的密码
+        $('btn-back').onclick = () => {
+            regStep = 1;
+            $('password').value = '';
+            $('confirm').value = '';
+            syncFormStep();
+            setStatus('', false);
+            $('username').focus();
+        };
+
+        $('rename-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') $('btn-save-name').click();
+            if (e.key === 'Escape') showBound();
+        });
+
+        $('displayname').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('username').focus(); });
+        $('username').addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+        $('password').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (mode === 'register') $('confirm').focus();
+                else submit();
+            }
+        });
+        $('confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+
+        // ================= 备用问题 / 忘记密码 =================
+        let recoverStep = 1;
+
+        function resetRecover() {
+            recoverStep = 1;
+            $('recover-username').value = ctx.account || '';
+            $('recover-username').classList.remove('hide');
+            $('recover-question').classList.add('hide');
+            $('recover-answer').classList.add('hide');
+            $('recover-password').classList.add('hide');
+            $('recover-confirm').classList.add('hide');
+            $('btn-recover-next').textContent = t('next');
+            $('recover-label').textContent = t('recoverStep1');
+        }
+
+        function showRecover() {
+            showView('view-recover');
+            resetRecover();
+            setStatus('', false);
+            $('recover-username').focus();
+        }
+
+        async function recoverNext() {
+            const username = $('recover-username').value.trim();
+
+            // 第一步：取备用问题
+            if (recoverStep === 1) {
+                if (username.length < 2) return setStatus(t('errAccountLen'), true);
+
+                setStatus(t('working'), false);
+                let r;
+                try {
+                    r = await A.recoveryQuestion(username);
+                } catch (err) {
+                    r = { ok: false, code: 'NETWORK_ERROR', error: err && err.message };
+                }
+                if (!r || !r.ok) return setStatus(errText(r), true);
+
+                recoverStep = 2;
+                $('recover-username').classList.add('hide');
+                $('recover-question').classList.remove('hide');
+                $('recover-question').textContent = r.question;
+                $('recover-answer').classList.remove('hide');
+                $('recover-password').classList.remove('hide');
+                $('recover-confirm').classList.remove('hide');
+                $('btn-recover-next').textContent = t('submitReset');
+                $('recover-label').textContent = t('recoverStep2');
+                setStatus('', false);
+                $('recover-answer').focus();
+                return;
+            }
+
+            // 第二步：答案 + 新密码
+            const answer = $('recover-answer').value.trim();
+            const pass = $('recover-password').value;
+            const confirm = $('recover-confirm').value;
+
+            if (!answer) return setStatus(t('errAnswerEmpty'), true);
+            if (pass.length < 6) return setStatus(t('errPassLen'), true);
+            if (pass !== confirm) return setStatus(t('errMismatch'), true);
+
+            setStatus(t('working'), false);
+            $('btn-recover-next').disabled = true;
+            let r;
+            try {
+                r = await A.recoveryReset(username, answer, pass);
+            } catch (err) {
+                r = { ok: false, code: 'NETWORK_ERROR', error: err && err.message };
+            } finally {
+                $('btn-recover-next').disabled = false;
+            }
+
+            if (!r || !r.ok) {
+                if (r && r.status === 429) {
+                    const wait = cooldownSeconds(r);
+                    if (wait > 0) { startCooldown(wait, r.unlockAt); return; }
+                }
+                return setStatus(errText(r), true);
+            }
+
+            showForm('login');
+            $('username').value = username;
+            setStatus(t('resetDone'), false);
+        }
+
+        function showSetupQ() {
+            showView('view-setupq');
+
+            $('setupq-question').value = '';
+            $('setupq-answer').value = '';
+            setStatus('', false);
+            $('setupq-question').focus();
+        }
+
+        async function saveSetupQ() {
+            const q = $('setupq-question').value.trim();
+            const a = $('setupq-answer').value.trim();
+            if (q.length < 1 || q.length > 64) return setStatus(t('errQuestion'), true);
+            if (!a) return setStatus(t('errAnswerEmpty'), true);
+
+            setStatus(t('working'), false);
+            $('btn-saveq').disabled = true;
+            let r;
+            try {
+                r = await A.setRecovery(ctx.account, q, a);
+            } catch (err) {
+                r = { ok: false, code: 'NETWORK_ERROR', error: err && err.message };
+            } finally {
+                $('btn-saveq').disabled = false;
+            }
+            if (!r || !r.ok) return setStatus(errText(r), true);
+
+            showBound();
+            setStatus(t('savedSecurity'), false);
+        }
+
+        // ================= 按钮音效 =================
+        // 与 github-window / music-pack-window 一致：通过主进程的 play-audio 通道播放，
+        // 由游戏渲染进程实际发声，所以音量/静音跟随游戏设置。
+        document.addEventListener('click', (e) => {
+            const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+            if (!btn || btn.disabled) return;
+            if (btn.id === 'btn-close') return;   // 关窗时主进程会播 X 音效，避免叠音
+            if (A && A.playAudio) A.playAudio('UI_Button_Click_Release');
+        }, true);
+
+        (async () => {
+            ctx = await A.context();
+            applyI18n();
+            await initAvatars();
+            if (ctx.hasToken && ctx.account) showBound();
+            else showForm('login');
+        })();
+    </script>
+<script>
+window.addEventListener('load', () => {
+    const panel = document.querySelector('.panel');
+    const body = panel?.querySelector('.panel-body');
+    if (!body) return;
+    let pending = 0;
+    const resize = () => {
+        if (pending) return;
+        pending = requestAnimationFrame(() => {
+            pending = 0;
+            const style = getComputedStyle(panel);
+            const header = panel.querySelector('.panel-header');
+            const headerStyle = getComputedStyle(header);
+            const status = panel.querySelector('.status');
+            const statusStyle = getComputedStyle(status);
+            const height = body.scrollHeight + status.offsetHeight
+                + parseFloat(statusStyle.marginTop) + parseFloat(statusStyle.marginBottom)
+                + header.offsetHeight
+                + parseFloat(headerStyle.marginBottom)
+                + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+                + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+            window.authWindowAPI.resize?.(Math.ceil(height));
+        });
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(panel);
+    observer.observe(body);
+    observer.observe(panel.querySelector('.status'));
+    const changes = new MutationObserver(resize);
+    changes.observe(body, {subtree: true, childList: true, characterData: true, attributes: true});
+    window.addEventListener('resize', resize);
+    window.addEventListener('pagehide', () => {
+        observer.disconnect(); changes.disconnect(); cancelAnimationFrame(pending);
+        window.removeEventListener('resize', resize);
+    }, {once: true});
+    document.fonts.ready.then(resize);
+    resize();
+});
+</script></body>
+
+</html>

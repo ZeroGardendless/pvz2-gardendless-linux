@@ -1,6 +1,6 @@
 import { t as chooseDirectory } from "./Dialog.js";
 import { a as readFile, l as stat, o as readTextFile } from "./FileSystem.js";
-import { validateMusicManifest } from "../../game-music-packs.js";
+import { validateMusicManifest } from "../../desktop/MusicPacks.js";
 async function readMusicPackFiles(directory, fs = { stat, readFile, readTextFile }) {
   const join = (path) => directory.replace(/[\\/]$/, "") + "/" + path.replaceAll("\\", "/");
   const manifestPath = join("pack.json"), info = await fs.stat(manifestPath);
@@ -21,6 +21,14 @@ async function readMusicPackFiles(directory, fs = { stat, readFile, readTextFile
   return files;
 }
 function installGameFilePicker(api) {
+  api.pickLevelFile = async () => {
+    const path=await chooseDirectory({multiple:false,title:'Open custom level JSON',filters:[{name:'Level JSON',extensions:['json']}]});
+    if(typeof path!=='string')return null;
+    if((await stat(path)).size>10_000_000)throw Error('Level JSON exceeds 10 MB.');
+    const bytes=await readFile(path);
+    if(bytes.byteLength>10_000_000)throw Error('Level JSON exceeds 10 MB.');
+    return {name:path.split(/[\\/]/).at(-1),text:validateLevelText(new TextDecoder('utf-8',{fatal:true}).decode(bytes))};
+  };
   api.pickMusicPackFiles = async () => {
     const directory = await chooseDirectory({ directory: true, multiple: false, title: "Import music pack folder" });
     return typeof directory === "string" ? readMusicPackFiles(directory) : null;
@@ -30,3 +38,11 @@ export {
   installGameFilePicker,
   readMusicPackFiles
 };
+
+export function validateLevelText(text) {
+  if(typeof text!=='string'||new TextEncoder().encode(text).length>10_000_000)throw Error('Level JSON exceeds 10 MB.');
+  const data=JSON.parse(text.replace(/^\uFEFF/,''));
+  const objects=data?.LevelData||data?.objects;
+  if(!Array.isArray(objects)||!objects.length)throw Error('Select a level JSON containing a non-empty LevelData or objects array.');
+  return JSON.stringify({...data,LevelData:objects});
+}

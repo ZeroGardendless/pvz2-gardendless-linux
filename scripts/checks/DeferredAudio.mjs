@@ -34,3 +34,8 @@ for(let batch=0;batch<3;batch++){
 }
 for(const player of await Promise.all(requests))player.destroy();assert.equal(maximum,4);
 console.log('Native metadata preload concurrency stays at four during larger asset bursts.');
+
+const named=await engine.load('/audio/Music/fixture.mp3');
+assert.equal(probes,3,'Named official audio uses native metadata preload');
+named.destroy();
+console.log('PASS: named audio/ clips use the native deferred path.');

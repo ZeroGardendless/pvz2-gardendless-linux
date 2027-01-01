@@ -1,6 +1,8 @@
 //! Native services required by the bundled GP-Next startup/window bridge.
 pub mod game_windows;
 pub mod packages;
+pub mod pvp;
+mod pvp_transport;
 use std::fs;
 use tauri::{Manager, WebviewWindow};
 
@@ -118,3 +120,5 @@ pub fn cloud_open(window: WebviewWindow, app: tauri::AppHandle) -> Result<(), St
     .map_err(|e| e.to_string())?;
     Ok(())
 }
+
+pub(crate) use packages::package_directory;

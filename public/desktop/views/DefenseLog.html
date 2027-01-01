@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head><script>window.pvpLogsAPI=parent.__gardendlessPanels[new URLSearchParams(location.search).get("id")];</script>
+    <meta charset="UTF-8">
+    <title>Battle log</title>
+    <style>
+        @font-face {
+            font-family: 'Default';
+            src: url('./fonts/Default.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Default', system-ui, 'Segoe UI', sans-serif;
+            font-stretch: 125%;
+            font-size: 20px;
+            color: #d4d4d4;
+        }
+
+        /* 800×600 设计画布，按窗口等比缩放（同 md-window） */
+        #scale-wrapper {
+            width: 800px;
+            height: 600px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+        }
+
+        .panel {
+            width: 88%;
+            height: 88%;
+            background: rgba(30, 30, 30, 0.95);
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 20px 25px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* ================= 标题栏 ================= */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+            position: relative;
+            min-height: 32px;
+        }
+
+        .title {
+            color: #e9ff9b;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: #c62828;
+            color: #fff;
+            user-select: none;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            transition: background 0.2s;
+            font-family: system-ui, sans-serif;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .close-btn:hover {
+            background: #e53935;
+        }
+
+        /* ================= 表头 ================= */
+        #table-head {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 4px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            color: #9e9e9e;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= 列表 ================= */
+        #list {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+            padding-top: 2px;
+        }
+
+        #list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #list::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        #list::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        #list::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 4px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        /* 列宽：表头和数据行共用同一组，保证对齐 */
+        .col-time {
+            flex: none;
+            width: 158px;
+            color: #888;
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* 表头里的头像占位不能画圆：只要留出宽度，不要背景 */
+        #table-head .col-avatar {
+            background: none;
+        }
+
+        /* 头像列没有表头文字，只占位 */
+        .col-avatar {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .col-name {
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #d4d4d4;
+        }
+
+        .col-side {
+            flex: none;
+            width: 96px;
+            text-align: center;
+            font-size: 13px;
+            padding: 2px 0;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .col-side.won {
+            color: #fff;
+            background: #2e7d32;
+        }
+
+        .col-side.lost {
+            color: #fff;
+            background: #c62828;
+        }
+
+        .col-delta {
+            flex: none;
+            width: 66px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .col-delta.up {
+            color: #4CAF50;
+        }
+
+        .col-delta.down {
+            color: #e53935;
+        }
+
+        .col-total {
+            flex: none;
+            width: 86px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            color: #d4d4d4;
+        }
+
+        #hint {
+            padding: 30px 0;
+            text-align: center;
+            color: #888;
+        }
+    </style>
+<link rel="stylesheet" href="../Menus.css"><link rel="stylesheet" href="../Menus.css"></head>
+
+<body>
+    <div id="scale-wrapper">
+        <div class="panel">
+            <div class="header">
+                <div class="title" id="title">对战记录</div>
+                <button class="close-btn" id="close" type="button">✕</button>
+            </div>
+
+            <div id="table-head">
+                <span class="col-time" id="th-time">时间</span>
+                <span class="col-avatar"></span>
+                <span class="col-name" id="th-player">玩家</span>
+                <span class="col-side" id="th-side" style="background:none;color:#9e9e9e;">立场</span>
+                <span class="col-delta" id="th-delta">积分变动</span>
+                <span class="col-total" id="th-after">剩余积分</span>
+            </div>
+
+            <div id="list"></div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const LANG = params.get('lang') === 'zh' ? 'zh' : 'en';
+
+        // 兜底文案：服务端没给 text 时用
+        const FALLBACK = {
+            zh: {
+                title: '对战记录', loading: '加载中…', empty: '还没有对战记录', failed: '加载失败',
+                atkWon: '进攻 · 胜', atkLost: '进攻 · 负', defWon: '防守 · 胜', defLost: '防守 · 负',
+                thTime: '时间', thPlayer: '玩家', thSide: '战况', thDelta: '积分变动', thAfter: '剩余积分',
+            },
+            en: {
+                title: 'Battle Records', loading: 'Loading…', empty: 'No battles yet', failed: 'Failed to load',
+                atkWon: 'Attack · Won', atkLost: 'Attack · Lost', defWon: 'Defend · Won', defLost: 'Defend · Lost',
+                thTime: 'Time', thPlayer: 'Player', thSide: 'Situation', thDelta: 'Change', thAfter: 'Left Rating',
+            },
+        }[LANG];
+
+        const $wrap = document.getElementById('scale-wrapper');
+        const $list = document.getElementById('list');
+        const $title = document.getElementById('title');
+
+        // ===== 跟随窗口缩放：字号、间距、圆角一起变（同 md-window）=====
+        const BASE_WIDTH = 800;
+        const BASE_HEIGHT = 600;
+
+        function adjustScale() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const scale = Math.min(w / BASE_WIDTH, h / BASE_HEIGHT);
+            const offsetX = (w - BASE_WIDTH * scale) / 2;
+            const offsetY = (h - BASE_HEIGHT * scale) / 2;
+            $wrap.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+        }
+
+        adjustScale();
+        window.addEventListener('resize', adjustScale);
+
+        function closeWindow() {
+            if (window.pvpLogsAPI) window.pvpLogsAPI.close();
+        }
+
+        document.getElementById('close').onclick = closeWindow;
+
+        /** 文案全部在本地，服务端只返回数据 */
+        function applyText() {
+            $title.textContent = FALLBACK.title;
+            document.title = FALLBACK.title;
+            document.getElementById('th-time').textContent = FALLBACK.thTime;
+            document.getElementById('th-player').textContent = FALLBACK.thPlayer;
+            document.getElementById('th-side').textContent = FALLBACK.thSide;
+            document.getElementById('th-delta').textContent = FALLBACK.thDelta;
+            document.getElementById('th-after').textContent = FALLBACK.thAfter;
+        }
+
+        function clear() {
+            while ($list.firstChild) $list.removeChild($list.firstChild);
+        }
+
+        function hint(text) {
+            clear();
+            const el = document.createElement('div');
+            el.id = 'hint';
+            el.textContent = text;
+            $list.appendChild(el);
+        }
+
+        function rowElement(row, text) {
+            // 服务端已经按“我”的视角算好了 my_delta 和 rating_after
+            const isAttack = row.role === 'attack';
+            const iWon = isAttack ? Number(row.win) === 1 : Number(row.win) === 0;
+
+            const myDelta = typeof row.my_delta === 'number'
+                ? row.my_delta
+                : (isAttack ? Number(row.rating_delta || 0) : -Number(row.rating_delta || 0));
+
+            const label = isAttack
+                ? (iWon ? (text.atkWon || FALLBACK.atkWon) : (text.atkLost || FALLBACK.atkLost))
+                : (iWon ? (text.defWon || FALLBACK.defWon) : (text.defLost || FALLBACK.defLost));
+
+            const item = document.createElement('div');
+            item.className = 'row';
+
+            // 1. 时间
+            const time = document.createElement('span');
+            time.className = 'col-time';
+            time.textContent = row.created_at
+                ? new Date(String(row.created_at).replace(' ', 'T')).toLocaleString()
+                : '';
+
+            // 2. 头像（没有表头文字）
+            const avatar = document.createElement('img');
+            avatar.className = 'col-avatar';
+            avatar.alt = '';
+            avatar.draggable = false;
+            if (row.opponent_avatar_url) {
+                avatar.src = row.opponent_avatar_url;
+            } else {
+                avatar.style.visibility = 'hidden';
+            }
+
+            // 3. 玩家
+            const name = document.createElement('span');
+            name.className = 'col-name';
+            name.textContent = row.opponent_name || '';
+
+            // 4. 立场（进攻/防守 + 胜负）
+            const side = document.createElement('span');
+            side.className = 'col-side ' + (iWon ? 'won' : 'lost');
+            side.textContent = label;
+
+            // 5. 积分变动
+            const delta = document.createElement('span');
+            delta.className = 'col-delta ' + (myDelta >= 0 ? 'up' : 'down');
+            delta.textContent = (myDelta >= 0 ? '+' : '') + myDelta;
+
+            // 6. 变动后积分
+            const total = document.createElement('span');
+            total.className = 'col-total';
+            total.textContent = typeof row.rating_after === 'number' ? String(row.rating_after) : '—';
+
+            item.append(time, avatar, name, side, delta, total);
+            return item;
+        }
+
+        async function load() {
+            applyText();
+            hint(FALLBACK.loading);
+
+            if (!window.pvpLogsAPI) {
+                hint(FALLBACK.failed);
+                return;
+            }
+
+            let r;
+            try {
+                r = await window.pvpLogsAPI.getData();
+            } catch {
+                r = null;
+            }
+
+            if (!r || !r.ok) {
+                hint((r && r.error) || FALLBACK.failed);
+                return;
+            }
+
+            const logs = (r.data && r.data.log) || [];
+            if (!logs.length) {
+                hint(FALLBACK.empty);
+                return;
+            }
+
+            clear();
+            const frag = document.createDocumentFragment();
+            for (const row of logs) frag.appendChild(rowElement(row, FALLBACK));
+            $list.appendChild(frag);
+        }
+
+        load();
+    </script>
+</body>
+
+</html>

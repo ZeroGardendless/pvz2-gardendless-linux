@@ -1,3 +1,5 @@
+import {nativeJsonPaths} from './NativeJsonPaths.js';
+import {assertGameplayEditsAllowed} from '../runtime/PvpGuard.js';
 import { d as e } from "../platform/FileSystem.js";
 import { t } from "../core/Logger.js";
 import { S as n, l as r, o as i, w as a } from "../ui/Translations.js";
@@ -11,7 +13,7 @@ async function d(t2, n2, r2, a2) {
       let a3 = await s({ defaultPath: n2, filters: [{ name: `JSON`, extensions: [`json`] }] });
       a3 ? (await e(a3, r2), u.info(`Exported ${t2} to ${a3} (${r2.length} chars)`), o(i(`toast.exportSuccess`, t2), `success`)) : (u.info(`Export cancelled`), o(i(`toast.exportCancelled`), ``));
     } catch (e2) {
-      u.error(`Export failed: ${e2}`), console.log(`[GP Next] ===== ${t2} JSON =====`), console.log(r2), console.log(`[GP Next] ===== END =====`);
+      o(i('common.failed'),'error'), u.error(`Export failed: ${e2}`), console.log(`[GP Next] ===== ${t2} JSON =====`), console.log(r2), console.log(`[GP Next] ===== END =====`);
     }
     return;
   }
@@ -25,8 +27,10 @@ function f(e2) {
 var DataStore = class {
   constructor(e2) {
     this._originalData = e2;
+    this._pendingLoads = new Map();
   }
   restore(e2) {
+    assertGameplayEditsAllowed();
     if (!this._originalData[e2]) return u.error(`No backup for ${e2}`), false;
     let t2 = r(e2);
     if (!t2) return u.error(`${e2} not found in game assets`), false;
@@ -40,16 +44,33 @@ var DataStore = class {
     for (let r2 of e2) this.restore(r2) ? t2++ : n2++;
     return u.info(`Restore complete: ${t2} succeeded, ${n2} failed`), { success: t2, failed: n2 };
   }
+  async ensureType(type) {
+    const cached = r(type);
+    if (cached?.json) return cached;
+    const path = nativeJsonPaths[type];
+    if (!path) throw Error(`No native JSON resource is registered for ${type}.`);
+    if (!this._pendingLoads.has(type)) {
+      const loading = n(path).then(asset => {
+        if (!asset?.json || typeof asset.json !== 'object') throw Error(`${type} has no JSON content.`);
+        return asset;
+      }).finally(() => this._pendingLoads.delete(type));
+      this._pendingLoads.set(type, loading);
+    }
+    return this._pendingLoads.get(type);
+  }
   async exportJson(e2, t2 = false, n2 = true) {
+    let loaded;
+    try { loaded = await this.ensureType(e2); }
+    catch (error) { u.error(`Cannot load ${e2}: ${error}`); o(String(error.message || error), 'error'); return null; }
     let i2;
     if (t2) if (this._originalData[e2]) i2 = this._originalData[e2];
     else {
-      let t3 = r(e2);
+      let t3 = r(e2) || loaded;
       if (!t3?.json) return u.error(`No data available for ${e2}`), null;
       u.info(`${e2} has no patch backup \u2014 exporting current (= original) data`), i2 = t3.json;
     }
     else {
-      let t3 = r(e2);
+      let t3 = r(e2) || loaded;
       if (!t3?.json) return u.error(`${e2} not found in game assets`), null;
       i2 = t3.json;
     }
@@ -83,6 +104,13 @@ var DataStore = class {
     return r(e2)?.json;
   }
 };
+async function exportCurrentLevel(level) {
+ const objects=level?.currentLevelObjects;
+ if(!Array.isArray(objects)||!objects.some(item=>item?.objclass==='LevelDefinition')){o(i('common.failed'),'error');return;}
+ const name=String(level.levelNameString||'current').replace(/[^\p{L}\p{N}_.-]+/gu,'-').slice(0,80);
+ await d(i('cheats.level'),`level-${name}.json`,JSON.stringify({version:1,objects},null,2),true);
+}
 export {
+  exportCurrentLevel,
   DataStore
 };

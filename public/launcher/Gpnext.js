@@ -20,7 +20,16 @@ export function profileFileSystem(profileId) {
 export async function installedOrigins(profileId) {
   const fs = profileFileSystem(profileId);
   const path = "gp-next/gardenest-sources.json";
-  return await fs.exists(path) ? JSON.parse(await fs.readTextFile(path)) : {};
+  if (!await fs.exists(path)) return {};
+  const origins = JSON.parse(await fs.readTextFile(path));
+  const configuration = "gp-next/configuration-state.json";
+  if (!await fs.exists(configuration)) return {};
+  const state = JSON.parse(await fs.readTextFile(configuration));
+  const installed = new Map((state.desired?.mods || []).map(mod => [mod.id, mod]));
+  return Object.fromEntries(Object.entries(origins).filter(([id, origin]) => {
+    const mod = installed.get(id);
+    return mod && mod.version === origin.version && (!origin.contentDigest || mod.contentDigest === origin.contentDigest);
+  }));
 }
 export async function decodeImport(raw, expectedId) {
   const bytes = new Uint8Array(raw);
@@ -106,7 +115,7 @@ async function prepareInstall(profile, entries, descriptor = null) {
     hasFeature: features, assertCandidateAllowed() {}});
   const preview = {...installation.preview, warnings: [...installation.preview.warnings]};
   if (preview.containsScripts && !preview.enabled) preview.warnings.push("This package includes JavaScript. Enable JS modding in GP-Next before enabling the mod. Installing it does not execute its scripts.");
-  return {descriptor, preview, async commit() {
+  return {descriptor, preview, profileId: profile.id, profileName: profile.name || profile.id, async commit() {
     // Re-read durable state immediately before commit; the installer then checks
     // identity/revision again and writes immutable bytes before desired selection.
     const before = await storage.read();
@@ -115,7 +124,7 @@ async function prepareInstall(profile, entries, descriptor = null) {
     if (!descriptor) return;
     const origins = await installedOrigins(profile.id);
     origins[installation.preview.id] = {projectId: descriptor.projectId, versionId: descriptor.versionId, packUuid: installation.preview.id,
-      sha256: descriptor.sha256, name: installation.preview.name, version: installation.preview.version};
+      sha256: descriptor.sha256, contentDigest: installation.preview.contentDigest, name: installation.preview.name, version: installation.preview.version};
     await fs.writeTextFile("gp-next/gardenest-sources.json.pending", JSON.stringify(origins));
     await fs.rename("gp-next/gardenest-sources.json.pending", "gp-next/gardenest-sources.json");
   }};
@@ -136,8 +145,9 @@ export async function setPackageEnabled(profile, packId, enabled) {
   const scriptsEnabled = profile.applySettings === false || profile.jsModding;
   if (enabled && !scriptsEnabled) {
     const fs = profileFileSystem(profile.id);
+    const {createPackInstallStore} = await import("../gpnext/mods/PackInstallStore.js");
     const {h: loadJson5} = await import("../gpnext/mods/FileLoader.js");
-    const manifest = loadJson5().parse(await fs.readTextFile(`gp-next/installed/${pack.contentDigest}/pack.json`));
+    const manifest = loadJson5().parse((await createPackInstallStore(fs).read(pack.contentDigest)).readText("pack.json"));
     if (manifest.js) throw new Error("Enable JavaScript modding in this profile before enabling a script mod.");
   }
   // GP-Next validates dependencies/features again at cold startup; configuration
@@ -145,4 +155,41 @@ export async function setPackageEnabled(profile, packId, enabled) {
   const desired = {...record.desired, revision: record.desired.revision + 1,
     mods: record.desired.mods.map(mod => mod.id === packId ? {...mod, enabled: Boolean(enabled)} : mod)};
   await state.saveDesired(desired, record.desired.revision);
+}
+
+export async function removePackage(profile, packId) {
+  const [{createConfigurationStorage}, {t:createState}] = await Promise.all([
+    import('../gpnext/mods/ModConfigurationStorage.js'), import('../gpnext/mods/ModConfigurationState.js')
+  ]);
+  const fs = profileFileSystem(profile.id), storage = createConfigurationStorage(fs);
+  const state = createState({storage});await state.load();const record=state.getState();
+  if(record.journal || record.recovery?.required)throw Error('Resolve GP-Next recovery before removing mods.');
+  const pack=record.desired.mods.find(mod=>mod.id===packId);
+  if(!pack)throw Error('Package no longer exists. Refresh the list.');
+  const {h:loadJson5}=await import('../gpnext/mods/FileLoader.js');
+  const {createPackInstallStore}=await import('../gpnext/mods/PackInstallStore.js');
+  const packsStore=createPackInstallStore(fs);
+  const dependents=[];
+  for(const candidate of record.desired.mods.filter(mod=>mod.enabled&&mod.id!==packId)) {
+    const manifest=loadJson5().parse((await packsStore.read(candidate.contentDigest)).readText("pack.json"));
+    const dependencies=manifest.depends||[];
+    if(!Array.isArray(dependencies))throw Error('Cannot verify dependencies for '+candidate.id);
+    if(dependencies.some(dep=>(typeof dep==='string'?dep:dep.id)===packId))dependents.push(candidate);
+  }
+  if(dependents.length)throw Error('Disable dependent mods first: '+dependents.map(mod=>mod.fallbackName||mod.id).join(', '));
+  const source=pack.sourceKey?.replaceAll('\\','/');
+  if(source && (!source.startsWith('gp-next/packs/') || source.split('/').some(part=>['.','..',''].includes(part))))throw Error('Package source is outside the mod folder.');
+  if(source && record.desired.mods.some(mod=>mod.id!==packId&&mod.sourceKey?.replaceAll('\\','/')===source))throw Error('This source is shared by another package.');
+  const backup='gp-next/removals/'+Date.now()+'-'+crypto.randomUUID();await fs.mkdir(backup);
+  await fs.writeTextFile(backup+'/configuration-state.json',JSON.stringify(record));
+  await packsStore.retain(pack.contentDigest);
+  let moved=false;
+  try {
+    if(source&&await fs.exists(source)){await fs.rename(source,backup+'/package');moved=true;}
+    await state.saveDesired({...record.desired,revision:record.desired.revision+1,mods:record.desired.mods.filter(mod=>mod.id!==packId)},record.desired.revision);
+  } catch(error) {
+    if(moved)await fs.rename(backup+'/package',source);
+    throw error;
+  }
+  return {backup};
 }

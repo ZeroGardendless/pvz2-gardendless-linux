@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+const storage=new Map();globalThis.localStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)};
+const settings=await import('../../public/gpnext/core/SettingsStore.js');
+const actions=await import('../../public/gpnext/runtime/ActionShortcuts.js');
+assert(Object.hasOwn(actions.r,'showPlant'));assert(Object.hasOwn(actions.r,'autoCollect'));
+settings.setSettings({theme:'system',renderScale:85,widescreen:'bushes',partialDeck:true,pausePlantBoost:true,battleInfo:true,excludedDrops:['coin','unknown'],trainerHotkeys:{showPlant:{key:'H',code:'KeyH',ctrl:true}}});
+const current=settings.getSettings();assert.equal(current.theme,'system');assert.equal(current.renderScale,85);assert.equal(current.widescreen,'bushes');assert.equal(settings.isPartialDeckAllowed(),true);assert.equal(settings.isPlantBoostPaused(),true);assert.equal(current.battleInfo,true);assert.deepEqual(current.excludedDrops,['coin']);assert.equal(settings.isBattleDropExcluded('coin'),true);
+assert.equal(settings.getActionHotkeys().showPlant.code,'KeyH');
+let action;const event={code:'KeyH',key:'h',ctrlKey:true,preventDefault(){},stopImmediatePropagation(){}};assert.equal(actions.i(event,settings.getActionHotkeys(),id=>(action=id,true)),true);assert.equal(action,'showPlant');
+assert.equal(actions.i({...event,repeat:true},settings.getActionHotkeys(),()=>true),false);
+console.log('PASS: official 1.6.4 action hotkeys, grouped actions, drop filters and gameplay-tool preferences preserve Linux display settings.');

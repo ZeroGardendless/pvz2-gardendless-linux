@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Control geometry</title>
+<style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style>
+<iframe src="/launcher/index.html#releases"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe');
+const wait=async predicate=>{for(let i=0;i<200;i++){if(predicate())return;await new Promise(r=>setTimeout(r,25));}throw Error('Control fixture timed out');};
+try {
+ await wait(()=>frame.contentDocument?.querySelector('.empty-state .button .icon'));
+ await frame.contentDocument.fonts.ready;
+ const doc=frame.contentDocument,win=frame.contentWindow;
+ for(const button of doc.querySelectorAll('.button')) {
+  const icon=button.querySelector(':scope > svg');if(!icon)continue;
+  const style=win.getComputedStyle(icon),box=icon.getBoundingClientRect(),control=button.getBoundingClientRect();
+  if(box.width!==20||box.height!==20||style.marginTop!=='0px'||style.marginBottom!=='0px')throw Error('Inconsistent control icon geometry');
+  if(Math.abs((box.top+box.height/2)-(control.top+control.height/2))>1)throw Error('Icon is off the button centreline');
+ }
+ const heroIcon=doc.querySelector('.empty-state > .icon').getBoundingClientRect();
+ if(heroIcon.width!==40)throw Error('Empty-state artwork size changed');
+ if(doc.documentElement.scrollWidth>win.innerWidth+1)throw Error('Horizontal launcher overflow');
+ document.title='RESULT: PASS launcher button icons remain 20px, centred without artwork margins; artwork retained; no horizontal overflow';
+}catch(error){document.title='RESULT: FAIL '+error.message;}
+</script>

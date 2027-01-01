@@ -1,3 +1,4 @@
+import {isPvpProtected} from '../runtime/PvpGuard.js';
 import { n as e, r as t, u as n } from "../mods/GameConfiguration.js";
 import { o as r } from "../ui/Translations.js";
 import { n as i, r as a } from "../ui/Components.js";
@@ -100,12 +101,14 @@ function z(e2) {
   e2 !== _ || !O || (T.textContent = e2.error, E && (E.textContent = e2.draft === e2.savedDraft ? `` : r(`data.detail.unsaved`)), D && (D.disabled = e2.saving));
 }
 function B() {
+  if(isPvpProtected()){const note=document.createElement("p");note.textContent="Data editing is disabled during PvP. Inspection remains available.";C.append(note);return;}
   let e2 = _, t2 = y, n2 = b.id, s2 = Array.isArray(A());
   E = document.createElement(`span`), E.className = `gp-data-dirty`, w = document.createElement(`textarea`), w.className = `gp-textarea-edit`, w.value = e2.draft, w.spellcheck = false, w.setAttribute(`aria-label`, r(`data.detail.sourceDraft`));
   let l2 = w;
   w.addEventListener(`input`, () => {
     e2.draft = l2.value, z(e2);
   }), D = i(r(`data.drawer.save`), async () => {
+    if(isPvpProtected()){e2.error="Data editing is disabled during PvP.";z(e2);return;}
     if (e2.saving) return;
     let i2 = e2.draft, a2;
     try {
@@ -131,7 +134,8 @@ function V() {
       a2.innerHTML = ``;
       let l2 = document.createElement(`span`);
       l2.textContent = r(`data.drawer.restoreConfirm`), a2.append(l2, i(r(`common.cancel`), c2), i(r(`common.confirm`), async () => {
-        if (e2.saving) return;
+        if(isPvpProtected()){e2.error="Data editing is disabled during PvP.";z(e2);return;}
+    if (e2.saving) return;
         e2.saving = true, e2.readVersion = (e2.readVersion || 0) + 1, z(e2);
         let i2 = await s(t2, n2);
         e2.saving = false, i2 ? (e2.saved = null, e2.savedDraft = ``, e2.error = ``) : e2.error = r(`data.drawer.saveFail`), z(e2), c2(), L(e2), i2 && o(r(`data.drawer.saveSuccess`), `success`);
@@ -245,3 +249,5 @@ export {
   M as r,
   N as t
 };
+
+if(typeof window!=='undefined')window.addEventListener('gardendless-pvp-protection',()=>{if(O&&_?.tab==='edit')R();});

@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>UI mechanics</title>
+<script type="module">
+import {n as createOverlay} from '/gpnext/ui/Overlay.js';
+import {createPreferencesTab} from '/gpnext/ui/tabs/Preferences.js';
+import {createModManager} from '/gpnext/ui/tabs/ModManager.js';
+import {render as renderLogs,onActivate,onDeactivate} from '/gpnext/ui/tabs/Log.js';
+import {t as Logger} from '/gpnext/core/Logger.js';
+const wait=()=>new Promise(resolve=>setTimeout(resolve,150));
+try {
+ const overlay=createOverlay();
+ const active=[{id:'one',fallbackName:'First Pack',contentDigest:'a',enabled:true}];
+ const desired=[...active.map(pack=>({...pack,enabled:false})),{id:'two',fallbackName:'Second Pack',contentDigest:'b',enabled:true}];
+ const configuration=mods=>({revision:0,mods,overrides:[],modSettings:{version:1,mods:{}}});
+ const record={active:{configuration:configuration(active)},desired:configuration(desired),journal:null,recovery:null};
+ let forcedRefresh=false;
+ const manager=createModManager({getRegisteredModSettings:()=>[]},null,{getState:()=>record,refresh:async options=>{forcedRefresh=options.force===true;},describe:async id=>({name:id,version:'1',capabilities:[],requirements:[],depends:[],files:[]}),save:async()=>{}});
+ overlay.registerTab({id:'settings',labelKey:'tab.settings',...createPreferencesTab()});
+ overlay.switchTab('settings'); overlay.show(); await wait();
+ const root=document.getElementById('gp-overlay');
+ const appearance=root.querySelector('#gpnBlur');
+ if(appearance?.getAttribute('role')!=='switch')throw Error('Appearance uses a different toggle control: '+root.querySelector('.gp-content')?.textContent.slice(0,900));
+ const titles=[...root.querySelectorAll('.gp-section-title')].map(node=>node.textContent.trim());
+ if(titles.filter(title=>/Import.*Export|Preferences Transfer/i.test(title)).length>1)throw Error('Duplicate preferences transfer');
+ const container=document.createElement('div');root.querySelector('.gp-content').append(container);
+ manager.render(container);await wait();
+ [...container.querySelectorAll('button')].find(button=>button.textContent==='Reload Packs From Disk').click();await wait();
+ if(!forcedRefresh)throw Error('Disk reload did not request a fresh source scan');
+ const search=container.querySelector('input[type=search]');
+ search.value='Second';search.dispatchEvent(new Event('input',{bubbles:true}));
+ if([...container.querySelectorAll('.gp-mod-selection-row')].filter(row=>!row.hidden).length!==1)throw Error('Mod search does not filter');
+ search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));
+ const filter=container.querySelector('.gp-mod-filter-bar select');filter.value='pending';filter.dispatchEvent(new Event('change',{bubbles:true}));
+ if([...container.querySelectorAll('.gp-mod-selection-row')].filter(row=>!row.hidden).length!==2)throw Error('Pending new/disabled mods are missing');
+ if(container.querySelectorAll('.gp-mod-enable-choice input[type=checkbox]').length!==2)throw Error('Mod selection lacks consistent checkboxes');
+ if([...container.querySelectorAll('.gp-mod-selection-row .gp-btn-row')].some(control=>!control.hidden))throw Error('Ordering arrows clutter ordinary mod selection');
+ const logs=document.createElement('div');root.querySelector('.gp-content').append(logs);
+ const logger=new Logger('fixture');logger.info('first recorded event');renderLogs(logs);onActivate();
+ const pause=logs.querySelector('button[aria-pressed]');pause.click();
+ const before=logs.querySelector('.gp-log-list').textContent;
+ logger.info('second live event');await wait();
+ logs.querySelector('input[type=search]').dispatchEvent(new Event('input'));
+ if(logs.querySelector('.gp-log-list').textContent!==before)throw Error('Paused logs changed on filtering');
+ pause.click();if(!logs.querySelector('.gp-log-list').textContent.includes('second live event'))throw Error('Resume did not catch up');
+ onDeactivate();
+ document.title='RESULT: PASS unified switches, mod search/pending filters, selection checkboxes, explicit ordering and stable paused logs';
+} catch(error){document.title='RESULT: FAIL '+error.message+' '+error.stack;}
+</script>

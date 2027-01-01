@@ -1,0 +1,117 @@
+name: Community Edition Release
+run-name: Community Edition ${{ inputs.release_tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag, v0.17.0 or newer
+        required: true
+        type: string
+      resources_url:
+        description: HTTPS URL of matching game-resources.zip
+        required: true
+        type: string
+      resources_sha256:
+        description: SHA-256 printed by assets:bundle
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      release_tag:
+        description: Existing version tag, v0.17.0 or newer
+        required: true
+        type: string
+      resources_url:
+        description: HTTPS URL of matching game-resources.zip
+        required: true
+        type: string
+      resources_sha256:
+        description: SHA-256 printed by assets:bundle
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: community-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify Release Tag Matches This Source
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python - <<'PY'
+          import os, re, subprocess
+          tag=os.environ['RELEASE_TAG']
+          match=re.fullmatch(r'v(\d+)\.(\d+)\.(\d+)(?:-[A-Za-z0-9.-]+)?',tag)
+          if not match or tuple(map(int,match.groups())) < (0,17,0): raise ValueError('Community releases start at v0.17.0')
+          expected=subprocess.check_output(['git','rev-parse',f'refs/tags/{tag}^{{commit}}'],text=True).strip()
+          actual=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          if expected!=actual: raise ValueError('Run this workflow from the matching release tag')
+          PY
+  linux:
+    needs: verify
+    uses: ./.github/workflows/linux.yml
+    with:
+      resources_url: ${{ inputs.resources_url }}
+      resources_sha256: ${{ inputs.resources_sha256 }}
+      release_tag: ${{ inputs.release_tag }}
+  desktop:
+    needs: verify
+    uses: ./.github/workflows/desktop-build.yml
+    with:
+      resources_url: ${{ inputs.resources_url }}
+      resources_sha256: ${{ inputs.resources_sha256 }}
+      release_tag: ${{ inputs.release_tag }}
+  draft:
+    needs: [linux, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Community-*
+          path: dist
+          merge-multiple: true
+      - name: Verify Downloads And Generate Checksums
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root=Path('dist')
+          expected={'gardendless-linux-x64.flatpak','gardendless-windows-x64.exe',
+              'gardendless-windows-x64-setup.exe','gardendless-macos-arm64-unsigned.dmg',
+              'gardendless-macos-arm64-unsigned.app.zip','gardendless-macos-x64-unsigned.dmg',
+              'gardendless-macos-x64-unsigned.app.zip'}
+          if {p.name for p in root.iterdir()}!=expected: raise ValueError('Missing or unexpected release downloads')
+          with (root/'SHA256SUMS').open('w') as output:
+              for name in sorted(expected):
+                  with (root/name).open('rb') as stream: digest=hashlib.file_digest(stream,'sha256').hexdigest()
+                  output.write(f'{digest}  {name}\n')
+          PY
+      - name: Attach All Platforms To A Draft Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          tag=os.environ['RELEASE_TAG']
+          notes=Path('docs/releases')/(tag+'.md')
+          if not notes.is_file(): raise ValueError('Write the release notes before creating the release')
+          check=subprocess.run(['gh','release','view',tag,'--json','isDraft'],capture_output=True,text=True)
+          if check.returncode==0:
+              if not json.loads(check.stdout)['isDraft']: raise ValueError('Refusing to overwrite an already published release')
+          else:
+              subprocess.run(['gh','release','create',tag,'--verify-tag','--draft','--title',
+                  f'PvZ2 Gardendless Community Edition {tag}','--notes-file',str(notes)],check=True)
+          subprocess.run(['gh','release','upload',tag,*map(str,sorted(Path('dist').iterdir())),'--clobber'],check=True)
+          PY

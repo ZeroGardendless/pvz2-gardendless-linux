@@ -51,9 +51,14 @@ pub fn run(mut context: tauri::Context<tauri::Wry>) {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             gpnext::cloud_journal_read,
+            gpnext::pvp::pvp_game,
+            gpnext::pvp::pvp_auth,
             gpnext::game_windows::game_http_get,
             gpnext::packages::gp_next_read_installed_pack,
+            gpnext::packages::gp_next_read_package_index,
+            gpnext::packages::gp_next_read_package_file,
             gpnext::packages::gp_next_install_pack,
+            gpnext::packages::gp_next_migrate_legacy_pack,
             gpnext::packages::gp_next_capture_local_pack,
             gpnext::packages::gp_next_local_package_inventory,
             gpnext::cloud_open,
@@ -107,9 +112,13 @@ pub fn run(mut context: tauri::Context<tauri::Wry>) {
             launcher::releases::launcher_cancel_download,
             launcher::releases::launcher_download_status,
         ])
+        .manage(gpnext::pvp::PvpState::default())
         .manage(launcher::renders::RenderExports::default())
         .setup(move |app| {
             let mut builder = tauri::WebviewWindowBuilder::from_config(app, &window_config)?;
+            if game_mode {
+                builder = builder.background_color(tauri::window::Color(8, 13, 11, 255));
+            }
             if game_mode {
                 app.manage(launcher::GameLock {
                     _file: launcher::profile_lock(app.handle())?,

@@ -15,8 +15,9 @@ class GameAudioBridge {
     return Object.keys(this.manifest);
   }
   play(name, speed = 1, volume = 0.9) {
-    const path = this.manifest[name];
-    if (!path) return null;
+    const entry = this.manifest[name];
+    const path = Array.isArray(entry) ? entry[Math.floor(Math.random() * entry.length)] : entry;
+    if (typeof path !== "string" || !path) return null;
     const id = this.nextId++;
     const voice = {
       id,
@@ -147,6 +148,13 @@ async function initializeGameAudio(host = window) {
   if (!response.ok) throw new Error(`Audio manifest HTTP ${response.status}`);
   host.__gdAudio ||= new AudioEngine(host);
   host.audioEngine = new GameAudioBridge(host.__gdAudio, await response.json(), root, host);
+  // The official TauriAudioAPI selects __TAURI__ before audioEngine.
+  // Add only its audio surface; retain Tauri's core, event and plugin namespaces.
+  const api = host.__TAURI__ ||= {};
+  for (const name of ['play', 'getDuration', 'getPosition', 'setVolume', 'setPlaying', 'seek', 'fadeOut', 'setRestartBeforeEnd', 'destroy', 'cleanupFinished', 'listClips']) {
+    api[name] = host.audioEngine[name].bind(host.audioEngine);
+  }
+
   host.addEventListener("pagehide", () => {
     for (const id of host.audioEngine.voices.keys()) host.audioEngine.destroy(id);
   }, { once: true });

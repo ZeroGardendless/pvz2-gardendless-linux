@@ -123,6 +123,15 @@ function render(e2) {
     s2(), I.appendChild(r2);
   }
   z(), e2.scrollTop = S;
+  if (_ && !_.getCurrent(v)) {
+    const requestedType = v;
+    I.replaceChildren(o(i('common.loading')));
+    _.ensureType(requestedType).then(() => {
+      if (I.isConnected && v === requestedType) z();
+    }).catch(error => {
+      if (I.isConnected && v === requestedType) I.replaceChildren(o(String(error.message || error)));
+    });
+  }
 }
 export {
   bindData,

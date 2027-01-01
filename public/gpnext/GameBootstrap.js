@@ -1,4 +1,5 @@
 import { installAssetRevision } from "./runtime/AssetCache.js";
+import { finishBootScreen } from "./runtime/BootScreen.js";
 import { aurumHost } from "./runtime/AurumHost.js";
 import { installCocosAudio } from "./audio/CocosAudio.js";
 import { initializeGameAudio } from "./audio/GameAudioBridge.js";
@@ -274,6 +275,7 @@ async function j() {
   return true;
 }
 async function M(e2) {
+  finishBootScreen();
   console.error(`[Cocos Bootstrap] failed to start game`, e2);
   try {
     ne(e2);
@@ -436,12 +438,12 @@ async function _e() {
       e2.width = t2.width, e2.height = t2.height, await A({ importEngine: () => window.System.import(`cc`), configureEngine: async (e3) => {
         installAssetRevision(e3);
         await installCocosAudio(e3);
-        W(`cocos-engine-imported`), oe(e3), e3.game.once(e3.Game.EVENT_ENGINE_INITED, () => {
+        W(`cocos-engine-imported`), e3.game.once(e3.Game.EVENT_ENGINE_INITED, () => {
           W(`cocos-engine-ready`);
         }), e3.game.once(e3.Game.EVENT_GAME_INITED, () => {
           W(`cocos-game-initialized`, $(e3)), e3.screen.on(`window-resize`, () => $(e3));
         }), e3.director.once(e3.Director.EVENT_AFTER_SCENE_LAUNCH, () => {
-          $(e3), W(`first-scene-launched`, { sceneName: e3.director.getScene()?.name || null }), globalThis.__PVZGE_LITE_RUNTIME__ && (globalThis.__PVZGE_LITE_RUNTIME__.startup = G());
+          finishBootScreen(), $(e3), W(`first-scene-launched`, { sceneName: e3.director.getScene()?.name || null }), globalThis.__PVZGE_LITE_RUNTIME__ && (globalThis.__PVZGE_LITE_RUNTIME__.startup = G());
         });
       }, phases: { ...Z, beforeEngineInit: () => W(`cocos-game-init-start`), beforeRun: async (startupContext) => {
         await Z.beforeRun(startupContext), W(`cocos-game-init-complete`);

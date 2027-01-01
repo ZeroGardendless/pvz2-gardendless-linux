@@ -1,3 +1,9 @@
+import {GAME_VERSION} from '../launcher/GameMetadata.js';
+import {prepareNativeObjectTables} from './runtime/NativeObjectTables.js';
+import {initializeActionHotkeys} from './runtime/ActionHotkeys.js';
+import {installPvpGuard} from './runtime/PvpGuard.js';
+import {disableGameplayTrainer} from './ui/tabs/Cheats.js';
+import {c as nativeEngine} from './ui/Translations.js';
 import { installRendering } from "./runtime/Rendering.js";
 import { connectLauncherOverlay } from "./platform/Launcher.js";
 import { initWidescreen } from "./runtime/Widescreen.js";
@@ -423,28 +429,10 @@ async function it() {
     return window.open(e2, `_blank`, `noopener,noreferrer`), true;
   }
 }
-async function at(e2 = {}) {
-  let t2 = e2.manual === true;
-  if (W) return W;
-  tt({ status: `checking`, error: `` });
-  let n2 = (async () => {
-    let e3 = new AbortController(), n3 = setTimeout(() => e3.abort(), Ze);
-    try {
-      let n4 = await fetch(`${Xe}?t=${Date.now()}`, { cache: `no-store`, signal: e3.signal });
-      if (!n4.ok) throw Error(`HTTP ${n4.status}`);
-      let r2 = await n4.json(), i2 = String(r2?.version || ``).trim();
-      if (!i2) throw Error(`Missing version field`);
-      let a2 = O(i2, s) > 0;
-      return tt({ status: a2 ? `update-available` : `up-to-date`, latestVersion: i2, checkedAt: Date.now(), error: `` }), a2 ? (!Qe || t2) && (C(o(`toast.updateAvailable`, i2), ``, 5e3), Qe = true) : t2 && C(o(`toast.updateUpToDate`, s), `success`), H.info(`Update check complete: local=${s}, latest=${i2}, newer=${a2}`), G();
-    } catch (e4) {
-      let n4 = e4?.name === `AbortError` ? `timeout` : String(e4?.message || e4);
-      return tt({ status: `error`, checkedAt: Date.now(), error: n4 }), H.warn(`Update check failed: ${n4}`), t2 && C(o(`toast.updateCheckFailed`), `error`), G();
-    } finally {
-      clearTimeout(n3), W = null;
-    }
-  })();
-  return W = n2, n2;
+async function at() {
+  return { status:'disabled', reason:'Updates are managed by the Gardendless launcher.' };
 }
+
 var K = new l(`main`), ot = () => c(getSettings().overlayHotkey), st = `gp-next://menu-action`, ct = `JS modding executes third-party code without a security sandbox. Loading custom JS scripts may affect game runtime logic and save data, and may create security risks. Only obtain JS mod packages from trusted sources, and inspect script contents before enabling them.`, q = { toggleOverlay: `gpn-menu-toggle-overlay`, reloadPatches: `gpn-menu-reload-patches`, openPatchFolder: `gpn-menu-open-patch-folder`, reloadGame: `gpn-menu-reload-game`, checkUpdates: `gpn-menu-check-updates`, openGpNextGuide: `gpn-menu-open-gp-next-guide`, openDownload: `gpn-menu-open-download`, openWebsite: `gpn-menu-open-website`, openDiscord: `gpn-menu-open-discord` }, lt = ``;
 K.info(`GP-Next loading...`);
 var ut = getSettings();
@@ -452,7 +440,7 @@ w(), je().catch((e2) => K.debug(`Daily Level deep-link listener skipped: ` + e2)
 var J = D();
 connectLauncherOverlay(J);
 initWidescreen();
-J.setVersion(s), J.setHotkey(ut.overlayHotkey), J.bindUpdateActions({ onCheck: () => at({ manual: true }), onOpen: () => it() }), nt((e2) => J.setUpdateState(e2)), J.updateStatus(o(`header.status.waiting`)), at().catch((e2) => K.debug(`Startup update check skipped: ` + e2));
+J.setVersion(s), J.setHotkey(ut.overlayHotkey), J.updateStatus(o(`header.status.waiting`));
 function Y(e2) {
   e2 && (e2.editsCount > 0 ? J.updateStatusKey(`header.status.compactWithEdits`, e2.packs.length, e2.loaded.length, e2.editsCount) : J.updateStatusKey(`header.status.compact`, e2.packs.length, e2.loaded.length));
 }
@@ -584,6 +572,7 @@ var $ = `phase-2:engine-import`;
     return;
   }
   installRendering(t2);
+  initializeActionHotkeys();
   $ = `phase-2:runtime-setup`, J.updateStatus(o(`header.status.engineReady`)), ee(), X(), Me(), await A(`Frame scheduler initialization`, () => ne(t2.game, ut), { logger: K }), await A(`Scroll sensitivity initialization`, async () => (await n(() => import("./runtime/ScrollSensitivity.js").then((e3) => e3.n), __vite__mapDeps([20, 5, 4, 6, 7, 8, 9]))).install(), { logger: K }), $ = `phase-2:independent-tabs`, await xt, await Promise.all([Q(Z.find((e3) => e3.id === `tools`), async () => (await n(() => import("./ui/tabs/Tools.js"), __vite__mapDeps([21, 4, 5, 6, 7, 8, 9, 22, 1, 13, 14, 23, 24, 25, 16, 20, 10, 26, 27, 28, 29, 18]))).createToolsTab()), Q(Z.find((e3) => e3.id === `settings`), async () => (await n(() => import("./ui/tabs/Preferences.js"), __vite__mapDeps([31, 32, 1, 15, 16, 13, 4, 5, 6, 7, 8, 9, 22, 14, 23, 24, 25, 20, 10, 26, 27, 28, 29, 18, 11]))).createPreferencesTab()), Q(Z.find((e3) => e3.id === `performance`), async () => (await n(() => import("./ui/tabs/PerformanceSection.js"), __vite__mapDeps([35, 1, 13, 14, 16, 4, 5, 6, 7, 8, 9, 23, 24, 10, 26, 27, 28, 29, 18]))).createPerformanceTab())]), $ = `phase-3:core-imports`;
   let { CorePatcher: i2 } = await n(async () => {
     let { CorePatcher: e3 } = await import("./mods/Patcher.js");
@@ -598,6 +587,7 @@ var $ = `phase-2:engine-import`;
   l2 || g2.initCacheScan(), l2 || (g2.installSceneHook(), g2.installLoadHook()), $ = `phase-3:patch-load`;
   let _2 = l2 ? l2.result : await g2.loadAllPatches(), y2 = new a2(g2.getOriginalData()), b2 = await A(`GP-Next base path resolution`, () => o2(), { logger: K }), x2 = b2.ok ? b2.value : ``;
   lt = x2;
+  installPvpGuard({cc:t2,patcher:g2,engine:nativeEngine,stopTrainer:disableGameplayTrainer});
   let S2 = () => isJsModdingRuntimeEnabled(), te2 = () => isWorldMapJsonEnabled(), w2 = { getOriginalData: (e3) => {
     let t3 = g2.getOriginalData();
     return e3 ? t3?.[e3] ?? null : t3;
@@ -606,6 +596,7 @@ var $ = `phase-2:engine-import`;
       let { createJsModLoader: e4 } = await import("./mods/JsModLoader.js");
       return { createJsModLoader: e4 };
     }, __vite__mapDeps([46, 47, 5, 1, 29, 28, 13, 16, 9, 40, 48, 4, 6, 7, 8, 24, 49, 38, 50, 51, 39, 52, 25, 18])), r2 = l2?.loader || e3();
+    await prepareNativeObjectTables(t2, nativeEngine);
     return r2.notifyEngineReady({ cc: t2 }), r2;
   }, { logger: K });
   if (D2.ok) T2 = D2.value;
@@ -761,7 +752,7 @@ var $ = `phase-2:engine-import`;
     let e3 = t2.js.getClassByName(`levelController`), n2 = e3 ? t2.director.getScene()?.getComponentInChildren(e3) : null;
     n2 && n2.victory();
   } }, _toast: C, debug: { getPlantRegistry: () => g2.getPlantRegistryDebug(), getPlantLevels: () => g2.getPlantLevelSystemDebug(), getPlantLevelBadges: () => g2.getPlantLevelBadgeDebug() }, help: () => {
-    console.log(`[GP Next] ========================================`), console.log(`[GP Next] GP-Next (Gardendless Patcher Next) v` + s), console.log(`[GP Next] Game Version: 0.16.1`), console.log(`[GP Next] Client Edition: ` + re), console.log(`[GP Next] ========================================`), console.log(``), console.log(`[GP Next] UI:`), console.log(`[GP Next]   .toggle()                   - Toggle overlay panel (${ot()})`), console.log(``), console.log(`[GP Next] PATCHER:`), console.log(`[GP Next]   .init()                     - Load all patches`), console.log(`[GP Next]   .reload()                   - Reload all patches from disk`), console.log(`[GP Next]   .status()                   - Show patcher status`), console.log(`[GP Next]   .setObjectsData(Type, alias, key, val)`), console.log(`[GP Next]   .setObjectsData(Type, alias, {key: val})`), console.log(`[GP Next]   .debug.getPlantRegistry()   - Inspect dynamic plant registry`), console.log(`[GP Next]   .debug.getPlantLevels()     - Inspect plant level registry`), console.log(`[GP Next]   .debug.getPlantLevelBadges()- Inspect level badge patch status`), console.log(`[GP Next]   .mods.status()              - Show JS mod runtime status`), console.log(`[GP Next]   .mods.reload()              - Reload JS mods from current pack set`), console.log(`[GP Next]   .plantLevels.status()       - Show plant level registry status`), console.log(`[GP Next]   .plantLevels.get(base)      - Read one plant level save entry`), console.log(`[GP Next]   .plantLevels.setUnlocked(base, level)`), console.log(`[GP Next]   .plantLevels.setSelected(base, level)`), console.log(``), console.log(`[GP Next] DATA:`), console.log(`[GP Next]   .exportJson(Type, useOriginal?, autoDownload?)`), console.log(`[GP Next]   .exportLevel(levelId, autoDownload?)`), console.log(`[GP Next]   .exportLang(useOriginal?, autoDownload?)`), console.log(`[GP Next]   .restoreOriginal(Type)      - Restore one type`), console.log(`[GP Next]   .restoreAll()               - Restore all types`), console.log(`[GP Next]   .listOrigins()              - List backed up types`), console.log(`[GP Next]   .hasOrigin(Type)            - Check if backup exists`), console.log(``), console.log(`[GP Next] GAME:`), console.log(`[GP Next]   .setFrameRate(fps)          - Change frame rate`), console.log(``), console.log(`[GP Next] CHEATS:`), console.log(`[GP Next]   .cheats.setSun(value)       - Set sun count`), console.log(`[GP Next]   .cheats.addSun(value)       - Add sun (default 1000)`), console.log(`[GP Next]   .cheats.winLevel()          - Win current level`), console.log(``);
+    console.log(`[GP Next] ========================================`), console.log(`[GP Next] GP-Next (Gardendless Patcher Next) v` + s), console.log(`[GP Next] Game Version: ${GAME_VERSION}`), console.log(`[GP Next] Client Edition: ` + re), console.log(`[GP Next] ========================================`), console.log(``), console.log(`[GP Next] UI:`), console.log(`[GP Next]   .toggle()                   - Toggle overlay panel (${ot()})`), console.log(``), console.log(`[GP Next] PATCHER:`), console.log(`[GP Next]   .init()                     - Load all patches`), console.log(`[GP Next]   .reload()                   - Reload all patches from disk`), console.log(`[GP Next]   .status()                   - Show patcher status`), console.log(`[GP Next]   .setObjectsData(Type, alias, key, val)`), console.log(`[GP Next]   .setObjectsData(Type, alias, {key: val})`), console.log(`[GP Next]   .debug.getPlantRegistry()   - Inspect dynamic plant registry`), console.log(`[GP Next]   .debug.getPlantLevels()     - Inspect plant level registry`), console.log(`[GP Next]   .debug.getPlantLevelBadges()- Inspect level badge patch status`), console.log(`[GP Next]   .mods.status()              - Show JS mod runtime status`), console.log(`[GP Next]   .mods.reload()              - Reload JS mods from current pack set`), console.log(`[GP Next]   .plantLevels.status()       - Show plant level registry status`), console.log(`[GP Next]   .plantLevels.get(base)      - Read one plant level save entry`), console.log(`[GP Next]   .plantLevels.setUnlocked(base, level)`), console.log(`[GP Next]   .plantLevels.setSelected(base, level)`), console.log(``), console.log(`[GP Next] DATA:`), console.log(`[GP Next]   .exportJson(Type, useOriginal?, autoDownload?)`), console.log(`[GP Next]   .exportLevel(levelId, autoDownload?)`), console.log(`[GP Next]   .exportLang(useOriginal?, autoDownload?)`), console.log(`[GP Next]   .restoreOriginal(Type)      - Restore one type`), console.log(`[GP Next]   .restoreAll()               - Restore all types`), console.log(`[GP Next]   .listOrigins()              - List backed up types`), console.log(`[GP Next]   .hasOrigin(Type)            - Check if backup exists`), console.log(``), console.log(`[GP Next] GAME:`), console.log(`[GP Next]   .setFrameRate(fps)          - Change frame rate`), console.log(``), console.log(`[GP Next] CHEATS:`), console.log(`[GP Next]   .cheats.setSun(value)       - Set sun count`), console.log(`[GP Next]   .cheats.addSun(value)       - Add sun (default 1000)`), console.log(`[GP Next]   .cheats.winLevel()          - Win current level`), console.log(``);
     let e3 = String(x2 || ``).replace(/[\\/]+$/, ``);
     console.log(`[GP Next] Patch files: ` + e3 + `/patches`), console.log(`[GP Next] Docs: ` + pt());
   } }), window.__TAURI_INTERNALS__ && await (await n(async () => {

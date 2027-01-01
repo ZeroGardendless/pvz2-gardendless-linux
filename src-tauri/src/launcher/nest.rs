@@ -32,7 +32,7 @@ fn allowed(url: &reqwest::Url) -> bool {
 }
 fn client() -> Result<Client, String> {
     Client::builder()
-        .user_agent("Gardendless/0.16.1 GP-Next/1.5.5")
+        .user_agent("Gardendless GP-Next/1.6.4")
         .connect_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(90))
         .redirect(reqwest::redirect::Policy::custom(|next| {
@@ -136,7 +136,7 @@ pub async fn launcher_nest_catalog(
             }
             return get(
                 &client,
-                &format!("/api/catalog/projects/{id}?page=1&pageSize=20&gpNextVersion=1.5.5"),
+                &format!("/api/catalog/projects/{id}?page=1&pageSize=20&gpNextVersion=1.6.4"),
             );
         }
         if !["mod", "datapack", "level", "tool"].contains(&kind.as_str())
@@ -153,7 +153,7 @@ pub async fn launcher_nest_catalog(
             .append_pair("pageSize", "20")
             .append_pair("type", &kind)
             .append_pair("q", query.trim())
-            .append_pair("gpNextVersion", "1.5.5");
+            .append_pair("gpNextVersion", "1.6.4");
         serde_json::from_slice(&bytes(&client, url, 2 * 1024 * 1024)?).map_err(|e| e.to_string())
     })
     .await

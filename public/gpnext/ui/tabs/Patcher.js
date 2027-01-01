@@ -16,9 +16,9 @@ function T(e2) {
   return t2 ? `${t2}/gp-next` : `gp-next`;
 }
 function createOpenFolderButton() {
-  return !m || m === `(unknown)` ? null : a(n(`patcher.openDir`), async () => {
+  return !m || m === `(unknown)` ? null : a(n(`patcher.openPacks`), async () => {
     try {
-      await d(T(m));
+      await d(T(m) + "/packs");
     } catch (e2) {
       c(`${n(`common.failed`)}: ${String(e2)}`, `error`);
     }
@@ -156,6 +156,7 @@ function B(e2, t2, i2) {
   return o2.appendChild(y2), o2;
 }
 function render(e2, { includePacks = true } = {}) {
+  e2.classList.add("gp-patcher-content");
   let t2 = f?.getStatus();
   if (t2 || e2.appendChild(k(n(`patcher.engineState`), false)), t2) {
     if (includePacks) {

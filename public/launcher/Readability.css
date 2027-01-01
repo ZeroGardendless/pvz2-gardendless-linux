@@ -1,0 +1,63 @@
+/* Material palette and rounded controls retained; readable, bounded groups. */
+body { font-variant-numeric: tabular-nums; }
+.sidebar { border-inline-end: 1px solid var(--line); }
+.nav-label { font-weight: 600; font-size: 12px; color: var(--md-on-surface); }
+.nav-item { min-height: 44px; padding-block: 10px; }
+.nav-item .icon { width: 20px; height: 20px; }
+.panel, .hero { border: 1px solid var(--line); }
+.panel > h2, .section-heading h2 { font-size: 19px; line-height: 1.4; }
+.section-heading { gap: 16px; }
+.section-heading > div { min-width: 0; }
+.section-heading p { max-width: 65ch; }
+.button, .select-control, input, select { font-size: 14px; }
+.package-card h3, .nest-card h3 { line-height: 1.4; }
+@media (min-width: 1000px) { main { padding-top: 24px; } }
+@media (max-width: 480px) { .section-heading { align-items: flex-start; flex-wrap: wrap; } }
+/* Connected Material theme choices, with explicit icon/selection/focus states. */
+.appearance-controls .segmented { display:flex; flex-wrap:nowrap; gap:0; width:fit-content; max-width:100%; }
+.appearance-controls .segmented label { flex:1; min-width:0; }
+.appearance-controls .segmented .theme-option { display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:10px 16px; }
+.theme-option strong { font-size:14px; font-weight:500; }
+.theme-option .icon { width:20px; height:20px; flex:none; }
+.theme-option .theme-selected { width:16px; opacity:0; }
+.segmented input:checked + .theme-option { background:var(--md-secondary-container); color:var(--md-on-secondary-container); }
+.segmented input:checked + .theme-option .theme-selected { opacity:1; }
+.segmented input:focus-visible + .theme-option { outline:3px solid var(--md-primary); outline-offset:3px; z-index:1; position:relative; }
+.button,.select-control,.icon-button { min-height:40px; }
+.button .icon,.select-control .icon { width:20px; height:20px; flex:none; }
+.panel,.package-card,.nest-card { transition:background-color 160ms var(--motion),border-color 160ms var(--motion); }
+.field { gap:8px; }
+.field > small,.field > .muted { line-height:1.55; }
+.dialog-body,.dialog-content { min-width:0; }
+@media (max-width:480px) { .appearance-controls .segmented {width:100%;} .appearance-controls .segmented .theme-option {gap:6px;padding:10px 8px;} }
+@media (prefers-reduced-motion:reduce) { .panel,.package-card,.nest-card,.button,.select-control {transition:none;} }
+
+/* Selection is an accent edge, rather than three competing green fills. */
+.version-row { border:1px solid transparent; }
+.version-row.selected { background:var(--md-surface-container-high); border-color:var(--md-outline-variant); box-shadow:inset 3px 0 var(--md-primary); }
+.version-row .version-icon { background:var(--md-surface-container-highest); color:var(--md-primary); }
+.version-row .badge { background:transparent; color:var(--md-on-surface-variant); }
+.version-select { min-width:0; }
+.version-select > span:last-child { min-width:0; overflow-wrap:anywhere; }
+.aurum-launch-control { width:114px; }
+.aurum-caption { min-width:0; flex:1; }
+.aurum-caption small { display:block; min-height:2.6em; line-height:1.3; overflow-wrap:anywhere; }
+
+.appearance-controls .segmented {width:100%;max-width:440px;}
+.appearance-controls .segmented label {flex:1 1 0;}
+.appearance-controls .segmented .theme-option {gap:8px;padding:10px 12px;}
+.theme-option strong {white-space:nowrap;flex-shrink:0;}
+.theme-option .theme-selected {display:none;}
+.segmented input:checked + .theme-option .theme-selected {display:block;}
+@media (max-width:480px) {.appearance-controls .segmented .theme-option {gap:6px;padding:10px 8px;}.theme-option .theme-selected {display:none!important;}}
+
+/* Control icons keep a fixed box; illustration spacing belongs to artwork only. */
+.button > .icon,.select-control > .icon,.icon-button > .icon {
+  display:block;width:20px;height:20px;min-width:20px;flex:0 0 20px;margin:0;padding:0;
+}
+.button {border-radius:24px;}
+.icon-button {border-radius:50%;aspect-ratio:1;align-self:center;}
+.button:focus-visible,.nav-item:focus-visible,.icon-button:focus-visible {
+  outline:2px solid var(--md-primary);outline-offset:3px;
+}
+.version-row.selected {box-shadow:none;border-color:var(--md-primary);}

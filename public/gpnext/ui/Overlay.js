@@ -1,3 +1,4 @@
+import {iconElement} from '../../ui/Icons.js';
 import { installOverlayPolish, installOverlayControls, closeOverlayControls } from "./Polish.js";
 import { t as e } from "../core/Logger.js";
 import { s as t, d as n, u as r, l as i, o } from "../runtime/TrainerShortcuts.js";
@@ -1954,12 +1955,33 @@ const uiRefreshCss = `
     #gp-overlay .gp-btn, #gp-overlay .gp-tab, .gp-command-backdrop, .gp-command-dialog { transition: none !important; animation: none !important; }
 }
 `;
+const readabilityCss = `
+#gp-overlay .gp-preferences-heading { font-size: 15px; line-height: 1.5; margin: 20px 0 10px; color: #dce8f8; }
+#gp-overlay .gp-preferences-heading:first-child { margin-top: 0; }
+#gp-overlay { --gp-ui-muted: #b6c4d6; line-height: 1.5; }
+#gp-overlay .gp-text-muted, #gp-overlay .gp-desc { color: var(--gp-ui-muted); }
+#gp-overlay button:disabled { opacity: .62; cursor: default; }
+#gp-overlay input::placeholder, #gp-overlay textarea::placeholder { color: #a9b8cb; opacity: 1; }
+#gp-overlay button, #gp-overlay input, #gp-overlay select { font: inherit; }
+#gp-overlay button:focus-visible, #gp-overlay input:focus-visible, #gp-overlay select:focus-visible {
+  outline: 2px solid rgb(var(--gp-accent-rgb,74,158,255)); outline-offset: 3px;
+}
+#gp-overlay svg { flex-shrink: 0; vertical-align: middle; }
+#gp-overlay .gp-logo { text-shadow: none; }
+#gp-overlay ::selection { background: #315b87; color: #fff; }
+@media (max-width: 480px) {
+ #gp-overlay { max-width: 100vw; min-width: 0; }
+ #gp-overlay .gp-content { padding: 12px; }
+ #gp-overlay .gp-list-item { min-width: 0; overflow-wrap: anywhere; }
+}
+`;
 function injectOverlayStyles() {
   const base = document.createElement("style");
   base.textContent = componentStyles;
   document.head.appendChild(base);
   let e2 = document.createElement(`style`);
-  e2.id = `gp-next-styles`, e2.textContent = te + te2 + uiRefreshCss, document.head.appendChild(e2);
+  e2.id = `gp-next-styles`, e2.textContent = te + te2 + uiRefreshCss + readabilityCss, document.head.appendChild(e2);
+  if(typeof document!=='undefined'&&!document.getElementById('gp-refinements')){const sheet=document.createElement('link');sheet.id='gp-refinements';sheet.rel='stylesheet';sheet.href=new URL('./Refinements.css',import.meta.url).href;document.head.append(sheet);}
 }
 function buildOverlayDom() {
   p = document.createElement(`div`), p.id = `gp-overlay`, p.hidden = true, p.inert = true, p.setAttribute(`aria-hidden`, `true`);
@@ -1974,26 +1996,56 @@ function buildOverlayDom() {
   t2.insertBefore(_gpi, t2.firstChild);
   const _rsz = document.createElement(`div`);
   _rsz.className = `gp-overlay-resizer`;
-  let _rszOn = false, _rszX = 0, _rszW = 0;
-  _rsz.addEventListener(`pointerdown`, (e3) => {
-    _rszOn = true, _rszX = e3.clientX, _rszW = p.getBoundingClientRect().width, p.classList.add(`gp-resizing`), _rsz.setPointerCapture?.(e3.pointerId), e3.preventDefault(), e3.stopPropagation();
+  _rsz.tabIndex = 0;
+  _rsz.setAttribute('role', 'separator');
+  _rsz.setAttribute('aria-orientation', 'vertical');
+  _rsz.setAttribute('aria-label', 'Resize GP-Next panel');
+  _rsz.setAttribute('aria-controls', 'gp-overlay');
+  const widthKey = 'gardendless-gpnext-width';
+  const setWidth = (width, remember = false) => {
+    const maximum = Math.max(1, innerWidth);
+    const minimum = Math.min(320, maximum);
+    const next = Math.round(Math.min(maximum, Math.max(minimum, width)));
+    p.style.width = `${next}px`;
+    _rsz.setAttribute('aria-valuemin', String(minimum));
+    _rsz.setAttribute('aria-valuemax', String(maximum));
+    _rsz.setAttribute('aria-valuenow', String(next));
+    if (remember) try { localStorage.setItem(widthKey, String(next)); } catch {}
+  };
+  try {
+    const saved = Number(localStorage.getItem(widthKey));
+    if (Number.isFinite(saved) && saved > 0) setWidth(saved);
+  } catch {}
+  let drag = null;
+  _rsz.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    drag = {x:event.clientX, width:p.getBoundingClientRect().width};
+    p.classList.add('gp-resizing');
+    _rsz.setPointerCapture(event.pointerId);
+    event.preventDefault();
   });
-  _rsz.addEventListener(`pointermove`, (e3) => {
-    if (!_rszOn) return;
-    let t3 = Math.min(Math.max(_rszW + e3.clientX - _rszX, 480), Math.max(480, innerWidth - 16));
-    p.style.width = `${t3}px`;
-    try {
-      window._gpNextUIState = window._gpNextUIState || {}, window._gpNextUIState.overlayWidth = t3;
-    } catch {
-    }
+  _rsz.addEventListener('pointermove', event => {
+    if (drag) setWidth(drag.width + event.clientX - drag.x);
   });
-  _rsz.addEventListener(`pointerup`, () => {
-    if (!_rszOn) return;
-    _rszOn = false, p.classList.remove(`gp-resizing`);
-    try {
-      window._gpNextUIState = window._gpNextUIState || {}, window._gpNextUIState.overlayWidth = p.getBoundingClientRect().width;
-    } catch {
-    }
+  const stopResize = () => {
+    if (!drag) return;
+    drag = null;
+    p.classList.remove('gp-resizing');
+    setWidth(parseFloat(p.style.width), true);
+  };
+  _rsz.addEventListener('pointerup', stopResize);
+  _rsz.addEventListener('pointercancel', stopResize);
+  _rsz.addEventListener('lostpointercapture', stopResize);
+  _rsz.addEventListener('keydown', event => {
+    const width = p.getBoundingClientRect().width;
+    const increment = event.shiftKey ? 80 : 20;
+    const next = {ArrowLeft:width-increment, ArrowRight:width+increment, Home:320, End:innerWidth}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setWidth(next, true);
+  });
+  window.addEventListener('resize', () => {
+    if (p.style.width) setWidth(parseFloat(p.style.width));
   });
   p.appendChild(_rsz);
   ;
@@ -2122,16 +2174,7 @@ function renderFooter() {
   b.innerHTML = ``;
   let e2 = document.createElement(`span`);
   e2.className = `gp-footer-version`, e2.textContent = s(`footer.version`, T || `?`), b.appendChild(e2);
-  let t2 = document.createElement(`div`);
-  t2.className = `gp-footer-right`;
-  let n2 = document.createElement(`button`);
-  n2.type = `button`, n2.className = `gp-footer-update`, n2.disabled = E.status !== `update-available`, E.status === `update-available` ? (n2.classList.add(`gp-footer-update-hot`), n2.textContent = s(`footer.updateAvailable`, E.latestVersion || `?`), n2.title = s(`footer.openDownload`), n2.addEventListener(`click`, () => {
-    D.onOpen && D.onOpen();
-  })) : E.status === `checking` ? n2.textContent = s(`footer.updateChecking`) : E.status === `up-to-date` ? n2.textContent = s(`footer.upToDate`) : E.status === `error` ? (n2.textContent = s(`footer.updateCheckFailed`), n2.title = E.error || s(`footer.updateCheckFailed`)) : n2.textContent = s(`footer.updateIdle`), t2.appendChild(n2);
-  let r2 = document.createElement(`button`);
-  r2.type = `button`, r2.className = `gp-footer-refresh`, r2.appendChild(l(`M20 7v5h-5M20 12a8 8 0 1 0-2.4 5.7`)), r2.setAttribute(`aria-label`, s(`footer.checkNow`)), r2.title = s(`footer.checkNow`), E.status === `checking` && (r2.disabled = true, r2.classList.add(`gp-spinning`)), r2.addEventListener(`click`, () => {
-    D.onCheck && D.onCheck();
-  }), t2.appendChild(r2), b.appendChild(t2);
+
 }
 function bindOverlayKeyboardShortcuts() {
   document.addEventListener(`keydown`, (e2) => {
@@ -2165,7 +2208,7 @@ function renderTabButtons() {
   closeTabPicker(), m.setAttribute(`aria-label`, s(`header.tabs`)), g.setAttribute(`aria-label`, s(`header.moreTabs`)), _.setAttribute(`aria-label`, s(`header.moreTabs`)), m.innerHTML = ``;
   for (let e2 of k) {
     let t2 = document.createElement(`button`);
-    t2.type = `button`, t2.className = `gp-tab` + (e2.id === A ? ` gp-tab-active` : ``), t2.textContent = s(e2.labelKey), t2.dataset.tabId = e2.id, t2.id = `gp-tab-${e2.id}`, t2.setAttribute(`role`, `tab`), t2.setAttribute(`aria-controls`, `gp-content`), t2.setAttribute(`aria-selected`, String(e2.id === A)), t2.tabIndex = e2.id === A ? 0 : -1, t2.addEventListener(`click`, () => switchTab(e2.id)), m.appendChild(t2);
+    t2.type = `button`, t2.className = `gp-tab` + (e2.id === A ? ` gp-tab-active` : ``), t2.textContent = s(e2.labelKey), t2.dataset.tabId = e2.id, t2.id = `gp-tab-${e2.id}`, t2.setAttribute(`role`, `tab`), t2.setAttribute(`aria-controls`, `gp-content`), t2.setAttribute(`aria-selected`, String(e2.id === A)), t2.tabIndex = e2.id === A ? 0 : -1, t2.addEventListener(`click`, () => switchTab(e2.id)), t2.prepend(iconElement(({patcher:"puzzle",data:"database",tools:"tool",settings:"settings",performance:"activity",log:"logs",about:"info"})[e2.id]||"grid","gp-icon")), m.appendChild(t2);
   }
   updateTabOverflowMenu(), scrollSelectedTabIntoView();
 }
@@ -2312,3 +2355,5 @@ export {
   showOverlay,
   hideOverlay as t
 };
+
+

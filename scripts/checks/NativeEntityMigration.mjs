@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {migrateNativeEntityReferences,migrateStoredEntityReferences} from '../../public/gpnext/mods/NativeEntityMigration.js';
+const old=[{id:'pack:a',kind:'plant',engineId:235,codename:'custom-a'},{id:'pack:b',kind:'plant',engineId:236,codename:'custom-b'}];
+const next=old.map(e=>({...e,engineId:e.engineId+1}));
+const raw=JSON.stringify([{plantProps:{235:{progress:1},236:{progress:2},'custom-a':{level:7}},obtainedPlants:[{plantID:235}],plants:[235,'236','custom-a'],zengarden:{plantsInMain:[{ID:236}],plantInCart:{ID:235}},coins:235,unknown:{id:235},levels:[235]}]);
+const result=migrateNativeEntityReferences(raw,old,next),p=JSON.parse(result.raw)[0];
+assert.deepEqual(p.plantProps,{236:{progress:1},237:{progress:2},'custom-a':{level:7}});
+assert.deepEqual(p.plants,[236,'237','custom-a']);assert.equal(p.obtainedPlants[0].plantID,236);
+assert.equal(p.zengarden.plantsInMain[0].ID,237);assert.equal(p.zengarden.plantInCart.ID,236);
+assert.equal(p.coins,235);assert.equal(p.unknown.id,235);assert.deepEqual(p.levels,[235]);
+const map=new Map([['save',raw]]),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+migrateStoredEntityReferences(storage,'save',old,next);const once=storage.getItem('save');migrateStoredEntityReferences(storage,'save',old,next);assert.equal(storage.getItem('save'),once,'Retry cannot migrate twice');
+storage.setItem('save',raw);migrateStoredEntityReferences(storage,'save',old,next);assert.equal(storage.getItem('save'),once,'Restored source is migrated once');
+assert.equal(migrateNativeEntityReferences(raw,old,old).raw,raw);
+console.log('Native entity migration preserves codenames/unknown fields, remaps explicit numeric plant references and safely handles retry/restore.');

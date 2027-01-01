@@ -91,7 +91,8 @@ if (process.env.GARDENDLESS_TEST_PROFILE) {
    else if(entry.isFile())files.set(name,readFileSync(pathModule.join(root,name)));
   }
  }
- copyInstalled('gp-next/installed');
+ if(readdirSync(pathModule.join(root,'gp-next')).includes('installed'))copyInstalled('gp-next/installed');
+ if(readdirSync(pathModule.join(root,'gp-next')).includes('packs'))copyInstalled('gp-next/packs');
  files.set('gp-next/packs/readonly-public-test.zip',readFileSync(process.env.GARDENDLESS_TEST_ZIP));
  const result=await prepareLocalInstall(profile,'readonly-public-test.zip');
  assert.ok(result.preview.name);
@@ -113,4 +114,33 @@ if (process.env.GARDENDLESS_TEST_EXPORT) {
  for(const name of dirs)mkdirSync(pathModule.join(output,name),{recursive:true});
  for(const [name,bytes] of files){const target=pathModule.join(output,name);mkdirSync(pathModule.dirname(target),{recursive:true});writeFileSync(target,bytes);}
  console.log('Exported isolated native Aurum fixture:',output);
+}
+
+// Removal edits desired selection and moves the original source to a reversible
+// backup. The immutable active ledger and unrelated user files remain untouched.
+const {removePackage}=await import('../../public/launcher/Gpnext.js');
+const removalBefore=JSON.parse(files.get('gp-next/configuration-state.json'));
+const removalTarget=removalBefore.desired.mods.find(mod=>mod.id==='fixture.mod');
+if(removalTarget){
+ const dependent=removalBefore.desired.mods.find(mod=>mod.id!=='fixture.mod');
+ if(dependent){
+  const lookup=JSON.parse(new TextDecoder().decode(files.get('gp-next/packs/.gpn-index.json')));
+  const file=lookup.entries[dependent.contentDigest]+'/pack.json';
+  const original=files.get(file);const meta=JSON.parse(typeof original==='string'?original:new TextDecoder().decode(original));
+  files.set(file,JSON.stringify({...meta,depends:['fixture.mod']}));
+  await setPackageEnabled({...profile,applySettings:true,jsModding:true},dependent.id,true);
+  await assert.rejects(removePackage(profile,'fixture.mod'),/Package changed in Packs/);
+  assert(JSON.parse(files.get('gp-next/configuration-state.json')).desired.mods.some(mod=>mod.id==='fixture.mod'));
+  files.set(file,original);
+ }
+ const active=JSON.stringify(removalBefore.active);
+ files.set('unrelated-save.json','preserve');
+ const removed=await removePackage(profile,'fixture.mod');
+ const after=JSON.parse(files.get('gp-next/configuration-state.json'));
+ assert(!after.desired.mods.some(mod=>mod.id==='fixture.mod'));
+ assert.equal(JSON.stringify(after.active),active);
+ assert.equal(files.get('unrelated-save.json'),'preserve');
+ assert(files.has(removed.backup+'/configuration-state.json'));
+ if(removalTarget.sourceKey)assert(!files.has(removalTarget.sourceKey));
+ console.log('PASS: launcher mod removal is reversible and preserves active ledger and saves.');
 }

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {matchesModFilter as match} from '../../public/gpnext/ui/ModFilter.js';
+const active={id:'example.mod',runtimeNamespace:'example',fallbackName:'Example Plant Pack',enabled:true,contentDigest:'old'};
+assert.equal(match(active,active,'pLaNt','enabled'),true);
+assert.equal(match(active,active,'example.mod','all'),true);
+assert.equal(match(active,active,'','pending'),false);
+assert.equal(match({...active,contentDigest:'new'},active,'','pending'),true);
+assert.equal(match({...active,enabled:false},active,'','pending'),true);
+assert.equal(match(active,null,'','pending'),true);
+assert.equal(match(active,active,'','disabled'),false);
+assert.equal(match(active,active,'missing','all'),false);
+console.log('Mod filters preserve records and distinguish enabled, disabled, new, updated and pending selections.');

@@ -33,18 +33,25 @@ function apply() {
         else document.documentElement.style.removeProperty(name);
     }
 }
-export async function refreshCaelestiaScheme() {
-    if (!isDesktop) return false;
-    try {
-        const value = await invoke('launcher_caelestia_scheme');
-        const next = validCaelestiaScheme(value) ? value : null;
-        if (JSON.stringify(next) !== JSON.stringify(scheme)) { scheme = next; apply(); }
-        return Boolean(next);
-    } catch { return false; }
+let schemeRequest = null, schemeTimer = null;
+export function refreshCaelestiaScheme() {
+    if (!isDesktop) return Promise.resolve(false);
+    if (schemeRequest) return schemeRequest;
+    schemeRequest = (async () => {
+        try {
+            const value = await invoke('launcher_caelestia_scheme');
+            const next = validCaelestiaScheme(value) ? value : null;
+            if (JSON.stringify(next) !== JSON.stringify(scheme)) { scheme = next; apply(); }
+            return Boolean(next);
+        } catch { return false; }
+        finally { schemeRequest = null; }
+    })();
+    return schemeRequest;
 }
 export function startCaelestiaSync() {
-    refreshCaelestiaScheme();
-    setInterval(() => { if (preferences.palette === 'caelestia' && !document.hidden) refreshCaelestiaScheme(); }, 5000);
+    if (schemeTimer !== null) return;
+    if (preferences.palette === 'caelestia') refreshCaelestiaScheme();
+    schemeTimer = setInterval(() => { if (preferences.palette === 'caelestia' && !document.hidden) refreshCaelestiaScheme(); }, 5000);
 }
 export function getAppearance() { return {...preferences}; }
 export function setAppearance(key, value) {

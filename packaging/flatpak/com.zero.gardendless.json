@@ -9,6 +9,8 @@
   "command": "gardendless",
   "finish-args": [
     "--filesystem=~/.local/state/caelestia:ro",
+    "--filesystem=xdg-download",
+    "--filesystem=xdg-documents",
     "--socket=wayland",
     "--socket=x11",
     "--socket=pulseaudio",

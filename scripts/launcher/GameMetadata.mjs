@@ -24,7 +24,7 @@ if (!version) {
   // 0.16.15 moved the version out of the packed Links asset into app-info.json.
   const game = await readFile('public/assets/main/index.js', 'utf8');
   assert.ok(game.includes('getVersionInfo'), 'Game has no supported version metadata reference.');
-  const platform = await readFile('public/game-platform.js', 'utf8');
+  const platform = await readFile('public/desktop/Platform.js', 'utf8');
   assert.ok(platform.includes('app-info.json'), 'Platform does not reference official version metadata.');
   const info = JSON.parse(await readFile('public/app-info.json', 'utf8'));
   assert.match(info.Version, /^\d+\.\d+(?:\.\d+)*(?:[-+][\w.-]+)?$/, 'Invalid official app-info version');

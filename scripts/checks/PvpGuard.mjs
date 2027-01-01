@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+const host=new EventTarget();host.alert=message=>{throw Error(message);};globalThis.window=host;
+const guard=await import('../../public/gpnext/runtime/PvpGuard.js');
+let scene={name:'mainScene'},afterScene,stopped=0,unsafe=false;
+const data={newField:true,damage:100};
+const patcher={getStatus:()=>({packs:unsafe?[{meta:{uuid:'gameplay.mod',name:'Gameplay mod'}}]:[{meta:{uuid:'gardendless.aurum'}}]}),getOriginalData:()=>({PlantProps:{damage:20}})};
+const cc={Director:{EVENT_AFTER_SCENE_LAUNCH:'scene'},game:{pause(){}},director:{getScene:()=>scene,on:(_,fn)=>afterScene=fn,loadScene:name=>(scene={name},true)}};
+guard.installPvpGuard({cc,patcher,engine:{getJsonAssets:()=>[{_name:'PlantProps',json:data}]},stopTrainer:()=>stopped++});
+guard.invokePvpGuard();assert.equal(stopped,1);assert.deepEqual(data,{damage:20});assert(guard.isPvpProtected());assert.throws(guard.assertGameplayEditsAllowed,/disabled during PvP/);
+guard.invokePvpGuard();assert.equal(stopped,1,'Idempotent online API calls');
+scene={name:'mainScene'};afterScene();assert.deepEqual(data,{damage:100,newField:true});assert(!guard.isPvpProtected());
+unsafe=true;assert.throws(guard.invokePvpGuard,/Gameplay mod/);assert(!guard.isPvpProtected());assert.deepEqual(data,{damage:100,newField:true});
+assert.equal(guard.unsafePvpPackages([{id:'unknown',enabled:false}]).length,0);
+console.log('PASS: PvP restores native combat JSON, stops trainer, blocks edits and unknown packs, restores local edits on exit, and remains idempotent.');

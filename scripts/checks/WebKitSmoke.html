@@ -90,7 +90,7 @@ try {
   isolated.setItem('test-save-marker','temporary');
   assert(permanent.getItem('test-save-marker')==='retained', 'recovery cannot overwrite real storage');
   Object.defineProperty(window,'localStorage',{value:permanent,configurable:true});
-  const engine = await (await fetch('/cocos-js/_virtual_cc-9deb4621.js')).text();
+  const engine = await (await fetch('/cocos-js/_virtual_cc-937a2166.js')).text();
   const start = engine.indexOf('DD=function'), end = engine.indexOf(',BD=',start);
   const Pacer = new Function('n', `return (${engine.slice(start+3,end)})`)((type, properties) => {
     for(const {key,...descriptor} of properties) Object.defineProperty(type.prototype,key,{...descriptor,configurable:true});

@@ -1,0 +1,69 @@
+#gp-overlay .gp-section-body { display:flex; flex-direction:column; gap:12px; }
+#gp-overlay .gp-section-title { margin:0 0 12px; line-height:1.45; }
+#gp-overlay .gp-preferences-heading { margin:24px 0 12px; }
+#gp-overlay .gp-content > .gp-preferences-heading:first-child {margin-top:0;}
+#gp-overlay .gp-btn-row { display:flex;flex-wrap:wrap;gap:8px; }
+#gp-overlay .gp-toggle-wrap { align-items:center;gap:16px;padding:8px 0; }
+#gp-overlay .gp-toggle-label { min-width:0;line-height:1.5; }
+#gp-overlay .gp-hint {margin:4px 0 12px;line-height:1.6;overflow-wrap:anywhere;}
+#gp-overlay .gp-visual-toggle {display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;line-height:1.5;}
+#gp-overlay .gp-visual-toggle input {width:20px;height:20px;accent-color:var(--gp-accent,#4a9eff);flex:none;}
+#gp-overlay .icon {width:20px;height:20px;flex:none;}
+#gp-overlay .gp-header {background:rgba(13,28,51,.98);}
+@media (max-width:480px) {#gp-overlay {min-width:0!important;max-width:100vw;}#gp-overlay .gp-content {padding:16px!important;}}
+#gp-overlay .gp-theme-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+#gp-overlay .gp-theme-choices {display:flex;gap:0;}
+#gp-overlay .gp-theme-choices .gp-btn {border-radius:0;display:flex;align-items:center;gap:8px;min-height:40px;}
+#gp-overlay .gp-theme-choices .gp-btn:first-child {border-radius:20px 0 0 20px;}
+#gp-overlay .gp-theme-choices .gp-btn:last-child {border-radius:0 20px 20px 0;}
+#gp-overlay .gp-theme-choices .gp-btn[aria-checked=true] {background:var(--gp-accent,#4a9eff);color:#071325;}
+
+#gp-overlay {min-width: min(320px,100vw); max-width:100vw;}
+#gp-overlay .gp-tab,#gp-overlay .gp-btn,#gp-overlay .gp-footer-refresh {display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+#gp-overlay .gp-tab {flex-wrap:nowrap;white-space:nowrap;flex-shrink:0;}
+#gp-overlay .gp-tab > svg,#gp-overlay .gp-btn > svg {display:block;width:18px;height:18px;flex:0 0 18px;}
+#gp-overlay .gp-section-title {display:flex;align-items:center;gap:8px;text-align:left;}
+#gp-overlay .gp-overlay-resizer {right:0;width:12px;touch-action:none;}
+#gp-overlay .gp-overlay-resizer:focus-visible {outline:2px solid var(--gp-accent);outline-offset:-3px;}
+:root[data-gp-theme=light] #gp-overlay {--gp-panel-rgb:240,245,252;--gp-surface-rgb:229,237,248;--gp-raised-rgb:218,229,243;--gp-control-rgb:255,255,255;--gp-ui-muted:#405068;--gp-ui-border:rgba(45,65,90,.22);color:#192331;background:#f0f5fc!important;}
+:root[data-gp-theme=light] #gp-overlay .gp-header {background:#dce9fa;color:#192331;}
+:root[data-gp-theme=light] #gp-overlay .gp-preferences-heading {color:#233b58;}
+:root[data-gp-theme=light] #gp-overlay input::placeholder,:root[data-gp-theme=light] #gp-overlay textarea::placeholder {color:#54647a;}
+
+:root[data-gp-theme=light] #gp-overlay .gp-tab,:root[data-gp-theme=light] #gp-overlay .gp-command-trigger,:root[data-gp-theme=light] #gp-overlay .gp-close-btn {color:#405068;}
+:root[data-gp-theme=light] #gp-overlay .gp-tab.gp-tab-active {color:#164d8b;}
+
+/* Adjacent cards always have a visible gutter, including nested mod groups. */
+#gp-overlay .gp-section + .gp-section {margin-top:16px;}
+#gp-overlay .gp-section-body {row-gap:12px;}
+#gp-overlay .gp-pack-card {margin:0;}
+#gp-overlay .gp-mod-selection-row .gp-mod-info {min-width:0;text-align:start;}
+#gp-overlay .gp-mod-selection-row .gp-mod-name {display:flex;justify-content:flex-start;text-align:start;width:100%;padding-inline:0;}
+#gp-overlay .gp-data-grid,#gp-overlay .gp-tools-grid,#gp-overlay .gp-about-features {gap:12px;}
+#gp-overlay .gp-section.gp-collapsed > .gp-section-body {display:none;}
+#gp-overlay .gp-shortcut-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,auto) 40px;align-items:center;gap:12px;padding:8px 0;}
+#gp-overlay .gp-shortcut-row > span {min-width:0;overflow-wrap:anywhere;}
+#gp-overlay .gp-shortcut-row .gp-btn {min-height:40px;}
+#gp-overlay .gp-shortcut-row .gp-btn:last-child {width:40px;padding:8px;}
+#gp-overlay .gp-drop-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 16px;}
+@media (max-width:480px) {#gp-overlay .gp-shortcut-row {grid-template-columns:minmax(0,1fr) 100px 36px;gap:8px;}}
+
+#gp-overlay .gp-patcher-content {display:flex;flex-direction:column;gap:12px;}
+
+/* Shared controls retain the classic blue shape and a consistent icon baseline. */
+#gp-overlay .gp-btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;font-size:13px;line-height:1.4;}
+#gp-overlay .gp-btn > svg,#gp-overlay .gp-tab > svg,#gp-overlay .gp-icon {width:18px;height:18px;min-width:18px;flex:0 0 18px;display:block;margin:0;}
+#gp-overlay .gp-input,#gp-overlay select,#gp-overlay textarea {border-radius:8px;}
+#gp-overlay .gp-btn:hover {box-shadow:none;}
+#gp-overlay .gp-log-entry-message {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;}
+
+/* Long logs retain their data while offscreen rows skip layout and paint. */
+#gp-overlay .gp-log-entry {content-visibility:auto;contain-intrinsic-size:auto 92px;}
+#gp-overlay .gp-toggle-wrap {display:flex;justify-content:space-between;align-items:center;gap:16px;}
+#gp-overlay .gp-toggle {flex:none;}
+#gp-overlay .gp-toggle-label small {display:inline-block;margin-top:4px;line-height:1.5;}
+#gp-overlay .gp-mod-filter-bar {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:8px 16px;}
+#gp-overlay .gp-mod-filter-bar > input {flex:1 1 200px;min-width:0;}
+#gp-overlay .gp-mod-filter-bar > .select-control {width:auto;min-width:140px;}
+#gp-overlay .gp-mod-enable-choice {display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;white-space:nowrap;}
+#gp-overlay .gp-mod-selection-row [hidden] {display:none!important;}

@@ -1,3 +1,4 @@
+import {actionLabel as titleCaseAction} from '../ui/Labels.js';
 import { invoke, isDesktop, escapeHtml as esc } from './Store.js';
 import { renderProgress, validateProgress, newPlayer, newPlant, newEndless, prepareCollection, setProgressValue, setPlantUnlocked, unlockAllPlants, completeLevels, setLevelProgress, WORLDS, TUTORIALS } from './SaveProgress.js';
 import { DEFAULT_KEYBINDS, KEY_CODES } from './EditorsData.js';
@@ -112,7 +113,7 @@ export function sharedBindings(bindings) {
 function emptyDraft() {
     return { sourceId: '', revision: '', players: null, settings: null, original: null, playerIndex: 0, dirty: false, rawDirty: false, raw: '', query: '', group: 'All', importing: '', status: '' };
 }
-const button = (action, label, style = 'secondary', attrs = '') => `<button type="button" class="button ${style}" data-editor-action="${action}" ${attrs}>${label}</button>`;
+const button = (action, label, style = 'secondary', attrs = '') => `<button type="button" class="button ${style}" data-editor-action="${action}" ${attrs}>${titleCaseAction(label)}</button>`;
 
 /** A scoped editor with persistent per-profile drafts; it never writes until Apply is pressed. */
 export function mountEditors(container, { profileId = 'default', profileName = 'Existing save', notify = () => {}, mode = 'save' } = {}) {
@@ -137,7 +138,7 @@ export function mountEditors(container, { profileId = 'default', profileName = '
         container.innerHTML = `<div class="editors" aria-busy="${busy}">
             <section class="panel editor-source"><div class="editor-heading"><div><h2>${isSave ? 'Player saves' : 'Game keybindings'}</h2><p class="muted">Profile: <strong>${esc(profileName)}</strong> · Close the game before loading or applying local changes.</p></div><span class="badge ${dirty() ? '' : 'green'}">${dirty() ? 'Unsaved changes' : available ? 'Ready' : 'No file loaded'}</span></div>
             ${!isDesktop ? '<p class="editor-hint">Browser preview: local saves are available in the desktop launcher. You can still import, edit, and export JSON here.</p>' : listing.message ? `<p class="editor-hint">${esc(listing.message)}</p>` : ''}
-            <div class="editor-toolbar"><label class="field editor-source-choice">Local save source<select data-editor-source ${!sources.length || busy || dirty() ? 'disabled' : ''}><option value="">Choose a local save…</option>${sourceOptions}</select></label>${button('load', 'Load local save', 'secondary', `${!isDesktop || !state.sourceId || busy || dirty() ? 'disabled' : ''}`)}${button('refresh', 'Find saves', 'quiet', `${!isDesktop || busy ? 'disabled' : ''}`)}${button('import', 'Import JSON', 'secondary', busy ? 'disabled' : '')}${isSave && available ? button('clear-draft', 'Clear editor', 'quiet', busy ? 'disabled' : '') : ''}<input data-editor-file type="file" accept=".json,application/json" hidden></div>
+            <div class="editor-toolbar"><label class="field editor-source-choice">Local save source<select data-editor-source ${!sources.length || busy || dirty() ? 'disabled' : ''}><option value="">Choose a local save…</option>${sourceOptions}</select></label>${button('load', isSave ? 'Load Existing Save' : 'Load Existing Keybinds', 'secondary', `${!isDesktop || !state.sourceId || busy || dirty() ? 'disabled' : ''}`)}${button('refresh', 'Find saves', 'quiet', `${!isDesktop || busy ? 'disabled' : ''}`)}${button('import', 'Import JSON', 'secondary', busy ? 'disabled' : '')}${isSave && available ? button('clear-draft', 'Clear editor', 'quiet', busy ? 'disabled' : '') : ''}<input data-editor-file type="file" accept=".json,application/json" hidden></div>
             ${source() ? `<p class="editor-location">${esc(source().path)}</p>` : ''}
             ${state.importing ? `<p class="editor-hint">Imported <strong>${esc(state.importing)}</strong>. ${state.sourceId ? 'Apply will update the loaded local save.' : 'Export your edits, or revert and load a local save before importing to apply it.'}</p>` : ''}
             ${error ? `<p class="editor-error" role="alert">${esc(error)}</p>` : ''}<p class="editor-status" role="status">${esc(state.status)}</p></section>
@@ -197,7 +198,9 @@ export function mountEditors(container, { profileId = 'default', profileName = '
         listing = await invoke('launcher_save_sources', { profileId });
         if (!state.sourceId) {
             const options = listing.sources.filter(item => isSave ? item.hasPlayers : item.hasSettings);
-            if (options.length === 1) state.sourceId = options[0].id;
+            const native = options.filter(item => /(?:^|[/\\])tauri_localhost_0\.localstorage$/.test(item.path));
+            if (native.length === 1) state.sourceId = native[0].id;
+            else if (options.length === 1) state.sourceId = options[0].id;
         }
     }
 
@@ -401,7 +404,14 @@ export function mountEditors(container, { profileId = 'default', profileName = '
     container.addEventListener('keydown', keydown);
     window.addEventListener('beforeunload', unload);
     render();
-    run(refresh);
+    run(async () => {
+        await refresh();
+        if (!active || !state.sourceId || dirty()) return;
+        const snapshot = await invoke('launcher_save_read', { profileId, sourceId: state.sourceId });
+        if (!active || dirty()) return;
+        acceptSnapshot(snapshot);
+        setStatus('Loaded existing profile data. Changes stay in this editor until applied.');
+    });
     return () => { active = false; recording = null; container.removeEventListener('click', click); container.removeEventListener('input', input); container.removeEventListener('change', change); container.removeEventListener('keydown', keydown); window.removeEventListener('beforeunload', unload); };
 }
 

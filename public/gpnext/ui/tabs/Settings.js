@@ -1,3 +1,4 @@
+import {themeChoices} from '../ThemeChoice.js';
 import { applyFrameRate, FRAME_RATE_OPTIONS } from "../../runtime/FrameRate.js";
 import { c as engine } from "../Translations.js";
 import { f as e } from "../../platform/CloudJson.js";
@@ -37,7 +38,7 @@ function U(e2) {
     if (!Object.hasOwn(t2.settings, e3)) continue;
     let r2 = t2.settings[e3];
     if (e3 === `locale`) H(r2 === null || typeof r2 == `string` && r2.length <= 32);
-    else if (e3 === `theme`) H(r2 === `dark` || r2 === `light`);
+    else if (e3 === `theme`) H([`dark`,`light`,`system`].includes(r2));
     else if (e3 === `frameRate`) H([`0`, `30`, `60`, `90`, `120`, `144`, `165`, `240`].includes(r2));
     else if (R.includes(e3)) H(typeof r2 == `boolean`);
     else {
@@ -185,21 +186,17 @@ function render(e2, group = e2.dataset?.settingsGroup || "all") {
     Object.assign(c2, e3 || {}), setSettings({ scrollSensitivity: { enabled: c2.enabled, wheel: c2.wheel, discreteMinIntervalMs: c2.discreteMinIntervalMs } }), M({ enabled: c2.enabled, wheel: c2.wheel, discreteMinIntervalMs: c2.discreteMinIntervalMs });
   }
   function p2(e3, t2) {
-    e3 && (e3.style.opacity = t2 ? `1` : `0.5`, e3.style.pointerEvents = t2 ? `auto` : `none`);
+    if (!e3) return;
+    e3.style.opacity = t2 ? `1` : `0.5`;
+    for (const control of e3.querySelectorAll('input,button,select')) control.disabled = !t2;
   }
-  e2.appendChild(b(m(`settings.appearance`), [T(m(`settings.theme`), [{ value: `dark`, label: m(`settings.themeDark`) }, { value: `light`, label: m(`settings.themeLight`) }], n2.theme, (e3) => {
+  e2.appendChild(b(m(`settings.appearance`), [themeChoices(m(`settings.theme`), n2.theme, (e3) => {
     x(setSettings({ theme: e3 }).theme);
   })]));
   let h2 = v(m(`settings.builtinTranslations`), n2.builtinTranslations !== false, (e3) => {
     setSettings({ builtinTranslations: e3 === true });
   }), g2 = b(m(`settings.language`), [h2, y(m(`settings.builtinTranslationsReloadHint`))]);
   e2.appendChild(g2);
-  let S2 = b(m(`settings.overlayHotkey`), Z(n2.overlayHotkey));
-  e2.appendChild(S2);
-  let C2 = document.createElement(`div`), w2 = (e3) => {
-    C2.replaceChildren(...Z(getSettings().trainerHotkeys[e3], e3));
-  };
-  w2(`sunLock`), e2.appendChild(b(m(`settings.trainerHotkeys`), [T(m(`settings.hotkeyAction`), Object.entries(u).map(([e3, t2]) => ({ value: e3, label: m(t2) })), `sunLock`, w2), C2]));
   let E2 = v(m(`settings.scrollSensitivityEnabled`), c2.enabled, (e3) => {
     l2({ enabled: e3 === true }), p2(D2, c2.enabled), p2(O2, c2.enabled);
   }), D2 = _(m(`settings.scrollSensitivityWheel`), 5, 300, Math.round(c2.wheel * 100), (e3) => {
@@ -219,14 +216,28 @@ function render(e2, group = e2.dataset?.settingsGroup || "all") {
   }), P2 = v(m(`settings.shopExtensions`), n2.shopExtensions === true, (e3) => {
     setSettings({ shopExtensions: e3 === true });
   }), F2 = b(m(`settings.runtimeExtensions`), [y(m(`settings.runtimeExtensionsReloadHint`)), N2, P2]);
-  e2.appendChild(F2), I() && e2.appendChild(b(m(`settings.cloudBackup`), [v(m(`cloud.native.progress`), n2.cloudBackup.players, (t2) => {
-    setSettings({ cloudBackup: { players: t2, nativeSettings: t2 && getSettings().cloudBackup.nativeSettings } }), render(e2);
-  }), v(m(`cloud.native.gameSettings`), n2.cloudBackup.players && n2.cloudBackup.nativeSettings, (t2) => {
-    setSettings({ cloudBackup: { nativeSettings: t2, ...t2 ? { players: true } : {} } }), render(e2);
-  }), ...t.map((e3) => v(m(`cloud.native.field.${e3}`), n2.cloudBackup.preferenceFields.includes(e3), (t2) => {
-    let n3 = new Set(getSettings().cloudBackup.preferenceFields);
-    t2 ? n3.add(e3) : n3.delete(e3), setSettings({ cloudBackup: { preferenceFields: [...n3] } });
-  }))]));
+  e2.appendChild(F2);
+  if (I()) {
+    const syncCloud = () => {
+      const current = getSettings().cloudBackup;
+      progressSwitch._setValue(current.players);
+      settingsSwitch._setValue(current.players && current.nativeSettings);
+    };
+    const progressSwitch = v(m(`cloud.native.progress`), n2.cloudBackup.players, value => {
+      setSettings({ cloudBackup: { players: value, nativeSettings: value && getSettings().cloudBackup.nativeSettings } });
+      syncCloud();
+    });
+    const settingsSwitch = v(m(`cloud.native.gameSettings`), n2.cloudBackup.players && n2.cloudBackup.nativeSettings, value => {
+      setSettings({ cloudBackup: { nativeSettings: value, ...value ? { players: true } : {} } });
+      syncCloud();
+    });
+    e2.appendChild(b(m(`settings.cloudBackup`), [progressSwitch, settingsSwitch,
+      ...t.map(field => v(m(`cloud.native.field.${field}`), n2.cloudBackup.preferenceFields.includes(field), value => {
+        const selected = new Set(getSettings().cloudBackup.preferenceFields);
+        value ? selected.add(field) : selected.delete(field);
+        setSettings({ cloudBackup: { preferenceFields: [...selected] } });
+      }))]));
+  }
   const groups = {
     appearance: ["settings.appearance"],
     controls: ["settings.overlayHotkey", "settings.trainerHotkeys", "settings.scrollSensitivity"],
@@ -268,7 +279,7 @@ function renderModSettings(e2, { registry: t2 = q, namespace: n2 = null, pending
     c2.setAttribute(`role`, `status`), c2.hidden = true;
     let u2 = document.createElement(`div`);
     o3.append(c2, u2, l2), e2.appendChild(b(n2 ? m(`settings.modSettings`) : s2.title || s2.namespace, [o3], !n2));
-    let d2 = false, f2 = false, p2 = false, h2 = false, g2 = 0, _2 = /* @__PURE__ */ new Map();
+    let liveSettings = false, d2 = false, f2 = false, p2 = false, h2 = false, g2 = 0, _2 = /* @__PURE__ */ new Map();
     i2.has(s2.namespace) || i2.set(s2.namespace, /* @__PURE__ */ new Map());
     let v2 = i2.get(s2.namespace), y2 = (e3) => {
       c2.textContent = m(`settings.modSettingsFailed`) + ` ` + (e3.message || String(e3)), c2.hidden = false;
@@ -276,6 +287,7 @@ function renderModSettings(e2, { registry: t2 = q, namespace: n2 = null, pending
     async function x2(e3 = null) {
       let n3 = ++g2, r3 = await t2.getModSettings(s2.namespace);
       if (p2 || n3 !== g2) return;
+      liveSettings = r3.live === true;
       e3 !== null && (_2.delete(e3), v2.delete(e3));
       let i3 = !d2 && l2.contains(document.activeElement) ? document.activeElement : null, a3 = [];
       for (let e4 of s2.fields || []) {
@@ -347,7 +359,7 @@ function renderModSettings(e2, { registry: t2 = q, namespace: n2 = null, pending
       else {
         f2 ||= n3;
         let e4 = [];
-        n3 || e4.push(m(`settings.modSettingsCopied`)), r2 && f2 && e4.push(m(`selection.restart`)), c2.textContent = e4.join(`
+        n3 || e4.push(m(`settings.modSettingsCopied`)), r2 && f2 && !liveSettings && e4.push(m(`selection.restart`)), c2.textContent = e4.join(`
 `), c2.hidden = !e4.length;
       }
       d2 = false, l2.inert = false, o4 || w2(t3), E2();

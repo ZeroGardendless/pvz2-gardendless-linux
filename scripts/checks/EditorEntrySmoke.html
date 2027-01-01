@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Editor entry</title><div id="root"></div>
+<script type="module">
+const calls=[];let currentCoin=100;
+window.__TAURI_INTERNALS__={invoke:async(command,args)=>{
+ calls.push([command,args]);
+ if(command==='launcher_save_sources')return {supported:true,sources:[{id:'native',label:'Game',path:'/profile/tauri_localhost_0.localstorage',hasPlayers:true,hasSettings:true}],backups:[]};
+ if(command==='launcher_save_read')return {sourceId:'native',revision:'r1',players:[{name:'Player',coin:currentCoin}],settings:{KeyBinds:{Game_Pause:'SPACE'}}};
+ throw Error('Unexpected write or command: '+command);
+}};
+const wait=()=>new Promise(resolve=>setTimeout(resolve,100));
+try {
+ const {mountEditors}=await import('/launcher/Editors.js');
+ const root=document.getElementById('root');
+ let dispose=mountEditors(root,{mode:'save'});await wait();
+ if(root.querySelector('[data-editor-field=coin]')?.value!=='100')throw Error('Existing save did not load on entry');
+ dispose();currentCoin=250;dispose=mountEditors(root,{mode:'save'});await wait();
+ const coin=root.querySelector('[data-editor-field=coin]');if(coin.value!=='250')throw Error('Clean draft did not refresh on re-entry');
+ coin.value='900';coin.dispatchEvent(new Event('input',{bubbles:true}));dispose();
+ const reads=calls.filter(([cmd])=>cmd==='launcher_save_read').length;
+ dispose=mountEditors(root,{mode:'save'});await wait();
+ if(root.querySelector('[data-editor-field=coin]').value!=='900'||calls.filter(([cmd])=>cmd==='launcher_save_read').length!==reads)throw Error('Unsaved draft was overwritten');
+ dispose();dispose=mountEditors(root,{mode:'keybinds'});await wait();
+ if(!root.textContent.includes('Loaded existing profile data'))throw Error('Existing keybinds did not load');
+ if(calls.some(([cmd])=>!['launcher_save_sources','launcher_save_read'].includes(cmd)))throw Error('Automatic loading wrote profile data');
+ dispose();document.title='RESULT: PASS automatic save/keybind loading, clean refresh, unsaved draft preservation and no automatic writes';
+}catch(error){document.title='RESULT: FAIL '+error.message+' '+error.stack;}
+</script>

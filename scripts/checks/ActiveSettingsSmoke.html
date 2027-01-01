@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our GP-Next preferences fixture</title>
+<style>body{margin:0;background:#17283b;min-height:100vh;}</style>
+<script type="module">
+import {n as createOverlay} from '/gpnext/ui/Overlay.js';
+import {createPreferencesTab} from '/gpnext/ui/tabs/Preferences.js';
+const overlay=createOverlay();overlay.registerTab({id:'settings',labelKey:'tab.settings',...createPreferencesTab()});overlay.show();
+</script>

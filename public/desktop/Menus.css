@@ -1,0 +1,59 @@
+/* Shared sizing for HTML views embedded in the game. Keep the game visible
+   outside each view's own bordered panel. */
+.game-dialog {
+    transform: translate(-50%, -50%) !important;
+    width: min(1100px, calc(100vw - 32px));
+    height: min(850px, calc(100dvh - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+}
+.game-dialog :is(input, select, button, textarea) { font-synthesis: none; }
+.game-dialog :focus-visible { outline: 2px solid #8bd58d; outline-offset: 3px; }
+html:has(#scale-wrapper), body:has(#scale-wrapper) {
+    min-width: 0;
+    background: transparent;
+    color-scheme: dark;
+}
+#scale-wrapper {
+    transform: none !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box;
+    padding: 0;
+}
+#scale-wrapper > .panel { max-width: 100%; max-height: 100%; }
+html[data-desktop-view=community] .panel { width: 100%; height: 100%; box-shadow: none; }
+@media (max-width: 600px) {
+    .game-dialog { padding: 14px; }
+    .game-dialog-header h2 { overflow-wrap: anywhere; }
+    #scale-wrapper > .panel { padding: 16px; }
+}
+/* PvP HTML overlays share the game webview, matching the Windows child panels. */
+.desktop-pvp { position:fixed; z-index:2000; padding:0; border:0; background:transparent; color-scheme:dark; }
+.desktop-pvp iframe { display:block; width:100%; height:100%; border:0; background:transparent; }
+.desktop-pvp-auth { inset:0; margin:auto; width:min(820px,96vw); height:min(660px,94dvh); max-width:96vw; max-height:94dvh; }
+.desktop-pvp-auth::backdrop { background:#0008; }
+.desktop-pvp-leaderboard { top:12px;right:12px;width:min(330px,33vw);height:min(540px,72dvh); }
+.desktop-pvp-street { left:12px;top:80px;width:min(370px,38vw);height:min(560px,76dvh); }
+.desktop-pvp-logs { inset:0;margin:auto;width:min(800px,94vw);height:min(600px,88dvh); }
+.desktop-pvp-street.collapsed { height:54px; }
+@media (max-width:640px) { .desktop-pvp-leaderboard,.desktop-pvp-street {width:min(300px,80vw);} }
+
+
+/* The account panel reports its natural content height to the parent. Only
+   scroll when the screen itself is too short, not at an arbitrary 88% limit. */
+html[data-desktop-view=auth] .panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 100%;
+    box-shadow: none;
+}
+html[data-desktop-view=auth] .panel-body {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.desktop-pvp-auth { border-radius: 10px; overflow: hidden; }

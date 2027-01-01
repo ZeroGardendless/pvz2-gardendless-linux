@@ -1,3 +1,4 @@
+import { GAME_VERSION } from '../../../launcher/GameMetadata.js';
 import { f as e } from "../../platform/CloudJson.js";
 import { d as t } from "../../platform/FileSystem.js";
 import { c as n } from "../../mods/GameConfiguration.js";
@@ -119,16 +120,6 @@ function Ee(e2) {
   }
   return { nodeCount: n2, componentCount: r2 };
 }
-function De(e2, t2) {
-  let n2 = t2 === `Zombie` ? p(`chunks:///_virtual/Zombie.ts`, `Zombie`) : te(t2);
-  if (!n2 || !e2?.getComponentsInChildren) return { status: `unavailable`, count: null, reason: `class-unavailable` };
-  try {
-    let t3 = e2.getComponentsInChildren(n2);
-    return { status: `available`, count: Array.isArray(t3) ? t3.length : 0, reason: null };
-  } catch {
-    return { status: `unavailable`, count: null, reason: `scan-failed` };
-  }
-}
 function Oe(e2, t2, n2) {
   let r2 = t2?.counts?.[n2], i2 = t2?.fallbackUsed?.[n2] === true;
   return t2?.status === `available` && Number.isFinite(Number(r2)) ? { status: `available`, count: Number(r2), source: i2 ? `fallback-scan` : `class-scan`, reason: null, classAvailable: t2?.classAvailable?.[n2] === true } : { ...e2, source: `class-scan` };
@@ -137,10 +128,10 @@ function ke(e2 = {}) {
   let t2 = e2.force === true, n2 = Number.isFinite(Number(e2.maxAgeMs)) ? Number(e2.maxAgeMs) : me, r2 = ee(), i2 = u() || ``, a2 = _e();
   if (!t2 && w && E === i2 && a2 - T <= n2) return w;
   if (!c() || !r2) return w = { source: `cocos`, status: `unavailable`, reason: c() ? `scene-unavailable` : `engine-not-ready`, capturedAt: (/* @__PURE__ */ new Date()).toISOString() }, T = a2, E = i2, w;
-  let o2 = _e(), s2 = Ee(r2), l2 = De(r2, `Plant`), te2 = De(r2, `Zombie`), d2 = De(r2, `Tomb`), f2 = typeof se == `function` ? se() : null, p2 = typeof i == `function` ? i(r2) : null, m2 = _e() - o2;
+  let o2 = _e(), s2 = Ee(r2), l2 = {status: `unavailable`, count: null}, te2 = l2, d2 = l2, f2 = typeof se == `function` ? se() : null, p2 = typeof i == `function` ? i(r2) : null, m2 = _e() - o2;
   return w = { source: `cocos`, status: `available`, capturedAt: (/* @__PURE__ */ new Date()).toISOString(), sceneName: i2 || null, sceneFamily: xe(i2), scanDurationMs: ve(m2, 2), nodeCount: s2.nodeCount, componentCount: s2.componentCount, entityCounts: { source: p2?.source || `class-scan`, status: p2?.status || `available`, reason: p2?.reason || null, plant: Oe(l2, p2, `plant`), zombie: Oe(te2, p2, `zombie`), tomb: Oe(d2, p2, `tomb`) }, hpOverlay: f2 ? { source: `gp-next`, status: `available`, ...f2 } : { source: `gp-next`, status: `unavailable`, reason: `debug-info-unavailable` } }, T = a2, E = i2, w;
 }
-var Ae = 1, je = 900, Me = 1e3, Ne = [33, 50, 100], Pe = `0.16.1`;
+var Ae = 1, je = 900, Me = 1e3, Ne = [33, 50, 100], Pe = GAME_VERSION;
 function D() {
   return performance?.now?.() ?? Date.now();
 }
@@ -182,14 +173,14 @@ function ze(e2, t2, n2) {
   let r2 = e2.map((e3) => e3.duration).filter(Number.isFinite), i2 = Le(e2, n2, 1e3).map((e3) => e3.duration), a2 = Le(e2, n2, 5e3).map((e3) => e3.duration), o2 = {};
   for (let e3 of Ne) o2[`gt${e3}ms`] = r2.filter((t3) => t3 > e3).length;
   let s2 = Re(), c2 = s2 && s2 < 240 ? 1e3 / s2 : null;
-  return { source: `cocos`, status: r2.length ? `available` : `unavailable`, frameCount: r2.length, durationMs: O(n2 - t2, 0), targetFps: s2 ? O(s2, 0) : null, frameBudgetMs: O(c2, 2), avgFps: O(A(r2), 1), fps1s: O(A(i2), 1), fps5s: O(A(a2), 1), onePercentLowFps: O(Ie(r2, 0.01), 1), zeroOnePercentLowFps: O(Ie(r2, 1e-3), 1), minFrameMs: O(r2.length ? Math.min(...r2) : null, 2), maxFrameMs: O(r2.length ? Math.max(...r2) : null, 2), avgFrameMs: O(k(r2), 2), p95FrameMs: O(Fe(r2, 95), 2), p99FrameMs: O(Fe(r2, 99), 2), longFrames: o2, recentFrameMs: r2.slice(-120).map((e3) => O(e3, 2)) };
+  return { source: `cocos`, status: r2.length ? `available` : `unavailable`, frameCount: r2.length, durationMs: O(n2 - t2, 0), targetFps: s2 ? O(s2, 0) : null, frameBudgetMs: O(c2, 2), avgFps: O(A(r2), 1), fps1s: O(A(i2), 1), fps5s: O(A(a2), 1), onePercentLowFps: O(Ie(r2, 0.01), 1), zeroOnePercentLowFps: O(Ie(r2, 1e-3), 1), minFrameMs: O(r2.length ? r2.reduce((minimum, value) => Math.min(minimum, value), Infinity) : null, 2), maxFrameMs: O(r2.length ? r2.reduce((maximum, value) => Math.max(maximum, value), -Infinity) : null, 2), avgFrameMs: O(k(r2), 2), p95FrameMs: O(Fe(r2, 95), 2), p99FrameMs: O(Fe(r2, 99), 2), longFrames: o2, recentFrameMs: r2.slice(-120).map((e3) => O(e3, 2)) };
 }
 function Be() {
   return typeof PerformanceObserver < `u` && Array.isArray(PerformanceObserver.supportedEntryTypes) && PerformanceObserver.supportedEntryTypes.includes(`longtask`);
 }
 function Ve(e2, t2, n2, r2, i2) {
   let a2 = Math.max(1, r2 - n2), o2 = e2.map((e3) => e3.duration).filter(Number.isFinite), s2 = o2.reduce((e3, t3) => e3 + t3, 0), c2 = i2 ? Math.min(100, s2 / a2 * 100) : null;
-  return { source: `browser`, status: i2 ? `available` : `unavailable`, longTaskSupported: i2, longTaskCount: o2.length, totalLongTaskMs: O(s2, 1), maxLongTaskMs: O(o2.length ? Math.max(...o2) : 0, 1), busyRatio: O(c2, 1), timerDriftAvgMs: O(k(t2), 1), timerDriftMaxMs: O(t2.length ? Math.max(...t2.map((e3) => Math.abs(e3))) : null, 1), recentLongTasks: e2.slice(-8).map((e3) => ({ startTime: O(e3.startTime, 1), duration: O(e3.duration, 1), name: e3.name || `longtask` })) };
+  return { source: `browser`, status: i2 ? `available` : `unavailable`, longTaskSupported: i2, longTaskCount: o2.length, totalLongTaskMs: O(s2, 1), maxLongTaskMs: O(o2.length ? o2.reduce((maximum, value) => Math.max(maximum, value), -Infinity) : 0, 1), busyRatio: O(c2, 1), timerDriftAvgMs: O(k(t2), 1), timerDriftMaxMs: O(t2.length ? t2.reduce((maximum, value) => Math.max(maximum, Math.abs(value)), 0) : null, 1), recentLongTasks: e2.slice(-8).map((e3) => ({ startTime: O(e3.startTime, 1), duration: O(e3.duration, 1), name: e3.name || `longtask` })) };
 }
 function He() {
   return document.getElementById(`GameCanvas`) || document.querySelector(`canvas`);

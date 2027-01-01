@@ -15,18 +15,29 @@ try {
  const manager=createModManager({getRegisteredModSettings:()=>[]},null,{getState:()=>record,describe:async id=>({name:mods.find(m=>m.id===id).fallbackName,version:'1.0.0',author:'Example author',description:'A sample package with its own logo.',thumbnailUrl:logo,capabilities:['json','asset'],requirements:[],files:[],depends:[],optionalDepends:[],warnings:[]}),save:async()=>{}});
  const toolsProof=document.createElement('div');
  createToolsTab().render(toolsProof);
- if(toolsProof.querySelectorAll('input[aria-label="Generated UUID"]').length!==1 || toolsProof.querySelector('[aria-label="Recent UUIDs in this session"]')) throw Error('UUID tools duplicated');
+ const toolLinks=[...toolsProof.querySelectorAll('.gp-navigation-row')];
+ if(toolLinks.length!==2||!toolLinks[0].textContent.includes('Trainer'))throw Error('Tools does not separate Trainer and Diagnostics');
+ toolLinks[0].click();
+ if(!toolsProof.querySelector('.gp-subpage-header strong')?.textContent.includes('Trainer'))throw Error('Trainer controls are unreachable');
+ toolsProof.querySelector('.gp-subpage-header button').click();
+ if(toolsProof.querySelector('input[aria-label="Generated UUID"]')) throw Error('Developer-only UUID tool crowds the root Tools page');
+ [...toolsProof.querySelectorAll('.gp-navigation-row')].at(-1).click();
+ if(toolsProof.querySelectorAll('input[aria-label="Generated UUID"]').length!==1) throw Error('Developer utilities are unavailable in Diagnostics');
  const aboutProof=document.createElement('div');await renderAbout(aboutProof);
- if(![...aboutProof.querySelectorAll('.gp-about-meta-card strong')].some(node=>node.textContent==='v1.5.11'))throw Error('Incorrect patcher version');
+ if(![...aboutProof.querySelectorAll('.gp-about-meta-card strong')].some(node=>node.textContent==='v1.6.4'))throw Error('Incorrect patcher version');
  const settings=createPreferencesTab(),overlay=createOverlay();
  for(const [id,key,tab] of [['patcher','tab.mods',manager],['data','tab.data',{render(){}}],['tools','sections.tools',createToolsTab()],['settings','tab.settings',settings],['performance','tab.performance',{render(){}}],['log','tab.log',{render(){}}],['about','tab.about',{render:renderAbout}]]) overlay.registerTab({id,labelKey:key,...tab});
- overlay.setVersion('1.5.11');overlay.show();
+ overlay.setVersion('1.6.4');overlay.show();
  window.addEventListener('error',event=>{document.title='RESULT: FAIL '+event.message;});
  setTimeout(()=>{
   if(document.querySelectorAll('.gp-tab').length!==7) throw Error('Unexpected navigation');
   if(document.querySelectorAll('.gp-pack-thumb img').length!==2) throw Error('Missing mod artwork');
   if(!document.body.textContent.includes('Reload All Patches') || !document.body.textContent.includes('Restore All Originals')) throw Error('Missing original mod actions');
-  document.title='RESULT: PASS GP-Next cards, actions, UUID tool and version';
+  const names=[...document.querySelectorAll('.gp-mod-name')];
+  if(names.some(node=>getComputedStyle(node).justifyContent!=='flex-start'||getComputedStyle(node).textAlign!=='start'))throw Error('Mod names centered');
+  const cards=[...document.querySelectorAll('.gp-pack-card')];
+  if(cards.length>1&&cards[1].getBoundingClientRect().top-cards[0].getBoundingClientRect().bottom<8)throw Error('Mod cards touch');
+  document.title='RESULT: PASS GP-Next card gutters, left-aligned names, actions, UUID tool and version';
  },500);
 } catch(error){document.title='RESULT: FAIL '+error.message;}
 </script>

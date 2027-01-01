@@ -1,0 +1,32 @@
+import {readFileSync} from "node:fs";
+import assert from 'node:assert/strict';
+const pending=[];
+globalThis.window={__TAURI_INTERNALS__:{invoke(command,args){
+ if(command==='launcher_nest_catalog')return new Promise(resolve=>pending.push({resolve,args}));
+ if(command==='launcher_gpnext_fs'&&args.op==='exists')return Promise.resolve(false);
+ throw Error(command);
+}}};
+const {catalog,refreshCatalog,gardenestMarkup,projectDetails,projectUrl}=await import('../../public/launcher/Gardenest.js');
+const region={innerHTML:'',setAttribute(){}};const root={querySelector:()=>region};
+catalog.query='old';const first=refreshCatalog('old-profile',root);
+catalog.query='new';const second=refreshCatalog('new-profile',root);
+pending[1].resolve({projects:[{title:'New result'}],totalPages:1});await second;
+pending[0].resolve({projects:[{title:'Stale result'}],totalPages:1});await first;
+assert.equal(catalog.result.projects[0].title,'New result');
+assert.equal(catalog.loading,false);
+const hostile={title:'<script>bad()</script>',descriptionMarkdown:'<img onerror=bad()>',logoUrl:'https://evil.example/track',publicId:'javascript:bad()',metadata:{depends:['<b>dependency</b>']}};
+catalog.result={projects:[hostile],totalPages:1};const markup=gardenestMarkup();
+assert(!markup.includes('<script>'));assert(!markup.includes('evil.example'));assert(markup.includes('nest-details'));
+assert(projectDetails(hostile).includes('&lt;img'));assert.equal(projectUrl(hostile),'https://nest.pvzge.com/discover');
+const real={...hostile,logoUrl:'/api/project-images/prj_12345678-abcd-1234-abcd-123456789abc/logo.webp'};
+catalog.result={projects:[real]};assert(gardenestMarkup().includes('https://nest.pvzge.com/api/project-images/'));
+const invalid=refreshCatalog('profile',root);pending.at(-1).resolve({unexpected:true});await invalid;assert(catalog.error.includes('invalid catalog'));
+window.__TAURI_INTERNALS__.invoke = (command) => command === 'launcher_nest_catalog' ? Promise.resolve({projects:[{title:'Available'}]}) : Promise.reject(Error('Profile busy'));
+await refreshCatalog('busy-profile', root);assert.equal(catalog.result.projects[0].title,'Available');assert(catalog.originError.includes('Profile busy'));assert.equal(catalog.error,'');
+console.log('Gardenest catalog: stale-request isolation, escaped details, official artwork, safe links and malformed-response handling passed.');
+
+const config=readFileSync(new URL('../../public/gpnext/mods/GameConfiguration.js',import.meta.url),'utf8');
+const version=config.match(/var t = `([^`]+)`/)[1];
+const native=readFileSync(new URL('../../src-tauri/src/launcher/nest.rs',import.meta.url),'utf8');
+assert(native.includes(`gpNextVersion=${version}`));assert(native.includes(`.append_pair("gpNextVersion", "${version}")`));
+console.log('Native catalog host-version filters match bundled GP-Next.');

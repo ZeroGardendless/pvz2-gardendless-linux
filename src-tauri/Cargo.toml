@@ -1,6 +1,6 @@
 [package]
 name = "gardendless"
-version = "0.16.24"
+version = "0.17.0"
 description = "Gardendless game and launcher"
 authors = ["ZeroGardendless"]
 edition = "2021"
@@ -19,7 +19,7 @@ base64 = "0.22"
 tauri-plugin-drpc = "0.1.6"
 tauri-plugin-fs = "2"
 tauri-plugin-deep-link = "2"
-tauri-plugin-dialog = "2.7.2"
+tauri-plugin-dialog = { version = "2.7.2", default-features = false, features = ["xdg-portal"] }
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls"] }
 sha2 = "0.10"
 zip = { version = "2", default-features = false, features = ["deflate"] }

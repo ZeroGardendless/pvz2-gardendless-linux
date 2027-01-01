@@ -413,7 +413,7 @@ html, .sidebar, .select-menu { scrollbar-width: thin; scrollbar-color: var(--md-
 .package-details > div { display: flex; gap: 16px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .package-details dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; }
 .empty-state { grid-column: 1 / -1; text-align: center; padding: 32px 20px; color: var(--muted); }
-.empty-state .icon { width: 40px; height: 40px; margin-bottom: 16px; }
+.empty-state > .icon { width: 40px; height: 40px; margin-bottom: 16px; }
 .empty-state h3 { color: var(--md-on-surface); font-weight: 500; }
 .package-card[hidden], [hidden]#package-no-results { display: none; }
 .logs-layout { display: grid; grid-template-columns: minmax(190px, 260px) minmax(0, 1fr); gap: 20px; }
@@ -481,3 +481,22 @@ main { overflow-wrap: anywhere; }
 .aurum-caption small { max-width: 56px; }
 @media(max-width:900px) { .play-actions { flex: 1 1 250px; justify-content: flex-end; } }
 @media(max-width:479px) { .play-actions { flex-basis: 100%; } .play-actions .play-button { min-width: 120px; } }
+
+/* Preserve palette roles while making secondary controls legible. */
+button:disabled { opacity: .62; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.icon { display: inline-block; stroke-width: 1.8; }
+.button .icon, .nav-item .icon { width: 20px; height: 20px; }
+.button, .nav-item, .icon-button { line-height: 1.4; }
+input, select, textarea { color: var(--md-on-surface); caret-color: var(--accent); }
+::selection { color: var(--md-on-primary-container); background: var(--md-primary-container); }
+@media (max-width: 480px) {
+  .topbar { padding-inline: 16px; gap: 8px; }
+  main { padding-inline: 16px; }
+  .page-heading, .launch-bar { flex-wrap: wrap; }
+  .page-heading > *, .launch-bar > * { min-width: 0; }
+}
+
+.nest-art img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.nest-description { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; margin-bottom: 20px; }
+.nest-card .card-actions { flex-wrap: wrap; }

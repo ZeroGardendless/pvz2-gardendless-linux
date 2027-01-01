@@ -15,7 +15,7 @@ for(const prefetch of [false,true]){
  assert.equal(Splash.prototype.start,originalStart,'Wait until the scene class actually exists');
  registered=true;events.get('beforeScene')();
  assert.equal(new Splash().start(),42);await new Promise(resolve=>setImmediate(resolve));
- assert.deepEqual(durations,[0.12]);assert.equal(paths.length,prefetch?13:0);assert.equal(host.startupStatus.shortFade,true);
+ assert.deepEqual(durations,[0]);assert.equal(paths.length,prefetch?13:0);assert.equal(host.startupStatus.shortFade,true);
  assert.equal(Splash.prototype.start,originalStart);assert.equal(Tween.prototype.to,originalTween);assert.equal(events.size,0);
  registration.dispose();dispose();
 }

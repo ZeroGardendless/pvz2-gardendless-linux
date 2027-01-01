@@ -17,5 +17,5 @@ export function freshProfile() {
 export async function loadState() {
     if (isDesktop)
         return invoke('launcher_state');
-    return { games: [{ id: 'builtin', name: 'PvZ2 Gardendless', version: `${GAME_VERSION} · launcher edition`, builtin: true, available: true, path: 'Embedded game' }], profiles: [{ ...freshProfile(), id: 'default', name: 'Existing save', applySettings: false }], gpus: [], running: null, platform: 'browser', launcherVersion: '0.16.1', dataDir: 'Available in the desktop app' };
+    return { games: [{ id: 'builtin', name: 'PvZ2 Gardendless', version: `${GAME_VERSION} · launcher edition`, builtin: true, available: true, path: 'Embedded game' }], profiles: [{ ...freshProfile(), id: 'default', name: 'Existing save', applySettings: false }], gpus: [], running: null, platform: 'browser', launcherVersion: GAME_VERSION, dataDir: 'Available in the desktop app' };
 }

@@ -76,7 +76,8 @@ async function S({ configuration: r2, installStore: a2, signal: o2, allowBlocked
       continue;
     }
     try {
-      f2.push({ ...e2, snapshot: await d2(e2.contentDigest) });
+      const snapshot = await d2(e2.contentDigest);
+      f2.push({ ...e2, snapshot, directory: await a2.sourcePath?.(e2.contentDigest) });
     } catch (t2) {
       if (o2?.throwIfAborted(), e2.enabled && !c2) throw t2;
       f2.push({ ...e2, unavailable: String(t2.message || t2) });
@@ -116,7 +117,7 @@ function E({ settings: t2, packages: n2, overrides: r2, attempt: i2 = false, all
   }
   let c2 = /* @__PURE__ */ new Set(), l2 = (e2) => {
     if (typeof e2.id != `string` || !e2.id.trim()) throw Error(`Installed identity is required`);
-    return `gp-next/installed/.views/${[...new TextEncoder().encode(e2.id)].map((e3) => e3.toString(16).padStart(2, `0`)).join(``)}/${e2.contentDigest}`;
+    return e2.directory || e2.sourceKey || `gp-next/packs/.gpn-view-${e2.contentDigest}`;
   };
   for (let e2 of n2) {
     if (c2.has(e2.id)) throw Error(`Duplicate installed identity selection`);

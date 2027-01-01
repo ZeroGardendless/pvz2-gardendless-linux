@@ -1,3 +1,4 @@
+import {assertGameplayEditsAllowed} from '../runtime/PvpGuard.js';
 import { t as e } from "../vendor/ModuleHelpers.js";
 import { d as t } from "../platform/FileSystem.js";
 import { a as n, d as r, n as i } from "./GameConfiguration.js";
@@ -3035,6 +3036,13 @@ function Se(e2) {
     return JSON.parse(JSON.stringify(e2));
   }
 }
+function readPlantObjectTable(name) {
+  const objects = x(ge)?.PvZ2ObjectContainer?.[name];
+  return Array.isArray(objects) && objects.length ? { objects } : h(name)?.json;
+}
+function plantCardType(card) {
+  return card?.isZombie === true ? null : card?.TypeName || card?.Type || null;
+}
 function Ce(e2) {
   let t2 = /* @__PURE__ */ new Map();
   for (let n2 of e2?.objects || []) {
@@ -3092,7 +3100,10 @@ var je = class {
     this._state = null;
   }
   _readRegistrySource() {
-    let e2 = h(`PlantFeatures`), t2 = h(`PlantTypes`), n2 = h(`PlantProps`), r2 = h(`PlantAlmanac`), i2 = e2?.json, a2 = t2?.json, o2 = n2?.json, s2 = r2?.json;
+    const i2 = h(`PlantFeatures`)?.json;
+    const a2 = readPlantObjectTable(`PlantTypes`);
+    const o2 = readPlantObjectTable(`PlantProps`);
+    const s2 = readPlantObjectTable(`PlantAlmanac`);
     if (!i2?.PLANTS || !a2?.objects || !o2?.objects || !s2?.objects) return null;
     let c2 = i2.PLANTS, l2 = /* @__PURE__ */ new Map(), u2 = /* @__PURE__ */ new Map();
     c2.forEach((e3, t3) => {
@@ -3179,14 +3190,25 @@ var je = class {
         return o2;
       }, i2._state.origGetPlantAlmanac), n2.getPlantEnumWithPropByPlantTypes = ke(function(e3) {
         let t3 = i2._state.origGetPlantEnumWithPropByPlantTypes ? i2._state.origGetPlantEnumWithPropByPlantTypes.call(this, e3) : null, n3 = this.getPlantType(e3);
+        const mergedLookup = typeof this.getMergedPlantProps === `function`;
         if (n3?.PlantRedirection?.length) {
+          if (mergedLookup && t3) return t3;
           let e4 = we(n3.PlantRedirection);
           if (e4) return this.getPlantEnumWithPropByPlantTypes(e4);
         }
         let r3 = i2._resolveRuntimeIndex(e3, false);
         if (!Number.isFinite(r3) && n3?.PlantBasedOn && (r3 = i2._resolveRuntimeIndex(n3.PlantBasedOn, false)), !Number.isFinite(r3)) return t3;
-        let a2 = Number(t3?.id), o2 = Number.isFinite(a2) && a2 === r3, s2 = be(n3?.Properties), c2 = Oe(n3?.Properties, `PlantProperties`), l2 = i2._state.registry.propsByAlias.get(s2), u2 = null;
-        (c2 || l2) && (u2 = this.getFilledPlantProps(c2 || l2, r3)), !u2 && o2 && (u2 = t3?.prop);
+        const o2 = t3?.id === r3;
+        let u2 = o2 ? t3?.prop : null;
+        if (mergedLookup) {
+          // Preserve the native result (and downstream hooks) for the resolved ID.
+          // The merged object is cached by the engine and must not be mutated here.
+          if (!u2) u2 = this.getMergedPlantProps(n3, r3);
+        } else {
+          const alias = be(n3?.Properties);
+          const overrides = Oe(n3?.Properties, `PlantProperties`) || i2._state.registry.propsByAlias.get(alias);
+          if (overrides) u2 = this.getFilledPlantProps(overrides, r3);
+        }
         let d2 = o2 ? t3?.spf : null;
         return !d2 && n3?.ShiftedPlantFeatures && (d2 = De(this.getPlantFeature(r3), n3.ShiftedPlantFeatures)), { ...t3 || {}, id: r3, prop: u2 || t3?.prop, spf: d2, filled_type: n3 };
       }, i2._state.origGetPlantEnumWithPropByPlantTypes);
@@ -3215,7 +3237,7 @@ function Fe(e2) {
   return typeof e2 == `string` && /^RTID\((.+?)@[^)]+\)$/.exec(e2.trim())?.[1] || ``;
 }
 function Ie(e2, t2 = []) {
-  let n2 = /* @__PURE__ */ new Set(), r2 = h(e2)?.json;
+  let n2 = /* @__PURE__ */ new Set(), r2 = readPlantObjectTable(e2);
   for (let e3 of r2?.objects || []) {
     let t3 = String(e3?.aliases?.[0] || ``).trim();
     t3 && n2.add(t3);
@@ -4052,7 +4074,7 @@ function $t(e2 = {}) {
     k(r3) && (r3.active = false), e3.__gpnPlantLevelBadgeIconNode = null, e3.__gpnPlantLevelBadgeIconDisplay = null, e3.__gpnPlantLevelBadgeIconSpriteNode = null, e3.__gpnPlantLevelBadgeIconSprite = null, e3.__gpnPlantLevelBadgeMeta = null, e3.__gpnPlantLevelBadgeVisible = false, e3.__gpnPlantLevelBadgeHostNode = null;
   }
   function b2(e3, t3, n3 = `card`) {
-    if (!e3) return;
+    if (!e3 || e3.isZombie === true) return;
     let a3 = Zt(r2, i2, Et(e3, t3)), o3 = a3?.level || null, c3 = a3?.config || null;
     if (!o3 || c3?.ui?.showLevelBadge === false) {
       y2(e3);
@@ -4091,7 +4113,7 @@ function $t(e2 = {}) {
     if (!e3?._plantOnDisplay || !Number.isFinite(Number(e3?.plantDisplayed))) return;
     let t3 = _2(e3._plantOnDisplay);
     if (!t3) return;
-    let n3 = g2()?.getPlantFeature?.(Number(e3.plantDisplayed)) || null, r3 = String(n3?.CODENAME || t3?.Type || t3?.PF?.CODENAME || ``).trim();
+    let n3 = g2()?.getPlantFeature?.(Number(e3.plantDisplayed)) || null, r3 = String(n3?.CODENAME || plantCardType(t3) || t3?.PF?.CODENAME || ``).trim();
     if (r3) try {
       x2(t3, r3, `card`);
     } catch (e4) {
@@ -4101,7 +4123,7 @@ function $t(e2 = {}) {
   function C2(e3) {
     let t3 = v2(e3);
     if (t3) try {
-      b2(t3, [t3.Type || t3.PF?.CODENAME || null], `upper-slot`);
+      b2(t3, [plantCardType(t3) || t3.PF?.CODENAME || null], `upper-slot`);
     } catch (e4) {
       c2(`CardUIUpper refresh failed`, e4);
     }
@@ -4109,7 +4131,7 @@ function $t(e2 = {}) {
   function te2(e3) {
     let t3 = typeof e3?.getCards == `function` ? e3.getCards() : [];
     if (Array.isArray(t3)) for (let e4 of t3) try {
-      b2(e4, [e4?.Type || e4?.PF?.CODENAME || null], `card`);
+      b2(e4, [plantCardType(e4) || e4?.PF?.CODENAME || null], `card`);
     } catch (e5) {
       c2(`Conveyor refresh failed`, e5);
     }
@@ -4117,7 +4139,7 @@ function $t(e2 = {}) {
   function ne2(e3, t3) {
     let n3 = t3?.cf || e3?.CFs?.[e3.CFs.length - 1] || null;
     if (n3) try {
-      b2(n3, [n3.Type || n3.PF?.CODENAME || null], `upper-slot`);
+      b2(n3, [plantCardType(n3) || n3.PF?.CODENAME || null], `upper-slot`);
     } catch (e4) {
       c2(`Cards chooser refresh failed`, e4);
     }
@@ -4557,7 +4579,7 @@ var Wn = class {
     let t2 = p(), n2 = false;
     for (let r2 of e2.plantCFs) {
       if (!r2 || typeof r2.cardGrouperByType != `function`) continue;
-      let i2 = String(r2.Type || ``).trim();
+      let i2 = String(plantCardType(r2) || ``).trim();
       if (i2) try {
         r2.cardGrouperByType(i2);
         let a2 = t2?.getPlantProgressByID?.(r2.oID) || null;
@@ -4582,7 +4604,7 @@ var Wn = class {
   }
   _cycleSelectedLevel(e2, t2) {
     if (!e2 || !t2?.showToggle) return false;
-    let n2 = L()?.getPlantFeature?.(e2?.currentPlantCF?.ID), r2 = String(e2?.currentPlantCF?.Type || ``).trim(), i2 = String(n2?.CODENAME || ``).trim(), a2 = Fn(this._registry, this._stateApi, r2, i2);
+    let n2 = L()?.getPlantFeature?.(e2?.currentPlantCF?.ID), r2 = String(plantCardType(e2?.currentPlantCF) || ``).trim(), i2 = String(n2?.CODENAME || ``).trim(), a2 = Fn(this._registry, this._stateApi, r2, i2);
     if (!Vn(a2)) return false;
     let o2 = Bn(a2);
     if (o2.length <= 1) return false;
@@ -4600,7 +4622,7 @@ var Wn = class {
     let t2 = this._ensurePageState(e2);
     if (!t2) return false;
     this._refreshPlantCardList(e2);
-    let n2 = L()?.getPlantFeature?.(e2?.currentPlantCF?.ID), r2 = String(e2?.currentPlantCF?.Type || ``).trim(), i2 = String(n2?.CODENAME || ``).trim(), a2 = Fn(this._registry, this._stateApi, r2, i2), o2 = !!a2;
+    let n2 = L()?.getPlantFeature?.(e2?.currentPlantCF?.ID), r2 = String(plantCardType(e2?.currentPlantCF) || ``).trim(), i2 = String(n2?.CODENAME || ``).trim(), a2 = Fn(this._registry, this._stateApi, r2, i2), o2 = !!a2;
     return t2.hasLevelData = o2, t2.showToggle = o2 && Ln(a2), t2.levelPanel.active = t2.showToggle && t2.activeTab === sn, t2.showToggle ? (t2.summaryLabel && (t2.summaryLabel.string = z(a2)), t2.levelsLabel && (t2.levelsLabel.string = Rn(a2)), t2.detailsLabel && (t2.detailsLabel.string = zn(a2)), t2.levelsNode && (t2.levelsNode.active = true), t2.detailsNode && (t2.detailsNode.active = t2.detailsLabel ? String(t2.detailsLabel.string || ``).trim().length > 0 : false), t2.introNode.active = t2.activeTab !== sn, t2.levelPanel.active = t2.activeTab === sn, this._updateLevelSwitchButton(t2, a2), this._updateToggleButton(t2), this._scheduleInfoPanelSync(e2, a2), true) : (t2.activeTab = on, t2.introNode.active = true, t2.summaryLabel && (t2.summaryLabel.string = _(`plantLevels.almanac.noData`)), t2.levelsLabel && (t2.levelsLabel.string = _(`plantLevels.almanac.noLevels`)), t2.detailsLabel && (t2.detailsLabel.string = ``), t2.levelsNode && (t2.levelsNode.active = true), t2.detailsNode && (t2.detailsNode.active = false), t2.levelSwitchButton && (t2.levelSwitchButton.active = false), this._updateToggleButton(t2), true);
   }
   _cleanupPage(e2) {
@@ -5062,6 +5084,7 @@ var CorePatcher = class {
     }, () => this._restorePlantLevelRuntime()) : (await this._runOptionalRuntime(`plant-level-system`, () => this._restorePlantLevelRuntime()), B.info(`[plant-levels] Experimental plant level system disabled by settings`)), this._collectedPlantLevelConfigs = null, this._loadResult.errors.length || (this._appliedSourceSnapshot = e2.applied), this._pendingPreparedRuntime = null, this._loadResult;
   }
   async reloadPatches() {
+    assertGameplayEditsAllowed();
     return this._enqueueOperation(`reloadPatches`, async () => this._reloadPatchesImpl(await ne()));
   }
   async _reloadPatchesImpl(e2) {
@@ -5120,36 +5143,49 @@ var CorePatcher = class {
     }), B.info(`Scene hook installed \u2014 Features/Objects patches applied on scene launch`);
   }
   installLoadHook() {
-    let e2 = v()?.resources;
-    if (!e2?.load) return B.warn(`cc.resources.load not available \u2014 level patches will not be applied`), false;
-    this._loadHookInstalled = true;
-    let t2 = this, n2 = e2.load.bind(e2);
-    return e2.load = function(...e3) {
-      for (let n3 = e3.length - 1; n3 >= 0; n3--) if (typeof e3[n3] == `function`) {
-        let r2 = e3[n3];
-        e3[n3] = function(e4, n4) {
-          let i2 = null;
-          try {
-            if (!e4) {
-              let e5 = Array.isArray(n4) ? n4 : [n4];
-              for (let n5 of e5) if (!(!n5?.json || !n5._name)) {
-                if (t2._futureLevelNames?.has(n5._name.toLowerCase())) {
-                  t2._applyFutureLevel(n5);
-                  continue;
+    const resources = v()?.resources;
+    if (!resources?.load) {
+      B.warn(`cc.resources.load not available — JSON patches will not be applied`);
+      return false;
+    }
+    if (this._loadHookInstalled) return true;
+    const patcher = this;
+    // JSONs.loadObjectTables uses loadDir in current game releases. Patch its
+    // assets before the game registers and releases the returned JSON tables.
+    for (const method of [`load`, `loadDir`]) {
+      const original = resources[method];
+      if (typeof original !== `function`) continue;
+      resources[method] = function(...args) {
+        const callbackIndex = args.findLastIndex(arg => typeof arg === `function`);
+        if (callbackIndex >= 0) {
+          const callback = args[callbackIndex];
+          args[callbackIndex] = function(error, result) {
+            try {
+              // loadDir may return usable assets alongside a partial-load error.
+              for (const asset of Array.isArray(result) ? result : [result]) {
+                if (!asset?.json || !asset._name) continue;
+                const name = asset._name.toLowerCase();
+                if (patcher._futureLevelNames?.has(name)) {
+                  patcher._applyFutureLevel(asset);
+                } else if (!patcher._patchedInstances.has(asset) && patcher._patchRegistry.has(name)) {
+                  patcher._applyPatchIfRegistered(asset, method);
+                  patcher._patchedInstances.add(asset);
                 }
-                t2._patchedInstances.has(n5) || t2._patchRegistry.has(n5._name.toLowerCase()) && (t2._applyPatchIfRegistered(n5, `load`), t2._patchedInstances.add(n5));
               }
+            } catch (failure) {
+              const patchError = failure instanceof Error ? failure : Error(String(failure));
+              B.error(`Failed to patch loaded JSON: ${patchError.message}`);
+              return callback.call(this, patchError, null);
             }
-          } catch (e5) {
-            i2 = e5 instanceof Error ? e5 : Error(String(e5)), B.error(`Failed to patch loaded JSON: ` + i2.message);
-          }
-          if (i2) return r2.call(this, i2, null);
-          r2.apply(this, arguments);
-        };
-        break;
-      }
-      return n2(...e3);
-    }, B.info(`Load hook installed \u2014 level JSON patches applied before game callback`), true;
+            return callback.apply(this, arguments);
+          };
+        }
+        return original.apply(this, args);
+      };
+    }
+    this._loadHookInstalled = true;
+    B.info(`Load hooks installed — JSON patches applied before load/loadDir game callbacks`);
+    return true;
   }
   _applyPatchIfRegistered(e2, t2 = `scene`) {
     let n2 = e2._name, r2 = this._patchRegistry.get(n2.toLowerCase());

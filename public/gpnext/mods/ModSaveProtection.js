@@ -1,3 +1,4 @@
+import { migrateStoredEntityReferences } from "./NativeEntityMigration.js";
 import { n as e } from "../vendor/ModuleHelpers.js";
 import { t } from "../core/Logger.js";
 var n = e({ NATIVE_PLAYER_SAVE_KEY: () => i, createNativeSaveBoundary: () => d, findNativeContentReferences: () => l }), r = new t(`save-content`), i = `PvZ2_PlayerProperties`, a = new TextEncoder(), o = /* @__PURE__ */ new Set([`plants`, `plants_choice`, `obtainedPlants`, `plantsToChoose`, `initialPlants`]);
@@ -73,7 +74,9 @@ function d({ storage: e2, backups: t2 }) {
     let o3 = { formatVersion: 1, saveKey: i, digest: a3, raw: r2 };
     return await t2.write(a3, o3), m(r2, e3), Object.freeze({ id: a3, digest: a3, ...e3 ? { assertCurrent: () => m(r2, true) } : {} });
   }, e3);
-  return Object.freeze({ checkAvailable(e3, t3) {
+  return Object.freeze({ migrate(previous, next) {
+    return f(async () => migrateStoredEntityReferences(e2, i, previous, next));
+  }, checkAvailable(e3, t3) {
     d2();
     let n3 = new Map(t3.map((e4) => [e4.id, e4])), i2 = e3.filter((e4) => {
       let t4 = n3.get(e4.id);

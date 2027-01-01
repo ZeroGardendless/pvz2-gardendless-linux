@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="tauri://localhost/"><title>Desktop regressions</title>
+<style>body{margin:0;background:#173631;min-height:100vh;}</style>
+<script type="module">
+import {initializeGamePlatform} from '/desktop/Platform.js';
+import {n as createOverlay} from '/gpnext/ui/Overlay.js';
+import {render as renderAbout} from '/gpnext/ui/tabs/About.js';
+import * as logTab from '/gpnext/ui/tabs/Log.js';
+const wait=async check=>{for(let i=0;i<200;i++){if(await check())return;await new Promise(resolve=>setTimeout(resolve,30));}throw Error('Desktop regression timed out');};
+const level=JSON.stringify({LevelData:[{objclass:'LevelDefinition',objdata:{Name:'Fixture',WrittenBy:'Test'}}]});
+const bytes=new TextEncoder().encode(level),framed=new Uint8Array(new TextEncoder().encode(`blob ${bytes.length}\0`).length+bytes.length);framed.set(new TextEncoder().encode(`blob ${bytes.length}\0`));framed.set(bytes,framed.length-bytes.length);
+const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',framed)),b=>b.toString(16).padStart(2,'0')).join('');
+window.__TAURI_INTERNALS__={invoke:async(command,args)=>{
+ if(command==='pvp_auth')return {username:'',account:'',hasToken:false};
+ if(command==='game_http_get')return args.url.includes('/git/trees/')?new TextEncoder().encode(JSON.stringify({truncated:false,tree:[{type:'blob',path:'fixture.json',sha,size:bytes.length}]})).buffer:bytes.buffer;
+ throw Error('Unexpected native call '+command);
+}};
+try{
+ const api=window.electronAPI={openUrl:async()=>{}};initializeGamePlatform(api);
+ await wait(()=>document.querySelector('#desktop-menu-styles')?.sheet);
+ await api.openMarkdownWindow('docs/about.en.md','About');
+ const docs=document.querySelector('.game-dialog[open]');
+ if(!docs.querySelector('.game-dialog-close svg'))throw Error('Missing custom close icon');
+ if(getComputedStyle(docs.querySelector('.game-dialog-close')).borderRadius!=='50%')throw Error('Custom close style not applied');
+ if(docs.getBoundingClientRect().width<Math.min(innerWidth-40,800))throw Error('Markdown window too small');
+ api.closeMarkdownWindow();
+ const authPromise=api.openAuthWindow('en','');await wait(()=>document.querySelector('.desktop-pvp iframe')?.contentDocument?.querySelector('#scale-wrapper'));
+ await new Promise(resolve=>setTimeout(resolve,150));
+ const auth=document.querySelector('.desktop-pvp'),frame=auth.querySelector('iframe');
+ if(frame.contentWindow.getComputedStyle(frame.contentDocument.documentElement).backgroundColor==='rgb(255, 255, 255)')throw Error('White account canvas');
+ if(getComputedStyle(auth).borderTopWidth!=='0px'||auth.clientWidth<600||frame.clientHeight<260)throw Error('Account overlay has default border or collapsed size');
+ frame.contentWindow.authWindowAPI.close();await authPromise;
+ let played;api.pickLevelFile=async()=>({text:level});api.saveLevel=async()=>{};api.onGithubPlayLevelContent(text=>played=text);
+ await api.openGithubWindow({},'en');
+ await wait(()=>document.querySelector('.game-community-frame iframe')?.contentDocument?.querySelector('.file-item'));
+ const community=document.querySelector('.game-community-frame iframe').contentDocument;
+ if(!community.querySelector('.close-btn')||!community.querySelector('#local-level-btn'))throw Error('Original community controls missing');
+ community.querySelector('#local-level-btn').click();await wait(()=>played);if(played!==level)throw Error('Original JSON picker failed to dispatch native text');
+ const overlay=createOverlay();overlay.setVersion('1.6.4');overlay.registerTab({id:'about',labelKey:'tab.about',render:renderAbout});overlay.registerTab({id:'log',labelKey:'tab.log',...logTab});overlay.show();
+ await wait(()=>document.querySelector('.gp-about'));
+ const inspect=()=>{const bad=[...document.querySelectorAll('#gp-overlay p,#gp-overlay button,#gp-overlay span,.gp-command-dialog input,.gp-command-hint')].map(e=>e.placeholder||e.textContent.trim()).filter(value=>/^(about|command|log|header)\.[\w.]+$/.test(value));if(bad.length)throw Error('Untranslated '+bad.join(','));};
+ inspect();overlay.switchTab('log');await wait(()=>document.querySelector('.gp-log-toolbar'));inspect();
+ document.querySelector('.gp-command-trigger').click();inspect();
+ if(document.querySelector('.gp-footer-refresh')||document.querySelector('.gp-footer-update'))throw Error('Obsolete update controls remain');
+ document.title='RESULT: PASS production-loaded menu styles, custom close, account dimensions, original community picker, About/Log/search labels and no updater';
+}catch(error){document.title='RESULT: FAIL '+error.message+' '+error.stack;}
+</script>
