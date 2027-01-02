@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {prepareNativeObjectTables} from '../../public/gpnext/runtime/NativeObjectTables.js';
 
 const existing = [{aliases: ['alreadyRegistered'], objdata: {preserved: true}}];
-const tables = {PlantProps: existing, PropertySheets: [], LawnProps: []};
+const tables = {PlantProps: existing, PropertySheets: [], LawnProps: [], PvPPlantProps: [], PvPZombieTypes: []};
 const sheets = [{aliases: ['LuxisRoguelikeProps'], objdata: {SubstitutionSamePlant: [['peashooter', 'fire_peashooter']]}}];
 const assets = [
   {name: 'PlantProps', json: {objects: [{aliases: ['replacement']}] }},
@@ -23,6 +23,7 @@ assert.equal(tables.PropertySheets, sheets, 'Publish patched object references')
 const props = tables.PropertySheets.find(o => o.aliases.includes('LuxisRoguelikeProps')).objdata;
 assert.equal(props.SubstitutionSamePlant.find(group => group.includes('peashooter'))[1], 'fire_peashooter');
 assert.equal(calls, 1);
+assert.deepEqual(tables.PvPPlantProps, [], 'Leave remote PvP tables for the native service');
 await assert.rejects(prepareNativeObjectTables({resources: {loadDir(p, t, cb) {cb(Error('load failed'), null);}}}, engine), /load failed/);
 await assert.rejects(prepareNativeObjectTables({resources: {loadDir(p, t, cb) {cb(null, [assets[0]]);}}}, {getSystemModule: () => ({PvZ2ObjectContainer: {PropertySheets: []}})}), /PropertySheets/);
 console.log('PASS: engine-ready object tables include mod configuration, preserve native registrations and surface missing/failed loads.');
